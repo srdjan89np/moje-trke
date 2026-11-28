@@ -228,7 +228,7 @@ module.exports = [
   ["nocni-trail-krsta-tibuzda-2026", "Noćni trail krsta Tibužda", "Tibužde, Vranje", "RS", "trail", "2026-12-26", [[10,0],[5,0]]],
   ["ktj-stafeta-2027", "KTJ trejl štafeta", "Fruška gora, Planinarski dom Jedinstvo", "RS", "trail", "2027-02-07", [[5,0]]],
   ["divca-winter-2027", "Divča Winter Trail", "Divčibare", "RS", "trail", "2027-03-07", [[15,640],[10,440]]],
-  ["indjija-trejl-2027", "Inđija Trejl (IT09)", "Jarkovci, Inđija", "RS", "trail", "2027-03-07", [[26.1,0],[11.6,0],[5.7,0],[5.3,0]]],
+  ["indjija-trejl-2027", "Inđija Trejl (IT09)", "Jarkovci, Inđija", "RS", "trail", "2027-03-07", [[25.6,0],[11.4,0],[5.3,0]]],
   ["ljubinje-5k-2027", "Ljubinje 5K", "Ljubinje", "BA", "city", "2027-04-03", [[5,0]]],
   ["sarajevo-beer-mile-2027", "Sarajevo Marathon – Carlsberg Beer Mile", "Vilsonovo šetalište, Sarajevo", "BA", "city", "2027-04-24", [[1.609,0]]],
   ["jablanik-trail-2027", "Jablanik Trail", "Jablanik, Valjevo", "RS", "trail", "2027-04-25", [[34,1800],[15,880],[8,400]]],
@@ -270,6 +270,9 @@ module.exports = [
   ["usce-novogodisnja-trka-2026", "Ušće Novogodišnja trka", "Ušće, Beograd", "RS", "city", "2026-12-27", [[5,0]]],
   ["resolution-run-kalemegdan-2026", "4. Resolution Run Kalemegdan", "Kalemegdan, Beograd", "RS", "city", "2026-12-26", [[11,0],[5.5,0]]],
   // runtrace.net (31.10.2026): Resolution Run 2026 potvrđen 5,5 i 11 km; nove trke za 2027.
+  // serbiarun.rs, trka.rs (28.11.2026)
+  ["vtl-debeljaca-2026", "8. kolo VTL Debeljača – Vetrenjača Trejl", "Debeljača", "RS", "trail", "2026-12-06", [[20.6,45],[10.9,22]]],
+  ["zenska-trka-novi-sad-2027", "1. Ženska trka Novi Sad", "Novi Sad", "RS", "city", "2027-03-06", [[5,0]]],
   ["zimski-nocni-polumaraton-2027", "10. Zimski noćni polumaraton", "Beograd", "RS", "city", "2027-02-06", [[21.1,0],[10,0],[5,0]]],
   ["love-run-beograd-2027", "Love Run Beograd", "Beograd", "RS", "city", "2027-02-21", [[10,0],[5,0]]],
   ["dragutin-tomasevic-2027", "Trka Dragutin Tomašević", "Petrovac na Mlavi", "RS", "city", "2027-05-15", [[10,19]]],

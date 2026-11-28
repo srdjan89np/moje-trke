@@ -85,7 +85,7 @@ module.exports = [
   ["tek-obcine-menges-2026", "11. Tek Občine Mengeš", "Mengeš", "SI", "city", "2026-11-14", [[10,0],[5,0]]],
   ["kros-duatlon-ljubljana-2026", "Kros duatlon Ljubljana (kros duatlon)", "Ljubljana", "SI", "trail", "2026-12-19", []],
   ["parenzana-ultra-trail-2027", "5. Parenzana Ultra Trail", "Portorož", "SI", "trail", "2027-02-13", [[88,0],[50,0],[30,0]]],
-  ["7-ur-slivnice-2027", "7 ur Slivnice (trka na 7 sati)", "Cerknica", "SI", "trail", "2027-02-20", []],
+  ["7-ur-slivnice-2027", "7 ur Slivnice (trka na 7 sati)", "Cerknica", "SI", "trail", "2027-02-20", [[3.5,0]]],
   ["mali-kraski-maraton-2027", "Mali kraški maraton", "Sežana", "SI", "city", "2027-03-21", [[21.097,0]]],
   ["kras-trail-2027", "Kras Trail", "Senožeče", "SI", "trail", "2027-03-27", [[52,2000],[29,1100],[10,200]]],
   // --- Nedeljno ažuriranje 9.11.2026 ---

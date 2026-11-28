@@ -371,6 +371,7 @@ module.exports = {
   "novogodisnji-mrazaton-2026": "https://runtrace.net/?event=mrazaton2026",
   "usce-novogodisnja-trka-2026": "https://bgdmarathon.org/",
   "resolution-run-kalemegdan-2026": "https://runtrace.net/rrun2026/reg",
+  "vtl-debeljaca-2026": "https://www.serbiarun.rs/2026/8-kolo-vtl-debeljaca-vetrenjaca-trejl",
   "zimski-nocni-polumaraton-2027": "https://runtrace.net/10znp/reg",
   "love-run-beograd-2027": "https://runtrace.net/loverun2027/reg",
   // --- Nedeljno ažuriranje 9.11.2026 ---
