@@ -1413,7 +1413,10 @@ const STR = {
     errPlace: "Plasman mora biti ceo broj veći od 0.",
     placeShort: (n) => `${n}. mesto`, pr: (km) => `Lični rekord na ${km} km`,
     onMap: "Prikaži na mapi ↗", detailsH: "O trci", legsH: "Deonice",
-    tabHome: "Početna", tabRaces: "Trke", tabStats: "Statistika",
+    tabHome: "Početna", tabRaces: "Trke", tabStats: "Statistika", tabProfile: "Profil",
+    profPhoto: "Dodaj sliku", profPhotoChange: "Promeni sliku", profPhotoDel: "Ukloni sliku", profName: "Ime", profNamePh: "Kako da te zovemo?",
+    profYear: (y, km, n) => `Sezona ${y}: ${km} km · ${n} ${srPl(n, "trka", "trke", "trka")}`, profNoRuns: "Još nema upisanih rezultata.",
+    profLocal: "Slika i ime čuvaju se samo na ovom telefonu.", errPhoto: "Slika nije mogla da se učita. Probaj drugu.",
     nextLbl: "Tvoja sledeća trka · prijavljen", daysToStart: (n) => `${srPl(n, "dan", "dana", "dana")} do starta`,
     yourPb: "tvoj rekord", details: "Detalji",
     welcomeLbl: "Dobro došao", welcomeH: "Napravi svoj trkački kalendar",
@@ -1432,6 +1435,11 @@ const STR = {
     newStatsH: "Statistika", newStatsP: "Novi tab sa kilometrima po mesecima, usponom, vremenom na stazi i ličnim rekordima po dužini.", newStatsBtn: "Otvori statistiku",
     share: "Podeli", shareStats: "Podeli statistiku", shareH: "Podeli na mrežama", shareRaceBtn: "Podeli trku",
     shareHint: "Slika se deli preko Instagrama, Facebooka, WhatsAppa ili bilo koje aplikacije.",
+    yearH: (y) => `Moja sezona ${y}`, yearP: "Pregled godine spreman za deljenje: kilometri, uspon, najduža trka i najbrži tempo.", yearBtn: "Podeli moju sezonu",
+    yearLongest: "Najduža trka", yearBest: "Najbrži tempo", yearCountries: "Zemlje", yearMix: "Trail · asfalt",
+    shareTextYear: (y, km, n) => `Moja sezona ${y}: ${km} km na ${n} ${srPl(n, "trci", "trke", "trka")} 🏃`,
+    addCal: "Dodaj u kalendar ↗", calNote: "Dodato iz aplikacije Moje trke",
+    newRacesTitle: (n, c) => `${n} ${srPl(n, "nova trka", "nove trke", "novih trka")} — ${c}`, newRacesMore: (n) => ` i još ${n}`,
     shareSeason: (y) => `Moja sezona ${y}`, shareAll: "Moja trkačka statistika", shareNext: "Moja sledeća trka",
     shareRace: "Trka", shareResult: "Moj rezultat", shareRaces: "trka", shareGain: "uspon", shareCourse: "na stazi",
     shareDays: (n) => `${srPl(n, "dan", "dana", "dana")} do starta`, shareToday: "Danas je trka!",
@@ -1520,6 +1528,18 @@ const STR = {
     supLoading: "Učitavam reklamu…",
     supCount: (n) => `Pogledao/la si ${n} ${srPl(n, "reklamu", "reklame", "reklama")} za podršku. Hvala!`,
     toastThanks: "Hvala na podršci!",
+    badge: { bronze: "Bronzani podržavalac", silver: "Srebrni podržavalac", gold: "Zlatni podržavalac" },
+    badgeShort: { bronze: "bronzane", silver: "srebrne", gold: "zlatne" },
+    badgeNext: (k, b) => `Još ${k} ${srPl(k, "reklama", "reklame", "reklama")} do ${b} značke.`,
+    badgeTop: "Imaš najvišu značku — hvala što si uz Moje trke!",
+    cmpH: "Uporedi sa prijateljem",
+    cmpP: "Pošalji svoj kod prijatelju, a on tebi svoj — uporedite sezonu i lične rekorde. Kod ide samo porukom koju ti pošalješ.",
+    cmpSend: "Pošalji svoj kod", cmpEnter: "Unesi kod prijatelja", cmpPaste: "Nalepi poruku ili kod koji si dobio",
+    cmpGo: "Uporedi", cmpBad: "Ovo nije ispravan kod iz aplikacije Moje trke.", cmpYou: "Ti", cmpFriend: "Prijatelj", cmpRaces: "Trke", cmpKm: "Kilometri", cmpGain: "Uspon", cmpTime: "Na stazi", cmpPR: (k) => `Rekord ${k} km`,
+    cmpMsg: (code) => `Uporedi svoju trkačku sezonu sa mnom u aplikaciji Moje trke 🏃\nOtvori Statistika › Uporedi sa prijateljem i nalepi ovu poruku.\n\n${code}`,
+    cmpSeason: (y) => `Sezona ${y}`, cmpPRs: "Lični rekordi", cmpLast: (n) => `Poslednje poređenje: ${n}`, cmpShow: "Prikaži",
+    cmpScore: (a, b) => `${a} : ${b}`, cmpName: "Tvoje ime u kodu (opciono)", toastCodeCopied: "Kod je kopiran — nalepi ga u poruku prijatelju.",
+
     errRewardAd: "Reklama trenutno nije dostupna. Pokušaj malo kasnije.",
     acctTitle: "Nalog i sinhronizacija",
     acctBody: "Prijavi se Google nalogom i tvoje oznake, vremena i dodate trke čuvaće se i na nalogu — ne gube se kad promeniš telefon, a vide se na svakom uređaju gde se prijaviš.",
@@ -1584,7 +1604,10 @@ const STR = {
     errPlace: "Place must be a whole number above 0.",
     placeShort: (n) => `Place ${n}`, pr: (km) => `Personal best over ${km} km`,
     onMap: "Show on map ↗", detailsH: "About the race", legsH: "Distances",
-    tabHome: "Home", tabRaces: "Races", tabStats: "Stats",
+    tabHome: "Home", tabRaces: "Races", tabStats: "Stats", tabProfile: "Profile",
+    profPhoto: "Add photo", profPhotoChange: "Change photo", profPhotoDel: "Remove photo", profName: "Name", profNamePh: "What should we call you?",
+    profYear: (y, km, n) => `${y} season: ${km} km · ${n} ${n === 1 ? "race" : "races"}`, profNoRuns: "No results logged yet.",
+    profLocal: "Your photo and name are kept on this phone only.", errPhoto: "That picture couldn't be loaded. Try another one.",
     nextLbl: "Your next race · entered", daysToStart: (n) => `${n === 1 ? "day" : "days"} to start`,
     yourPb: "your best", details: "Details",
     welcomeLbl: "Welcome", welcomeH: "Build your race calendar",
@@ -1603,6 +1626,11 @@ const STR = {
     newStatsH: "Stats", newStatsP: "A new tab with kilometres by month, climbing, time on course and personal bests by distance.", newStatsBtn: "Open stats",
     share: "Share", shareStats: "Share stats", shareH: "Share", shareRaceBtn: "Share race",
     shareHint: "Share the picture to Instagram, Facebook, WhatsApp or any other app.",
+    yearH: (y) => `My ${y} season`, yearP: "Your year, ready to share: kilometres, climbing, longest race and fastest pace.", yearBtn: "Share my season",
+    yearLongest: "Longest race", yearBest: "Fastest pace", yearCountries: "Countries", yearMix: "Trail · road",
+    shareTextYear: (y, km, n) => `My ${y} season: ${km} km over ${n} ${n === 1 ? "race" : "races"} 🏃`,
+    addCal: "Add to calendar ↗", calNote: "Added from the Moje trke app",
+    newRacesTitle: (n, c) => `${n} new ${n === 1 ? "race" : "races"} — ${c}`, newRacesMore: (n) => ` and ${n} more`,
     shareSeason: (y) => `My ${y} season`, shareAll: "My running stats", shareNext: "My next race",
     shareRace: "Race", shareResult: "My result", shareRaces: "races", shareGain: "climbed", shareCourse: "on course",
     shareDays: (n) => `${n === 1 ? "day" : "days"} to go`, shareToday: "Race day!",
@@ -1691,6 +1719,18 @@ const STR = {
     supLoading: "Loading ad…",
     supCount: (n) => `You've watched ${n} ${n === 1 ? "ad" : "ads"} to support the app. Thank you!`,
     toastThanks: "Thanks for your support!",
+    badge: { bronze: "Bronze supporter", silver: "Silver supporter", gold: "Gold supporter" },
+    badgeShort: { bronze: "bronze", silver: "silver", gold: "gold" },
+    badgeNext: (k, b) => `${k} more ${k === 1 ? "ad" : "ads"} to the ${b} badge.`,
+    badgeTop: "You have the top badge — thanks for backing Moje trke!",
+    cmpH: "Compare with a friend",
+    cmpP: "Send your code to a friend and get theirs — compare your season and personal bests. The code only travels in the message you send.",
+    cmpSend: "Send my code", cmpEnter: "Enter a friend's code", cmpPaste: "Paste the message or code you received",
+    cmpGo: "Compare", cmpBad: "This isn't a valid Moje trke code.", cmpYou: "You", cmpFriend: "Friend", cmpRaces: "Races", cmpKm: "Kilometres", cmpGain: "Climbed", cmpTime: "On course", cmpPR: (k) => `PB ${k} km`,
+    cmpMsg: (code) => `Compare your running season with mine in the Moje trke app 🏃\nOpen Stats › Compare with a friend and paste this message.\n\n${code}`,
+    cmpSeason: (y) => `${y} season`, cmpPRs: "Personal bests", cmpLast: (n) => `Last compared: ${n}`, cmpShow: "Show",
+    cmpScore: (a, b) => `${a} : ${b}`, cmpName: "Your name in the code (optional)", toastCodeCopied: "Code copied — paste it into a message to your friend.",
+
     errRewardAd: "No ad available right now. Please try again later.",
     acctTitle: "Account & sync",
     acctBody: "Sign in with Google and your marks, times and added races are also saved to your account — nothing is lost when you change phones, and they show up on every device you sign in on.",
@@ -2356,6 +2396,17 @@ function RaceDetail({ race, entry, tracking, onSet, onLeg, onClear, onEdit, onLo
     pr = same.length > 1 && same.every((e) => e.result.secs >= res.secs);
   }
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${race.city === "—" ? "" : race.city}, ${countryName(cc, "en")}`)}`;
+  // Google kalendar: celodnevni događaj na dan trke (otvara aplikaciju Kalendar ili veb).
+  const calUrl = (() => {
+    if (daysUntil(race.date) < 0) return "";
+    const d0 = race.date.replace(/-/g, "");
+    const n = parseDate(race.date); n.setDate(n.getDate() + 1);
+    const d1 = `${n.getFullYear()}${String(n.getMonth() + 1).padStart(2, "0")}${String(n.getDate()).padStart(2, "0")}`;
+    const km = chosenKm(race, entry);
+    const details = [km ? `${fmtKmL(km, lang)} km` : "", race.reg || "", t.calNote].filter(Boolean).join("\n");
+    const where = `${race.city === "—" ? "" : race.city + ", "}${countryName(cc, lang)}`;
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(race.name)}&dates=${d0}/${d1}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(where)}`;
+  })();
 
   return (
     <div className="overlay overlay-form overlay-detail">
@@ -2460,6 +2511,7 @@ function RaceDetail({ race, entry, tracking, onSet, onLeg, onClear, onEdit, onLo
               <ShareIco /> {t.shareRaceBtn}
             </button>
             <a className="btn btn-outline det-wide" href={mapUrl} target="_blank" rel="noopener noreferrer">{t.onMap}</a>
+            {calUrl && <a className="btn btn-outline det-wide" href={calUrl} target="_blank" rel="noopener noreferrer" data-testid={`add-cal-${race.id}`}>{t.addCal}</a>}
             <button type="button" className="btn btn-outline det-wide" onClick={() => onEdit(race)} data-testid={`edit-${race.id}`}>
               {t.fix}
             </button>
@@ -2794,9 +2846,170 @@ function ConfirmWipe({ count, onConfirm, onClose }) {
 
 const SUPPORT_KEY = "trke-podrska";
 
-function SupportZone({ onToast }) {
+/* ------------------- uporedi sa prijateljem (kod u poruci) ------------------- */
+
+const FRIEND_KEY = "trke-prijatelj";
+const NAME_KEY = "trke-moje-ime";
+const CMP_PR = ["5", "10", "21.1", "42.2"];
+const b64u = (str) => btoa(unescape(encodeURIComponent(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64u = (str) => decodeURIComponent(escape(atob(str.replace(/-/g, "+").replace(/_/g, "/"))));
+
+function myCompareData(races, tracking, name, supCount) {
+  const byId = new Map(races.map((r) => [r.id, r]));
+  const all = [];
+  for (const [id, e] of Object.entries(tracking)) { const r = byId.get(id); if (r && e.result) all.push({ race: r, res: e.result }); }
+  const y = String(new Date().getFullYear());
+  const yr = all.filter((x) => x.race.date.startsWith(y));
+  const pr = {};
+  for (const x of all) { const k = kmKey(x.res.km); if (CMP_PR.includes(k) && (!pr[k] || x.res.secs < pr[k])) pr[k] = x.res.secs; }
+  return {
+    v: 1, n: String(name || "").slice(0, 30), y,
+    km: Math.round(yr.reduce((a, x) => a + x.res.km, 0)), r: yr.length,
+    g: yr.reduce((a, x) => a + (x.res.gain || 0), 0), s: yr.reduce((a, x) => a + x.res.secs, 0),
+    pr, b: badgeOf(supCount)?.k || "",
+  };
+}
+
+function encodeCompare(d) { return "MT1-" + b64u(JSON.stringify(d)); }
+function decodeCompare(text) {
+  const m = String(text || "").match(/MT1-([A-Za-z0-9_-]{10,})/);
+  if (!m) return null;
+  try {
+    const d = JSON.parse(unb64u(m[1]));
+    if (!d || d.v !== 1 || typeof d.km !== "number" || typeof d.r !== "number") return null;
+    const pr = {};
+    if (d.pr && typeof d.pr === "object") for (const k of CMP_PR) if (Number(d.pr[k]) > 0) pr[k] = Number(d.pr[k]);
+    return { n: typeof d.n === "string" ? d.n.slice(0, 30) : "", y: /^\d{4}$/.test(d.y) ? d.y : "", km: Math.max(0, Math.round(d.km)), r: Math.max(0, Math.round(d.r)),
+      g: Math.max(0, Math.round(Number(d.g) || 0)), s: Math.max(0, Math.round(Number(d.s) || 0)), pr, b: ["gold", "silver", "bronze"].includes(d.b) ? d.b : "" };
+  } catch { return null; }
+}
+
+async function shareText(text) {
+  if (typeof window !== "undefined" && window.__nativeShareText) return window.__nativeShareText(text);
+  if (navigator.share) return navigator.share({ text });
+  await navigator.clipboard.writeText(text);
+  return "copied";
+}
+
+function CompareZone({ races, tracking, acct, supCount, onToast }) {
   const t = useT();
-  const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [friend, setFriend] = useState(null);
+  const [name, setName] = useState("");
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try { const r = await window.storage.get(FRIEND_KEY); const f = decodeCompare(r.value); if (alive && f) setFriend(f); } catch {}
+      try { const r = await window.storage.get(NAME_KEY); if (alive && r.value) setName(r.value); } catch {}
+    })();
+    return () => { alive = false; };
+  }, []);
+  const defName = name || (acct && acct.name ? acct.name.split(/\s+/)[0] : "");
+  const send = async () => {
+    const code = encodeCompare(myCompareData(races, tracking, defName, supCount));
+    try { const r = await shareText(`${t.cmpMsg(code)}\n${PLAY_URL}`); if (r === "copied") onToast("toastCodeCopied"); }
+    catch (e) { if (!/cancel|abort/i.test(String((e && e.message) || e))) onToast("errShare"); }
+  };
+  return (
+    <div className="backup-zone cmp-zone" data-testid="compare-zone">
+      <div className="dz-text">
+        <p className="dz-p">{t.cmpP}</p>
+        {friend && <p className="sup-count" data-testid="compare-last">{t.cmpLast(friend.n || t.cmpFriend)}</p>}
+      </div>
+      <div className="bz-actions">
+        <button type="button" className="btn btn-primary" onClick={send} data-testid="compare-send"><ShareIco /> {t.cmpSend}</button>
+        <button type="button" className="btn btn-outline" onClick={() => setOpen(true)} data-testid="compare-enter">{friend ? t.cmpShow : t.cmpEnter}</button>
+      </div>
+      {open && (
+        <CompareSheet me={myCompareData(races, tracking, defName, supCount)} friend={friend} name={name}
+          onName={(v) => { setName(v); try { window.storage.set(NAME_KEY, v).catch(() => {}); } catch {} }}
+          onFriend={(f, raw) => { setFriend(f); try { window.storage.set(FRIEND_KEY, raw).catch(() => {}); } catch {} }}
+          onClose={() => setOpen(false)} />
+      )}
+    </div>
+  );
+}
+
+function CompareSheet({ me, friend, name, onName, onFriend, onClose }) {
+  const t = useT();
+  const lang = useLang();
+  const [text, setText] = useState("");
+  const [err, setErr] = useState("");
+  const [f, setF] = useState(friend);
+  useEffect(() => {
+    const esc = (e) => {
+      if (e.key !== "Escape") return;
+      const all = document.querySelectorAll('[aria-modal="true"]');
+      const me2 = all[all.length - 1];
+      if (me2 && me2.getAttribute("data-testid") === "compare-sheet") onClose();
+    };
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [onClose]);
+  const go = () => {
+    const d = decodeCompare(text);
+    if (!d) return setErr(t.cmpBad);
+    setErr(""); setF(d); onFriend(d, encodeCompare({ v: 1, ...d }));
+  };
+  const loc = lang === "sr" ? "sr-Latn-RS" : "en-GB";
+  const hrs = (s) => `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")} h`;
+  const rows = f ? [
+    [t.cmpKm, me.km, f.km, (v) => `${v.toLocaleString(loc)} km`, 1],
+    [t.cmpRaces, me.r, f.r, (v) => String(v), 1],
+    [t.cmpGain, me.g, f.g, (v) => `${v.toLocaleString(loc)} m`, 1],
+    [t.cmpTime, me.s, f.s, hrs, 1],
+    ...CMP_PR.filter((k) => me.pr[k] || f.pr[k]).map((k) => [t.cmpPR(Number(k).toLocaleString(loc)), me.pr[k] || 0, f.pr[k] || 0, (v) => (v ? fmtSecs(v) : "—"), -1]),
+  ] : [];
+  let a = 0, b = 0;
+  const win = (x, y, dir) => { if (!x && !y) return 0; if (dir < 0) { if (!x) return 2; if (!y) return 1; return x < y ? 1 : x > y ? 2 : 0; } return x > y ? 1 : x < y ? 2 : 0; };
+  rows.forEach(([, x, y, , d]) => { const w = win(x, y, d); if (w === 1) a++; if (w === 2) b++; });
+  const fname = (f && f.n) || t.cmpFriend;
+  return (
+    <FormSheet titleId="cmp-h" title={t.cmpH} onClose={onClose} testid="compare-sheet"
+      footer={<><button type="button" className="btn btn-outline" onClick={onClose}>{t.close}</button><button type="button" className="btn btn-primary" onClick={go} data-testid="compare-go">{t.cmpGo}</button></>}>
+      <div className="fld fld-wide">
+        <label className="lab" htmlFor="cmp-name">{t.cmpName}</label>
+        <input id="cmp-name" className="input" value={name} maxLength={30} onChange={(e) => onName(e.target.value)} data-testid="compare-name" />
+      </div>
+      <div className="fld fld-wide">
+        <label className="lab" htmlFor="cmp-code">{t.cmpPaste}</label>
+        <textarea id="cmp-code" className="input cmp-code" rows={3} value={text} onChange={(e) => setText(e.target.value)} data-testid="compare-code" />
+        {err && <p className="err" role="alert">{err}</p>}
+      </div>
+      {f && (
+        <div className="cmp-table" data-testid="compare-table">
+          <div className="cmp-head"><span>{t.cmpSeason(me.y)}</span><b>{t.cmpYou}</b><b>{fname}</b></div>
+          {rows.map(([lab, x, y, fmt, d]) => {
+            const w = win(x, y, d);
+            return (
+              <div key={lab} className="cmp-row">
+                <span>{lab}</span>
+                <b className={w === 1 ? "cmp-win" : ""}>{fmt(x)}</b>
+                <b className={w === 2 ? "cmp-win" : ""}>{fmt(y)}</b>
+              </div>
+            );
+          })}
+          <div className="cmp-score"><span>{t.cmpYou}</span><b>{t.cmpScore(a, b)}</b><span>{fname}</span></div>
+          {f.b && <div className="sup-badge-row"><span className={`sup-badge sb-${f.b}`}><span aria-hidden="true">♥</span> {fname} · {t.badge[f.b]}</span></div>}
+        </div>
+      )}
+    </FormSheet>
+  );
+}
+
+// Značka podržavaoca: bronzana od 1, srebrna od 5, zlatna od 10 odgledanih reklama.
+const BADGES = [{ n: 10, k: "gold" }, { n: 5, k: "silver" }, { n: 1, k: "bronze" }];
+const badgeOf = (n) => BADGES.find((b) => n >= b.n) || null;
+const nextBadgeOf = (n) => [...BADGES].reverse().find((b) => n < b.n) || null;
+
+function SupBadge({ count, testid }) {
+  const t = useT();
+  const b = badgeOf(count);
+  if (!b) return null;
+  return <span className={`sup-badge sb-${b.k}`} data-testid={testid || "sup-badge"}><span aria-hidden="true">♥</span> {t.badge[b.k]}</span>;
+}
+
+function useSupportCount() {
   const [count, setCount] = useState(0);
   useEffect(() => {
     let alive = true;
@@ -2809,6 +3022,14 @@ function SupportZone({ onToast }) {
     })();
     return () => { alive = false; };
   }, []);
+  return [count, setCount];
+}
+
+function SupportZone({ onToast, count, setCount }) {
+  const t = useT();
+  const [busy, setBusy] = useState(false);
+  const next = nextBadgeOf(count);
+  const prevN = (BADGES.find((b) => count >= b.n) || { n: 0 }).n;
   const watch = async () => {
     if (busy || !window.__rewardAd) return;
     setBusy(true);
@@ -2833,7 +3054,14 @@ function SupportZone({ onToast }) {
       <div className="dz-text">
         <h2 className="bz-h"><span aria-hidden="true">♥</span> {t.supTitle}</h2>
         <p className="dz-p">{t.supBody}</p>
+        {count > 0 && <div className="sup-badge-row"><SupBadge count={count} /></div>}
         {count > 0 && <p className="sup-count" data-testid="support-count">{t.supCount(count)}</p>}
+        {next ? (
+          <>
+            <div className="sup-prog" aria-hidden="true"><i style={{ width: `${Math.round(((count - prevN) / (next.n - prevN)) * 100)}%` }} /></div>
+            <p className="sup-next" data-testid="support-next">{t.badgeNext(next.n - count, t.badgeShort[next.k])}</p>
+          </>
+        ) : <p className="sup-next">{t.badgeTop}</p>}
       </div>
       <div className="bz-actions">
         <button type="button" className="btn btn-primary" onClick={watch} disabled={busy} data-testid="support-watch">
@@ -2844,7 +3072,7 @@ function SupportZone({ onToast }) {
   );
 }
 
-function AccountZone({ acct, sync, onSignIn, onSync, onSignOut, onDelete }) {
+function AccountZone({ acct, sync, onSignIn, onSync, onSignOut, onDelete, supCount = 0 }) {
   const t = useT();
   const lang = useLang();
   const time = (iso) => new Date(iso).toLocaleTimeString(lang === "sr" ? "sr-Latn-RS" : "en-GB", { hour: "2-digit", minute: "2-digit" });
@@ -2856,6 +3084,7 @@ function AccountZone({ acct, sync, onSignIn, onSync, onSignOut, onDelete }) {
         {acct ? (
           <>
             <p className="acct-who" data-testid="acct-who">{t.acctAs(acct.email || acct.name || "Google")}</p>
+            {supCount > 0 && <div className="sup-badge-row"><SupBadge count={supCount} testid="acct-badge" /></div>}
             {status && <p className={`dz-p${sync.s === "err" ? " acct-err" : ""}`} data-testid="acct-sync">{status}</p>}
           </>
         ) : (
@@ -3090,6 +3319,14 @@ function AddRace({ onAdd, onClose }) {
 /* --------------------------- tabovi ------------------------------- */
 
 const HOME_CC_KEY = "trke-home-cc";
+// Nedeljno obaveštenje „nove trke u tvojoj zemlji": pamti već viđene trke za izabranu zemlju.
+const NEW_RACES_KEY = "trke-nove-u-zemlji";
+const NEW_RACES_ID = 2000000001;
+function nextSaturday10(now = new Date()) {
+  const d = new Date(now); d.setHours(10, 0, 0, 0);
+  while (d.getDay() !== 6 || d.getTime() <= now.getTime()) { d.setDate(d.getDate() + 1); d.setHours(10, 0, 0, 0); }
+  return d;
+}
 const kmKey = (km) => String(Math.round(km * 10) / 10);
 
 // Izabrana deonica za „Zanima me”/„Prijavljen”: samo ako trka i dalje ima tu dužinu.
@@ -3268,7 +3505,7 @@ function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOp
   );
 }
 
-function StatsTab({ races, tracking, onOpen, onFind, onShare, children }) {
+function StatsTab({ races, tracking, onOpen, onFind, onShare, compare, children }) {
   const t = useT();
   const lang = useLang();
   const byId = useMemo(() => new Map(races.map((r) => [r.id, r])), [races]);
@@ -3326,6 +3563,17 @@ function StatsTab({ races, tracking, onOpen, onFind, onShare, children }) {
               </button>
             ))}
           </div>
+          {period !== "all" && list.length > 0 && (
+            <section className="hero-card hero-card-plain year-card" data-testid="year-card">
+              <h2 className="hc-name">{t.yearH(period)}</h2>
+              <p className="hc-p">{t.yearP}</p>
+              <div className="hc-btns">
+                <button type="button" className="btn btn-primary" data-testid="share-year" onClick={() => onShare(yearShareCard(period, list, t, lang))}>
+                  <ShareIco /> {t.yearBtn}
+                </button>
+              </div>
+            </section>
+          )}
           <section>
             <SecHead link={<><ShareIco /> {t.share}</>} testid="share-stats" onLink={() => onShare({
               kind: "stats", file: "moje-trke-statistika.png",
@@ -3364,6 +3612,10 @@ function StatsTab({ races, tracking, onOpen, onFind, onShare, children }) {
             </div>
           </section>
           <section>
+            <SecHead>{t.cmpH}</SecHead>
+            {compare}
+          </section>
+          <section>
             <SecHead>{t.finishedH(list.length)}</SecHead>
             <div className="rows-list">
               {list.map((x) => (
@@ -3374,8 +3626,94 @@ function StatsTab({ races, tracking, onOpen, onFind, onShare, children }) {
           </section>
         </>
       )}
+      {children && (
+        <section>
+          <SecHead>{t.dataH}</SecHead>
+          {children}
+        </section>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------- profil ------------------------------- */
+
+const PHOTO_KEY = "trke-profil-slika";
+
+// Slika profila: izreže se na kvadrat i smanji na 256×256 (JPEG), pa se čuva lokalno.
+function shrinkPhoto(file) {
+  return new Promise((ok, no) => {
+    const rd = new FileReader();
+    rd.onerror = no;
+    rd.onload = () => {
+      const img = new Image();
+      img.onerror = no;
+      img.onload = () => {
+        const S = 256, side = Math.min(img.width, img.height);
+        const c = document.createElement("canvas"); c.width = S; c.height = S;
+        c.getContext("2d").drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, S, S);
+        ok(c.toDataURL("image/jpeg", 0.85));
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  });
+}
+
+function ProfileTab({ races, tracking, acct, supCount, onToast, children }) {
+  const t = useT();
+  const lang = useLang();
+  const [photo, setPhoto] = useState("");
+  const [name, setName] = useState("");
+  const fileRef = useRef(null);
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try { const r = await window.storage.get(PHOTO_KEY); if (alive && r.value) setPhoto(r.value); } catch {}
+      try { const r = await window.storage.get(NAME_KEY); if (alive && r.value) setName(r.value); } catch {}
+    })();
+    return () => { alive = false; };
+  }, []);
+  const saveName = (v) => { setName(v); try { window.storage.set(NAME_KEY, v).catch(() => {}); } catch {} };
+  const pick = async (e) => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    try {
+      const url = await shrinkPhoto(f);
+      setPhoto(url);
+      try { await window.storage.set(PHOTO_KEY, url); } catch {}
+    } catch { onToast("errPhoto"); }
+  };
+  const dropPhoto = () => { setPhoto(""); try { window.storage.delete(PHOTO_KEY).catch(() => {}); } catch {} };
+  const shown = name || (acct && acct.name) || "";
+  const initial = (shown || (acct && acct.email) || "?").trim().charAt(0).toUpperCase();
+  const y = String(new Date().getFullYear());
+  const byId = useMemo(() => new Map(races.map((r) => [r.id, r])), [races]);
+  const yr = Object.entries(tracking).filter(([id, e]) => e.result && byId.get(id)?.date.startsWith(y));
+  const km = Math.round(yr.reduce((a, [, e]) => a + e.result.km, 0));
+  return (
+    <div className="tab-pane" data-testid="tab-profile-pane">
+      <section className="prof-card" data-testid="profile-card">
+        <button type="button" className="prof-av" onClick={() => fileRef.current && fileRef.current.click()} aria-label={photo ? t.profPhotoChange : t.profPhoto} data-testid="profile-photo">
+          {photo ? <img src={photo} alt="" /> : <span>{initial}</span>}
+          {badgeOf(supCount) && <i className={`prof-av-b sb-${badgeOf(supCount).k}`} aria-hidden="true">♥</i>}
+        </button>
+        <input ref={fileRef} type="file" accept="image/*" hidden onChange={pick} data-testid="profile-file" />
+        <div className="prof-main">
+          <label className="lab" htmlFor="prof-name">{t.profName}</label>
+          <input id="prof-name" className="input prof-name" value={name} maxLength={30} placeholder={(acct && acct.name) || t.profNamePh} onChange={(e) => saveName(e.target.value)} data-testid="profile-name" />
+          {acct && acct.email && <p className="acct-who">{acct.email}</p>}
+          {supCount > 0 && <div className="sup-badge-row"><SupBadge count={supCount} testid="profile-badge" /></div>}
+          <p className="dz-p">{yr.length ? t.profYear(y, km.toLocaleString(lang === "sr" ? "sr-Latn-RS" : "en-GB"), yr.length) : t.profNoRuns}</p>
+        </div>
+        <div className="prof-btns">
+          <button type="button" className="btn btn-outline" onClick={() => fileRef.current && fileRef.current.click()}>{photo ? t.profPhotoChange : t.profPhoto}</button>
+          {photo && <button type="button" className="btn btn-outline" onClick={dropPhoto} data-testid="profile-photo-del">{t.profPhotoDel}</button>}
+        </div>
+        <p className="hint">{t.profLocal}</p>
+      </section>
       <section>
-        <SecHead>{t.dataH}</SecHead>
         {children}
       </section>
     </div>
@@ -3388,6 +3726,7 @@ function TabBar({ tab, setTab }) {
     ["home", t.tabHome, <path key="p" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />],
     ["races", t.tabRaces, <g key="g"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></g>],
     ["stats", t.tabStats, <path key="p" d="M5 20V11M12 20V5M19 20v-7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />],
+    ["profile", t.tabProfile, <g key="g"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M4.5 20.5c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></g>],
   ];
   return (
     <nav className="tabbar" aria-label="Moje trke">
@@ -3503,7 +3842,32 @@ async function makeShareImage(card, t) {
   let y = 335;
   const label = (txt, col) => { font(700, 34, MONO); g.fillStyle = col || C.ochre; g.letterSpacing = "4px"; g.fillText(txt.toUpperCase(), X, y); g.letterSpacing = "0px"; };
 
-  if (card.kind === "stats") {
+  if (card.kind === "year") {
+    font(800, 96, DISP); g.fillStyle = C.snow; g.fillText(card.title.toUpperCase(), X, y + 70);
+    y += 90;
+    font(800, 220, DISP); g.fillStyle = C.ochre; const km = String(card.km);
+    g.fillText(km, X - 8, y + 190); const kw = g.measureText(km).width;
+    font(600, 80, DISP); g.fillStyle = C.snow; g.fillText("km", X + kw + 14, y + 190);
+    y += 225;
+    const boxes = [[card.races, t.shareRaces], [`${card.gain} m`, t.shareGain], [`${card.hrs} h`, t.shareCourse]];
+    const bw = (MW - 40) / 3;
+    boxes.forEach(([val, lab], i) => {
+      const bx = X + i * (bw + 20);
+      rrect(bx, y, bw, 140, 22); g.fillStyle = C.panel; g.fill(); g.strokeStyle = C.contour; g.lineWidth = 3; g.stroke();
+      const fs = fit(String(val), 700, 68, DISP, bw - 40); g.fillStyle = C.snow; g.fillText(String(val), bx + 24, y + 20 + fs * 0.85);
+      font(600, 26, MONO); g.fillStyle = C.grey; g.fillText(lab.toUpperCase(), bx + 24, y + 118);
+    });
+    y += 165;
+    card.rows.forEach(([lab, val], i) => {
+      rrect(X, y, MW, 74, 18); g.fillStyle = i % 2 ? "rgba(255,255,255,0.03)" : C.panel; g.fill();
+      font(600, 26, MONO); g.fillStyle = C.grey; g.letterSpacing = "2px"; g.fillText(lab.toUpperCase(), X + 26, y + 46); g.letterSpacing = "0px";
+      const lw = 330;
+      font(600, 32, BODY);
+      let v = val; while (g.measureText(v).width > MW - lw - 30 && v.length > 4) v = v.slice(0, -2).trimEnd() + "…";
+      g.fillStyle = C.snow; g.fillText(v, X + lw, y + 48);
+      y += 84;
+    });
+  } else if (card.kind === "stats") {
     label(card.title); y += 40;
     // velika brojka km
     font(800, 250, DISP); g.fillStyle = C.ochre; const km = String(card.km);
@@ -3644,6 +4008,32 @@ const ShareIco = () => (
     <path d="M8.3 10.8l7.4-4.2M8.3 13.2l7.4 4.2" stroke="currentColor" strokeWidth="2" />
   </svg>
 );
+
+// Kartica „Moja sezona" — pregled jedne godine (decembar/januar: ljudi to rado dele).
+function yearShareCard(year, list, t, lang) {
+  const loc = lang === "sr" ? "sr-Latn-RS" : "en-GB";
+  const fk = (k) => Number(Number(k).toFixed(1)).toLocaleString(loc);
+  const km = list.reduce((a, x) => a + x.res.km, 0);
+  const gain = list.reduce((a, x) => a + (x.res.gain || 0), 0);
+  const secs = list.reduce((a, x) => a + x.res.secs, 0);
+  const hrs = `${Math.floor(secs / 3600)}:${String(Math.floor((secs % 3600) / 60)).padStart(2, "0")}`;
+  const longest = list.reduce((a, x) => (!a || x.res.km > a.res.km ? x : a), null);
+  // najbrži tempo (sekunde po km) među svim rezultatima te godine
+  const best = list.reduce((a, x) => (!a || x.res.secs / x.res.km < a.res.secs / a.res.km ? x : a), null);
+  const ccs = [...new Set(list.map((x) => countryOf(x.race)))];
+  const trail = list.filter((x) => x.race.type === "trail").length;
+  return {
+    kind: "year", file: `moje-trke-sezona-${year}.png`, title: t.yearH(year),
+    km: Math.round(km), races: list.length, gain, hrs,
+    rows: [
+      [t.yearLongest, `${fk(longest.res.km)} km · ${longest.race.name}`],
+      [t.yearBest, `${pace(best.res.secs, best.res.km)} · ${fk(best.res.km)} km · ${best.race.name}`],
+      [t.yearCountries, `${ccs.map(flagOf).join(" ")}  ${ccs.length}`],
+      [t.yearMix, `${trail} · ${list.length - trail}`],
+    ],
+    text: t.shareTextYear(year, Math.round(km), list.length),
+  };
+}
 
 // Kartica za trku (sledeća trka / detalji / rezultat).
 function raceShareCard(race, entry, t, lang) {
@@ -3986,6 +4376,7 @@ export default function App() {
   const [saveErr, setSaveErr] = useState("");
   const [storageOff, setStorageOff] = useState(false);
   const [acct, setAcct] = useState(null);
+  const [supCount, setSupCount] = useSupportCount();
   const [syncSt, setSyncSt] = useState({ s: "idle", at: "" });
   const [delAcct, setDelAcct] = useState(false);
   const stateRef = useRef(state);
@@ -4132,10 +4523,10 @@ export default function App() {
 
   const races = useMemo(
     () =>
-      [...calendar.races, ...state.custom]
+      [...calendar.races.map((r) => (lang === "en" && r.cityEn ? { ...r, city: r.cityEn } : r)), ...state.custom]
         .map((r) => applyEdit(r, state.edits[r.id]))
         .sort((a, b) => a.date.localeCompare(b.date)),
-    [calendar, state.custom, state.edits]
+    [calendar, state.custom, state.edits, lang]
   );
 
   const setStatus = useCallback((id, status) => {
@@ -4531,10 +4922,48 @@ export default function App() {
     const ln = nativeLN();
     if (!ln || permission !== "granted") return;
     ln.getPending()
-      .then((p) => (p.notifications.length ? ln.cancel({ notifications: p.notifications.map((n) => ({ id: n.id })) }) : null))
+      .then((p) => {
+        const old = p.notifications.filter((n) => n.id !== NEW_RACES_ID);
+        return old.length ? ln.cancel({ notifications: old.map((n) => ({ id: n.id })) }) : null;
+      })
       .then(() => (nativePlan.length ? ln.schedule({ notifications: nativePlan }) : null))
       .catch(() => {});
   }, [nativePlan, permission]);
+
+  // Nove trke u izabranoj zemlji: kad osveženi kalendar donese trke koje ranije nisu viđene,
+  // zakaže se jedno obaveštenje za subotu u 10:00 (nove trke stižu u isto obaveštenje).
+  useEffect(() => {
+    const ln = nativeLN();
+    if (!ln || permission !== "granted" || !/^[A-Z]{2}$/.test(String(homeCC))) return;
+    let alive = true;
+    (async () => {
+      let st = null;
+      try { const r = await window.storage.get(NEW_RACES_KEY); st = JSON.parse(r.value); } catch {}
+      const today = new Date().toISOString().slice(0, 10);
+      const mine = calendar.races.filter((r) => countryOf(r) === homeCC && r.date >= today);
+      const save = (v) => { try { window.storage.set(NEW_RACES_KEY, JSON.stringify(v)).catch(() => {}); } catch {} };
+      if (!st || st.cc !== homeCC || !Array.isArray(st.known)) { save({ cc: homeCC, known: mine.map((r) => r.id), pending: null }); return; }
+      const known = new Set(st.known);
+      const fresh = mine.filter((r) => !known.has(r.id));
+      if (!fresh.length || !alive) return;
+      const pend = st.pending && st.pending.at > Date.now() ? st.pending : null;
+      const ids = [...new Set([...(pend ? pend.ids : []), ...fresh.map((r) => r.id)])];
+      const byId = new Map(calendar.races.map((r) => [r.id, r]));
+      const names = ids.map((id) => byId.get(id)?.name).filter(Boolean);
+      if (!names.length) return;
+      const at = pend ? new Date(pend.at) : nextSaturday10();
+      try {
+        await ln.schedule({ notifications: [{
+          id: NEW_RACES_ID,
+          title: t.newRacesTitle(names.length, countryName(homeCC, lang)),
+          body: names.slice(0, 3).join(", ") + (names.length > 3 ? t.newRacesMore(names.length - 3) : ""),
+          schedule: { at, allowWhileIdle: true },
+        }] });
+        save({ cc: homeCC, known: [...known, ...fresh.map((r) => r.id)], pending: { at: at.getTime(), ids } });
+      } catch {}
+    })();
+    return () => { alive = false; };
+  }, [calendar, homeCC, permission, lang, t]);
 
   // Fire at most one system notification per race per day, and only while the app is open.
   useEffect(() => {
@@ -4769,8 +5198,15 @@ export default function App() {
 
       {tab === "stats" && (
         <main className="main main-tab">
-          <StatsTab races={races} tracking={state.tracking} onOpen={setDetailId} onFind={findRaces} onShare={setShareCard}>
-            {typeof window !== "undefined" && window.__rewardAd && <SupportZone onToast={setToast} />}
+          <StatsTab races={races} tracking={state.tracking} onOpen={setDetailId} onFind={findRaces} onShare={setShareCard}
+            compare={<CompareZone races={races} tracking={state.tracking} acct={acct} supCount={supCount} onToast={setToast} />} />
+        </main>
+      )}
+
+      {tab === "profile" && (
+        <main className="main main-tab">
+          <ProfileTab races={races} tracking={state.tracking} acct={acct} supCount={supCount} onToast={setToast}>
+            {typeof window !== "undefined" && window.__rewardAd && <SupportZone onToast={setToast} count={supCount} setCount={setSupCount} />}
             {cloudAvailable() && (
               <AccountZone
                 acct={acct}
@@ -4779,6 +5215,7 @@ export default function App() {
                 onSync={() => syncNow(acct)}
                 onSignOut={signOut}
                 onDelete={() => setDelAcct(true)}
+                supCount={supCount}
               />
             )}
             <div className="backup-zone" data-testid="backup-zone">
@@ -4817,7 +5254,7 @@ export default function App() {
                 )}
               </div>
             </footer>
-          </StatsTab>
+          </ProfileTab>
         </main>
       )}
 
@@ -5205,6 +5642,36 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .sup-zone { border-color: rgba(224,166,60,.45); background: linear-gradient(180deg, rgba(224,166,60,.10), var(--panel)); }
 .sup-zone .bz-h span { color: var(--ochre, #E0A63C); }
 .sup-count { font-size: 13px; color: var(--snow); margin-top: 6px; }
+.sup-badge-row { margin-top: 8px; }
+.prof-card { display: grid; grid-template-columns: 96px 1fr; gap: 14px 16px; align-items: start; background: var(--panel); border: 1px solid var(--contour); border-radius: 18px; padding: 18px; margin-bottom: 18px; }
+.prof-av { position: relative; width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--contour); background: #31465A; color: var(--snow); font-family: var(--disp); font-size: 40px; font-weight: 700; padding: 0; overflow: visible; cursor: pointer; }
+.prof-av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.prof-av span { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.prof-av-b { position: absolute; right: -2px; bottom: -2px; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 14px; border: 3px solid var(--panel); }
+.prof-main { min-width: 0; }
+.prof-name { margin-top: 4px; }
+.prof-btns { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
+.prof-btns .btn { flex: 1; }
+.prof-card .hint { grid-column: 1 / -1; margin: 0; }
+.sup-badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; }
+.sb-bronze { background: linear-gradient(135deg, #c98b4f, #8b5a2b); color: #fff; }
+.sb-silver { background: linear-gradient(135deg, #e6edf2, #9aa9b6); color: #16202B; }
+.sb-gold { background: linear-gradient(135deg, #ffd36b, #E0A63C); color: #16202B; }
+.sup-prog { height: 6px; border-radius: 6px; background: var(--contour); overflow: hidden; margin-top: 10px; }
+.sup-prog i { display: block; height: 100%; background: linear-gradient(90deg, #c0c8d0, var(--ochre, #E0A63C)); }
+.sup-next { font-size: 12.5px; color: #B7C9D6; margin-top: 6px; }
+.cmp-code { font-family: var(--mono, monospace); font-size: 13px; }
+.cmp-table { margin-top: 14px; border: 1px solid var(--contour); border-radius: 14px; overflow: hidden; }
+.cmp-head, .cmp-row, .cmp-score { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; padding: 10px 12px; align-items: center; }
+.cmp-head { background: var(--panel); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #B7C9D6; }
+.cmp-head b { color: var(--snow); text-align: right; }
+.cmp-row { border-top: 1px solid var(--contour); font-size: 14px; }
+.cmp-row span { color: #C5D5E1; }
+.cmp-row b { text-align: right; font-variant-numeric: tabular-nums; }
+.cmp-win { color: var(--ochre, #E0A63C); }
+.cmp-score { border-top: 1px solid var(--contour); background: var(--panel); font-size: 14px; }
+.cmp-score b { text-align: center; font-size: 20px; color: var(--ochre, #E0A63C); }
+.cmp-score span:last-child { text-align: right; }
 .acct-who { font-size: 14px; color: var(--snow); margin-top: 4px; overflow-wrap: anywhere; }
 .acct-err { color: #FFB3C0; }
 .btn.acct-del { color: #FFB3C0; border-color: rgba(214,70,95,.5); }
