@@ -48,8 +48,11 @@ function loadRaces() {
 
 function writeSeed() {
   const { all, reg } = loadRaces();
+  // Engleska imena gradova (data/data-gradovi-en.js): ceo naziv ili delovi oko „, " i crta.
+  const EN = require(path.join(ROOT, "data", "data-gradovi-en.js"));
+  const cityEn = (c) => EN[c] || c.split(/(, | — | – | - )/).map((p) => EN[p] || p).join("");
   const races = all.map(([id, name, city, country, type, date, dists]) => ({
-    id, name, city, country, type, date,
+    id, name, city, ...(cityEn(city) !== city ? { cityEn: cityEn(city) } : {}), country, type, date,
     distances: dists.map(([km, gain]) => ({ km, gain })),
     ...(reg[id] ? { reg: reg[id] } : {}),
   }));
@@ -172,6 +175,8 @@ function androidShell(shell) {
       });
     };
   }
+  // Tekst za „Uporedi sa prijateljem": sistemski „Deli" (Viber, WhatsApp, poruke…).
+  if (SH) window.__nativeShareText = function (text) { return SH.share({ title: "Moje trke", text: text, dialogTitle: "Moje trke" }); };
   // Nalog (Google prijava) i sinhronizacija (Firestore) — samo kad postoji assets/android/google-services.json.
   var FB_ON = ${JSON.stringify(fs.existsSync(path.join(ROOT, "assets", "android", "google-services.json")))};
   var FA = FB_ON ? (P.FirebaseAuthentication || (reg ? reg("FirebaseAuthentication") : null)) : null;
