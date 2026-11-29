@@ -1,5 +1,6 @@
 rules_version = '2';
 // Moje trke: svaki korisnik čita i piše samo svoj dokument users/{uid}.
+// Izazovi prijatelja: challenges/{kod} — najviše dva člana, svako menja samo svoj napredak.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid} {
@@ -8,6 +9,29 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['data', 'updated', 'v'])
         && request.resource.data.data is string
         && request.resource.data.data.size() < 900000;
+    }
+    match /challenges/{code} {
+      allow get: if request.auth != null;
+      allow list: if false;
+      allow create: if request.auth != null
+        && code.matches('^[A-Z0-9]{6}$')
+        && request.resource.data.keys().hasOnly(['v', 'kind', 'start', 'end', 'race', 'raceName', 'owner', 'members', 'created', 'p'])
+        && request.resource.data.kind in ['km', 'race']
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.members == [request.auth.uid]
+        && request.resource.data.p.keys().hasOnly([request.auth.uid]);
+      allow update: if request.auth != null && (
+        (request.auth.uid in resource.data.members
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['p'])
+          && request.resource.data.p.diff(resource.data.p).affectedKeys().hasOnly([request.auth.uid]))
+        ||
+        (resource.data.members.size() == 1
+          && !(request.auth.uid in resource.data.members)
+          && request.resource.data.members == resource.data.members.concat([request.auth.uid])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'p'])
+          && request.resource.data.p.diff(resource.data.p).affectedKeys().hasOnly([request.auth.uid]))
+      );
+      allow delete: if request.auth != null && request.auth.uid == resource.data.owner;
     }
     match /{document=**} {
       allow read, write: if false;

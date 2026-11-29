@@ -1534,6 +1534,20 @@ const STR = {
     supLoading: "Učitavam reklamu…",
     supCount: (n) => `Bodovi podrške: ${n}. Hvala!`,
     toastThanks: "Hvala na podršci!",
+    chalH: "Izazovi prijatelja", chalP: "Ko istrči više kilometara ili je brži na istoj trci? Napredak se osvežava sam za oboje.",
+    chalSignP: "Prijavi se preko Google-a da bi izazvao prijatelja — napredak se tada osvežava sam za oboje.",
+    chalNew: "Novi izazov", chalHaveCode: "Imam kod", chalReady: "Izazov je spreman", chalCreate: "Napravi izazov", chalSend: "Pošalji",
+    chalKind: "Vrsta izazova", chalKindKm: "Kilometri", chalKindKmP: "Ko istrči više km na trkama do roka", chalKindRace: "Ista trka", chalKindRaceP: "Ko je brži na trci na koju ste oboje prijavljeni",
+    chalUntil: "Do kada", chalEnd: { month: "Kraj meseca", d30: "30 dana", year: "Kraj godine" }, chalWhichRace: "Trka",
+    chalNoRaces: "Prvo označi trku kao „Prijavljen” ili „Zanima me”.", chalPickRace: "Izaberi trku.", chalErr: "Izazov nije napravljen. Proveri internet i pokušaj ponovo.",
+    chalCodeP: "Pošalji ovaj kod prijatelju. On ga upisuje u Profil → Izazovi prijatelja → Imam kod.",
+    chalKmMsg: (d) => `Ko istrči više kilometara na trkama do ${d}`, chalRaceMsg: (n) => `Ko je brži na trci ${n}`,
+    chalMsg: (what, code) => `Izazivam te u aplikaciji Moje trke! ${what}. Otvori Profil → Izazovi prijatelja → Imam kod i upiši: ${code}`,
+    chalEnterCode: "Kod izazova", chalAccept: "Prihvati izazov", chalBad: "Kod nije pronađen. Proveri da li je dobro prepisan.", chalFull: "U ovom izazovu već su dve osobe.",
+    chalKmLbl: (d) => `Kilometri · do ${d}`, chalRaceLbl: (n) => `Ista trka · ${n}`,
+    chalDaysLeft: (n) => (n <= 0 ? "poslednji dan" : `još ${n} ${srPl(n, "dan", "dana", "dana")}`), chalOpen: (c) => `čeka prijatelja · ${c}`, chalDone: "završeno",
+    chalWaiting: "čeka", chalAfterRace: "posle trke", chalNoTime: "bez vremena", chalWon: "Pobeda! Ti si pobednik izazova.", chalLost: (n) => `${n} je pobedio ovaj put.`, chalTie: "Nerešeno!",
+    chalWins: (n) => `Pobede u izazovima: ${n}`, chalHomeH: "Izazovi", chalAll: "Profil →", toastChalJoined: "Izazov je prihvaćen!",
     badge: { bronze: "Bronzani podržavalac", silver: "Srebrni podržavalac", gold: "Zlatni podržavalac" },
     badgeShort: { bronze: "bronzane", silver: "srebrne", gold: "zlatne" },
     badgeNext: (k, b) => `Još ${k} ${srPl(k, "bod", "boda", "bodova")} do ${b} značke.`,
@@ -1731,6 +1745,20 @@ const STR = {
     supLoading: "Loading ad…",
     supCount: (n) => `Support points: ${n}. Thank you!`,
     toastThanks: "Thanks for your support!",
+    chalH: "Challenge a friend", chalP: "Who runs more kilometres, or who's faster at the same race? Progress updates by itself for both of you.",
+    chalSignP: "Sign in with Google to challenge a friend — progress then updates by itself for both of you.",
+    chalNew: "New challenge", chalHaveCode: "I have a code", chalReady: "Your challenge is ready", chalCreate: "Create challenge", chalSend: "Send",
+    chalKind: "Challenge type", chalKindKm: "Kilometres", chalKindKmP: "Who runs more race km by the deadline", chalKindRace: "Same race", chalKindRaceP: "Who's faster at a race you're both entered in",
+    chalUntil: "Until", chalEnd: { month: "End of month", d30: "30 days", year: "End of year" }, chalWhichRace: "Race",
+    chalNoRaces: "First mark a race as “Entered” or “Interested”.", chalPickRace: "Choose a race.", chalErr: "The challenge wasn't created. Check your connection and try again.",
+    chalCodeP: "Send this code to a friend. They enter it in Profile → Challenge a friend → I have a code.",
+    chalKmMsg: (d) => `Who runs more race kilometres by ${d}`, chalRaceMsg: (n) => `Who's faster at ${n}`,
+    chalMsg: (what, code) => `I challenge you on Moje trke! ${what}. Open Profile → Challenge a friend → I have a code and enter: ${code}`,
+    chalEnterCode: "Challenge code", chalAccept: "Accept challenge", chalBad: "Code not found. Check it was copied correctly.", chalFull: "This challenge already has two people.",
+    chalKmLbl: (d) => `Kilometres · by ${d}`, chalRaceLbl: (n) => `Same race · ${n}`,
+    chalDaysLeft: (n) => (n <= 0 ? "last day" : `${n} ${n === 1 ? "day" : "days"} left`), chalOpen: (c) => `waiting for a friend · ${c}`, chalDone: "finished",
+    chalWaiting: "waiting", chalAfterRace: "after the race", chalNoTime: "no time yet", chalWon: "You won the challenge!", chalLost: (n) => `${n} won this time.`, chalTie: "It's a tie!",
+    chalWins: (n) => `Challenges won: ${n}`, chalHomeH: "Challenges", chalAll: "Profile →", toastChalJoined: "Challenge accepted!",
     badge: { bronze: "Bronze supporter", silver: "Silver supporter", gold: "Gold supporter" },
     badgeShort: { bronze: "bronze", silver: "silver", gold: "gold" },
     badgeNext: (k, b) => `${k} more ${k === 1 ? "point" : "points"} to the ${b} badge.`,
@@ -3114,6 +3142,277 @@ function CompareSheet({ me, friend, name, onName, onFriend, onClose }) {
   );
 }
 
+/* ------------------- Izazov prijatelja (Firestore: challenges/{kod}) ------------------- */
+
+const CHAL_KEY = "trke-izazovi";
+const CHAL_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function chalCode() {
+  const a = new Uint32Array(6);
+  try { crypto.getRandomValues(a); } catch { for (let i = 0; i < 6; i++) a[i] = Math.floor(Math.random() * 1e9); }
+  return [...a].map((x) => CHAL_ABC[x % CHAL_ABC.length]).join("");
+}
+function chalDate(iso, lang = "sr") {
+  const d = parseDate(iso);
+  const m = MONTHS[lang][d.getMonth()];
+  return lang === "sr" ? `${d.getDate()}. ${m.toLowerCase()}` : `${d.getDate()} ${m}`;
+}
+const isoOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function chalEnd(k) {
+  const n = new Date();
+  if (k === "month") { const e = new Date(n.getFullYear(), n.getMonth() + 1, 0); return isoOf((e - n) / 864e5 < 7 ? new Date(n.getFullYear(), n.getMonth() + 2, 0) : e); }
+  if (k === "year") return isoOf(new Date(n.getFullYear(), 11, 31));
+  return isoOf(new Date(n.getFullYear(), n.getMonth(), n.getDate() + 30));
+}
+// Moj napredak u izazovu, iz upisanih rezultata.
+function chalMine(c, races, tracking) {
+  if (c.kind === "race") { const e = tracking[c.race]; return e && e.result ? { s: e.result.secs } : {}; }
+  const byId = new Map(races.map((r) => [r.id, r]));
+  let km = 0;
+  for (const [id, e] of Object.entries(tracking)) {
+    const r = byId.get(id);
+    if (r && e.result && r.date >= c.start && r.date <= c.end) km += e.result.km;
+  }
+  return { km: Math.round(km * 10) / 10 };
+}
+function chalState(c, uid) {
+  const me = (c.p && c.p[uid]) || {};
+  const oid = (c.members || []).find((x) => x !== uid);
+  const fr = oid ? (c.p && c.p[oid]) || {} : null;
+  const left = daysUntil(c.end);
+  const over = c.kind === "race" ? (fr && me.s > 0 && fr.s > 0) || left < -7 : left < 0;
+  let win = 0; // 1 = ja, 2 = prijatelj, 3 = nerešeno
+  if (over && fr) {
+    if (c.kind === "race") {
+      if (me.s > 0 && !(fr.s > 0)) win = 1;
+      else if (fr.s > 0 && !(me.s > 0)) win = 2;
+      else if (me.s > 0 && fr.s > 0) win = me.s < fr.s ? 1 : me.s > fr.s ? 2 : 3;
+    } else win = (me.km || 0) > (fr.km || 0) ? 1 : (me.km || 0) < (fr.km || 0) ? 2 : 3;
+  }
+  return { me, fr, over, win, left };
+}
+
+function useChallenges(acct, races, tracking) {
+  const [list, setList] = useState([]);
+  const uid = acct && acct.uid;
+  const codes = () => { try { const a = JSON.parse(localStorage.getItem(CHAL_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } };
+  const saveCodes = (a) => { try { localStorage.setItem(CHAL_KEY, JSON.stringify(a.slice(-20))); } catch {} };
+  const myName = async () => {
+    try { const r = await window.storage.get(NAME_KEY); if (r && r.value) return r.value.slice(0, 30); } catch {}
+    return acct && acct.name ? acct.name.split(/\s+/)[0] : (acct && acct.email ? acct.email.split("@")[0] : "");
+  };
+  const refresh = useCallback(async () => {
+    if (!uid || !window.__cloud) { setList([]); return; }
+    const out = [];
+    for (const k of codes()) {
+      try {
+        const c = await window.__cloud.get("challenges/" + k);
+        if (!c || !(c.members || []).includes(uid)) continue;
+        const mine = chalMine(c, races, tracking);
+        const cur = (c.p && c.p[uid]) || {};
+        if (cur.km !== mine.km || cur.s !== mine.s) {
+          const p = { ...cur, ...mine };
+          await window.__cloud.merge("challenges/" + k, { p: { [uid]: p } });
+          c.p = { ...(c.p || {}), [uid]: p };
+        }
+        out.push({ ...c, code: k });
+      } catch {}
+    }
+    out.sort((a, b) => Number(chalState(a, uid).over) - Number(chalState(b, uid).over) || a.end.localeCompare(b.end));
+    setList(out);
+  }, [uid, races, tracking]);
+  useEffect(() => { refresh(); }, [refresh]);
+  const create = async ({ kind, end, race, raceName }) => {
+    const code = chalCode();
+    const c = { v: 1, kind, start: isoOf(new Date()), end, race: race || "", raceName: raceName || "", owner: uid, members: [uid], created: Date.now() };
+    c.p = { [uid]: { n: await myName(), ...chalMine(c, races, tracking) } };
+    await window.__cloud.set("challenges/" + code, c);
+    saveCodes([...codes().filter((x) => x !== code), code]);
+    await refresh();
+    return code;
+  };
+  const join = async (raw) => {
+    const code = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(-6);
+    if (code.length !== 6) throw new Error("bad");
+    const c = await window.__cloud.get("challenges/" + code);
+    if (!c) throw new Error("bad");
+    const m = c.members || [];
+    if (!m.includes(uid)) {
+      if (m.length >= 2) throw new Error("full");
+      await window.__cloud.merge("challenges/" + code, { members: [...m, uid], p: { [uid]: { n: await myName(), ...chalMine(c, races, tracking) } } });
+    }
+    saveCodes([...codes().filter((x) => x !== code), code]);
+    await refresh();
+    return code;
+  };
+  const wins = list.filter((c) => chalState(c, uid).win === 1).length;
+  return { list, uid, create, join, refresh, wins };
+}
+
+function ChallengeCard({ c, uid, compact }) {
+  const t = useT();
+  const lang = useLang();
+  const { me, fr, over, win, left } = chalState(c, uid);
+  const loc = lang === "sr" ? "sr-Latn-RS" : "en-GB";
+  const fname = (fr && fr.n) || t.cmpFriend;
+  const head = c.kind === "race" ? t.chalRaceLbl(c.raceName) : t.chalKmLbl(chalDate(c.end, lang));
+  const rows = [[t.cmpYou, me], [fname, fr]];
+  const max = Math.max(1, me.km || 0, (fr && fr.km) || 0);
+  const val = (p) => {
+    if (!p) return t.chalWaiting;
+    if (c.kind === "race") return p.s > 0 ? fmtSecs(p.s) : daysUntil(c.end) >= 0 ? t.chalAfterRace : t.chalNoTime;
+    return `${(p.km || 0).toLocaleString(loc)} km`;
+  };
+  return (
+    <div className={`chal-card${over ? " chal-over" : ""}${compact ? " chal-compact" : ""}`} data-testid="chal-card">
+      <div className="chal-top">
+        <span className="chal-lbl">{head}</span>
+        <span className="chal-left">{!fr ? t.chalOpen(c.code) : over ? t.chalDone : c.kind === "race" ? t.inDays(daysUntil(c.end)) : t.chalDaysLeft(left)}</span>
+      </div>
+      {over && fr ? (
+        <p className={`chal-res chal-res-${win}`}>{win === 1 ? t.chalWon : win === 2 ? t.chalLost(fname) : t.chalTie}</p>
+      ) : null}
+      {rows.map(([name, p], i) => {
+        const lead = fr && (c.kind === "race" ? p && p.s > 0 && (!(rows[1 - i][1] || {}).s || p.s < rows[1 - i][1].s) : p && (p.km || 0) > ((rows[1 - i][1] || {}).km || 0));
+        return (
+          <div key={i} className={`chal-row${lead ? " chal-lead" : ""}`}>
+            <span className="chal-name">{name}</span>
+            {c.kind === "km" ? <span className="chal-bar" aria-hidden="true"><i style={{ width: `${p ? Math.round(((p.km || 0) / max) * 100) : 0}%` }} /></span> : <span className="chal-sp" />}
+            <b className="chal-val">{val(p)}</b>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function ChallengeZone({ acct, chal, races, tracking, onSignIn, onToast, onShare }) {
+  const t = useT();
+  const [mk, setMk] = useState(false);
+  const [jn, setJn] = useState(false);
+  if (!acct) {
+    return (
+      <div className="backup-zone chal-zone" data-testid="chal-zone">
+        <div className="dz-text">
+          <h2 className="bz-h">{t.chalH}</h2>
+          <p className="dz-p">{t.chalSignP}</p>
+        </div>
+        <div className="bz-actions"><button type="button" className="btn btn-primary" onClick={onSignIn} data-testid="chal-signin">{t.acctSignIn}</button></div>
+      </div>
+    );
+  }
+  return (
+    <div className="backup-zone chal-zone" data-testid="chal-zone">
+      <div className="dz-text">
+        <h2 className="bz-h">{t.chalH}</h2>
+        <p className="dz-p">{t.chalP}</p>
+        {chal.wins > 0 && <p className="sup-count">{t.chalWins(chal.wins)}</p>}
+      </div>
+      {chal.list.length > 0 && <div className="chal-list">{chal.list.map((c) => <ChallengeCard key={c.code} c={c} uid={chal.uid} compact />)}</div>}
+      <div className="bz-actions">
+        <button type="button" className="btn btn-primary" onClick={() => setMk(true)} data-testid="chal-new">{t.chalNew}</button>
+        <button type="button" className="btn btn-outline" onClick={() => setJn(true)} data-testid="chal-join">{t.chalHaveCode}</button>
+      </div>
+      {mk && <NewChallengeSheet chal={chal} races={races} tracking={tracking} onToast={onToast} onShare={onShare} onClose={() => setMk(false)} />}
+      {jn && <JoinChallengeSheet chal={chal} onToast={onToast} onClose={() => setJn(false)} />}
+    </div>
+  );
+}
+
+function NewChallengeSheet({ chal, races, tracking, onToast, onShare, onClose }) {
+  const t = useT();
+  const lang = useLang();
+  const [kind, setKind] = useState("km");
+  const [end, setEnd] = useState("month");
+  const mine = useMemo(() => races.filter((r) => ["registered", "interested"].includes(tracking[r.id]?.status) && daysUntil(r.date) >= 0).sort((a, b) => a.date.localeCompare(b.date)), [races, tracking]);
+  const [race, setRace] = useState(mine[0] ? mine[0].id : "");
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const raceObj = mine.find((r) => r.id === race);
+  const go = async () => {
+    if (busy) return;
+    if (kind === "race" && !raceObj) return setErr(t.chalPickRace);
+    setBusy(true); setErr("");
+    try {
+      const k = await chal.create(kind === "km" ? { kind, end: chalEnd(end) } : { kind, end: raceObj.date, race: raceObj.id, raceName: raceObj.name });
+      setCode(k);
+    } catch { setErr(t.chalErr); } finally { setBusy(false); }
+  };
+  const what = kind === "km" ? t.chalKmMsg(chalDate(chalEnd(end), lang)) : t.chalRaceMsg(raceObj ? raceObj.name : "");
+  const send = async () => {
+    try { const r = await shareText(`${t.chalMsg(what, code)}\n${PLAY_URL}`); if (r === "copied") onToast("toastCodeCopied"); }
+    catch (e) { if (!/cancel|abort/i.test(String((e && e.message) || e))) onToast("errShare"); }
+  };
+  return (
+    <FormSheet titleId="chal-h" title={code ? t.chalReady : t.chalNew} onClose={onClose} testid="chal-new-sheet"
+      footer={code
+        ? <><button type="button" className="btn btn-outline" onClick={onClose}>{t.close}</button><button type="button" className="btn btn-primary" onClick={send} data-testid="chal-send"><ShareIco /> {t.chalSend}</button></>
+        : <><button type="button" className="btn btn-outline" onClick={onClose}>{t.cancel}</button><button type="button" className="btn btn-primary" onClick={go} disabled={busy} data-testid="chal-create">{t.chalCreate}</button></>}>
+      {code ? (
+        <div className="chal-code-box" data-testid="chal-code">
+          <p className="dz-p">{t.chalCodeP}</p>
+          <div className="chal-code">{code}</div>
+          <p className="dz-p">{what}</p>
+        </div>
+      ) : (
+        <>
+          <div className="fld fld-wide">
+            <span className="lab">{t.chalKind}</span>
+            <div className="chal-kinds">
+              <button type="button" className={`chal-kind${kind === "km" ? " on" : ""}`} onClick={() => setKind("km")} data-testid="chal-kind-km"><b>{t.chalKindKm}</b><span>{t.chalKindKmP}</span></button>
+              <button type="button" className={`chal-kind${kind === "race" ? " on" : ""}`} onClick={() => setKind("race")} data-testid="chal-kind-race"><b>{t.chalKindRace}</b><span>{t.chalKindRaceP}</span></button>
+            </div>
+          </div>
+          {kind === "km" ? (
+            <div className="fld fld-wide">
+              <span className="lab">{t.chalUntil}</span>
+              <div className="chips">
+                {["month", "d30", "year"].map((k) => (
+                  <button key={k} type="button" className={`chip${end === k ? " chip-on" : ""}`} onClick={() => setEnd(k)}>{t.chalEnd[k]} · {chalDate(chalEnd(k), lang)}</button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="fld fld-wide">
+              <label className="lab" htmlFor="chal-race">{t.chalWhichRace}</label>
+              {mine.length ? (
+                <select id="chal-race" className="input" value={race} onChange={(e) => setRace(e.target.value)} data-testid="chal-race">
+                  {mine.map((r) => <option key={r.id} value={r.id}>{r.name} · {chalDate(r.date, lang)}</option>)}
+                </select>
+              ) : <p className="hint">{t.chalNoRaces}</p>}
+            </div>
+          )}
+          {err && <p className="err" role="alert">{err}</p>}
+        </>
+      )}
+    </FormSheet>
+  );
+}
+
+function JoinChallengeSheet({ chal, onToast, onClose }) {
+  const t = useT();
+  const [text, setText] = useState("");
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const go = async () => {
+    if (busy) return;
+    setBusy(true); setErr("");
+    try { await chal.join(text); onToast("toastChalJoined"); onClose(); }
+    catch (e) { setErr(String(e && e.message) === "full" ? t.chalFull : t.chalBad); }
+    finally { setBusy(false); }
+  };
+  return (
+    <FormSheet titleId="chal-j" title={t.chalHaveCode} onClose={onClose} onSubmit={go} testid="chal-join-sheet"
+      footer={<><button type="button" className="btn btn-outline" onClick={onClose}>{t.cancel}</button><button type="button" className="btn btn-primary" onClick={go} disabled={busy} data-testid="chal-join-go">{t.chalAccept}</button></>}>
+      <div className="fld fld-wide">
+        <label className="lab" htmlFor="chal-in">{t.chalEnterCode}</label>
+        <input id="chal-in" className="input chal-in" value={text} maxLength={12} autoCapitalize="characters" placeholder="K7P3QX" onChange={(e) => setText(e.target.value)} data-testid="chal-code-in" />
+        {err && <p className="err" role="alert">{err}</p>}
+      </div>
+    </FormSheet>
+  );
+}
+
 // Značka podržavaoca: bronzana od 1, srebrna od 5, zlatna od 10 odgledanih reklama.
 const BADGES = [{ n: 10, k: "gold" }, { n: 5, k: "silver" }, { n: 1, k: "bronze" }];
 const badgeOf = (n) => BADGES.find((b) => n >= b.n) || null;
@@ -3519,7 +3818,7 @@ function SecHead({ children, link, onLink, testid }) {
   );
 }
 
-function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOpen, onFind, onAdd, onStats, countryCount, onNew, newSeen, onFeedback, onShare }) {
+function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOpen, onFind, onAdd, onStats, countryCount, onNew, newSeen, onFeedback, onShare, chal, onChal }) {
   const t = useT();
   const lang = useLang();
   const next = stats.upcoming;
@@ -3578,6 +3877,13 @@ function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOp
             <button type="button" className="btn btn-primary" onClick={onFind} data-testid="find-race">{t.findRace}</button>
             <button type="button" className="btn btn-outline" onClick={onAdd}>{t.addOwn}</button>
           </div>
+        </section>
+      )}
+
+      {chal && chal.list.length > 0 && (
+        <section data-testid="home-chal">
+          <SecHead link={t.chalAll} onLink={onChal}>{t.chalHomeH}</SecHead>
+          <div className="home-chal">{chal.list.slice(0, 2).map((c) => <ChallengeCard key={c.code} c={c} uid={chal.uid} />)}</div>
         </section>
       )}
 
@@ -4990,6 +5296,7 @@ export default function App() {
     setToast("toastImported");
   }, [importing]);
 
+  const chal = useChallenges(acct, races, state.tracking);
   const stats = useMemo(() => {
     let km = 0, gain = 0, done = 0, reg = 0;
     for (const [id, e] of Object.entries(state.tracking)) {
@@ -5281,6 +5588,8 @@ export default function App() {
             newSeen={newSeen}
             onFeedback={() => setShowFb(true)}
             onShare={setShareCard}
+            chal={chal}
+            onChal={() => goTab("profile")}
           />
         </main>
       )}
@@ -5372,6 +5681,7 @@ export default function App() {
       {tab === "profile" && (
         <main className="main main-tab">
           <ProfileTab races={races} tracking={state.tracking} acct={acct} supCount={supCount} onToast={setToast}>
+            {cloudAvailable() && <ChallengeZone acct={acct} chal={chal} races={races} tracking={state.tracking} onSignIn={signIn} onToast={setToast} onShare={setShareCard} />}
             {typeof window !== "undefined" && window.__billing && <NoAdsZone billing={billing} onToast={setToast} />}
             {typeof window !== "undefined" && (window.__rewardAd || window.__billing) && <SupportZone onToast={setToast} count={supCount} setCount={setSupCount} prices={billing.prices} />}
             {cloudAvailable() && (
@@ -5862,6 +6172,31 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 }
 .dz-h { font-family: var(--disp); font-size: 21px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #FFB3C0; }
 .dz-p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.chal-zone { border-color: rgba(70,182,166,.45); }
+.chal-list { width: 100%; display: grid; gap: 12px; }
+.chal-card { border: 1px solid rgba(70,182,166,.45); border-radius: 14px; padding: 14px 14px 12px; background: linear-gradient(135deg, rgba(70,182,166,.14), rgba(70,182,166,.02) 60%), var(--panel); display: grid; gap: 10px; }
+.chal-over { border-color: var(--contour); }
+.chal-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.chal-lbl { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9FE3D8; }
+.chal-left { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.chal-row { display: grid; grid-template-columns: 74px 1fr auto; gap: 10px; align-items: center; }
+.chal-name { font-size: 14px; color: var(--snow); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chal-bar { height: 8px; border-radius: 8px; background: var(--contour); overflow: hidden; }
+.chal-bar i { display: block; height: 100%; border-radius: 8px; background: #5C7A92; }
+.chal-lead .chal-bar i { background: linear-gradient(90deg, #46B6A6, var(--ochre, #E0A63C)); }
+.chal-val { font-size: 15px; color: var(--snow); font-variant-numeric: tabular-nums; }
+.chal-lead .chal-val { color: var(--ochre, #E0A63C); }
+.chal-res { font-size: 15px; font-weight: 700; color: var(--snow); }
+.chal-res-1 { color: var(--ochre, #E0A63C); }
+.chal-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.chal-kind { text-align: left; display: grid; gap: 4px; padding: 12px; border-radius: 12px; border: 1px solid var(--contour); background: var(--panel); color: var(--snow); }
+.chal-kind b { font-size: 15px; }
+.chal-kind span { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.chal-kind.on { border-color: var(--ochre, #E0A63C); background: rgba(224,166,60,.12); }
+.chal-code-box { display: grid; gap: 14px; text-align: center; padding: 6px 0; }
+.chal-code { font-family: var(--mono); font-size: 40px; letter-spacing: .18em; font-weight: 700; color: var(--ochre, #E0A63C); padding: 14px; border: 1px dashed rgba(224,166,60,.6); border-radius: 14px; }
+.chal-in { font-family: var(--mono); font-size: 22px; letter-spacing: .14em; text-transform: uppercase; }
+.home-chal { display: grid; gap: 12px; }
 /* Profil: više prostora između elemenata */
 [data-testid="tab-profile-pane"] .prof-card { gap: 18px 16px; padding: 20px; margin-bottom: 20px; }
 [data-testid="tab-profile-pane"] .prof-name { margin-top: 8px; }
