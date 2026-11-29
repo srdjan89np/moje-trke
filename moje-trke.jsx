@@ -1437,6 +1437,7 @@ const STR = {
     prsH: "Lični rekordi", finishedH: (n) => `Istrčane trke (${n})`,
     statsEmpty: "Kad upišeš rezultat trke, ovde vidiš kilometre, uspon, lične rekorde i istoriju trka.",
     newH: "Šta je novo", newSub: "Uputstvo i nove funkcionalnosti", newBadge: "Novo",
+    newChalH: "Izazovi prijatelja", newChalP: "Ko istrči više kilometara do roka ili je brži na istoj trci? Pošalji kod prijatelju, a napredak se osvežava sam za oboje.", newChalBtn: "Izazovi prijatelja",
     newGuideH: "Uputstvo", newGuideP: "Kratak uvod kroz aplikaciju: kako da pronađeš trku, označiš je i upišeš rezultat.", newGuideBtn: "Otvori uputstvo",
     newStatsH: "Statistika", newStatsP: "Novi tab sa kilometrima po mesecima, usponom, vremenom na stazi i ličnim rekordima po dužini.", newStatsBtn: "Otvori statistiku",
     share: "Podeli", shareStats: "Podeli statistiku", shareH: "Podeli na mrežama", shareRaceBtn: "Podeli trku",
@@ -1648,6 +1649,7 @@ const STR = {
     prsH: "Personal bests", finishedH: (n) => `Finished races (${n})`,
     statsEmpty: "Log a race result and you'll see your kilometres, climbing, personal bests and race history here.",
     newH: "What's new", newSub: "Guide and new features", newBadge: "New",
+    newChalH: "Challenge a friend", newChalP: "Who runs more kilometres by a deadline, or who's faster at the same race? Send a friend a code and progress updates by itself for both of you.", newChalBtn: "Challenge a friend",
     newGuideH: "Guide", newGuideP: "A short tour of the app: how to find a race, mark it and log your result.", newGuideBtn: "Open the guide",
     newStatsH: "Stats", newStatsP: "A new tab with kilometres by month, climbing, time on course and personal bests by distance.", newStatsBtn: "Open stats",
     share: "Share", shareStats: "Share stats", shareH: "Share", shareRaceBtn: "Share race",
@@ -4185,9 +4187,9 @@ function TabBar({ tab, setTab }) {
 
 /* --------------------------- šta je novo --------------------------- */
 
-const NEW_KEY = "trke-novo-1";
+const NEW_KEY = "trke-novo-2";
 
-function WhatsNew({ onGuide, onStats, onFeedback, onClose }) {
+function WhatsNew({ onGuide, onStats, onFeedback, onChal, onClose }) {
   const t = useT();
   const ref = useRef(null);
   useEffect(() => {
@@ -4204,6 +4206,8 @@ function WhatsNew({ onGuide, onStats, onFeedback, onClose }) {
   }, [onClose]);
 
   const items = [
+    { h: t.newChalH, p: t.newChalP, btn: t.newChalBtn, go: onChal, id: "new-chal",
+      ico: <path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4.5a2.5 2.5 0 0 0 2.6 3.4M17 6h2.5a2.5 2.5 0 0 1-2.6 3.4M12 13v4M8.5 20h7M9.5 17h5v3h-5z" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /> },
     { h: t.newGuideH, p: t.newGuideP, btn: t.newGuideBtn, go: onGuide, id: "new-guide",
       ico: <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7.5h8M8 11h6" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /> },
     { h: t.newStatsH, p: t.newStatsP, btn: t.newStatsBtn, go: onStats, id: "new-stats",
@@ -5741,6 +5745,7 @@ export default function App() {
           onGuide={() => { setShowNew(false); setOnb(true); }}
           onStats={() => { setShowNew(false); goTab("stats"); }}
           onFeedback={() => { setShowNew(false); setShowFb(true); }}
+          onChal={() => { setShowNew(false); goTab("profile"); setTimeout(() => { const z = document.querySelector('[data-testid="chal-zone"]'); if (z) z.scrollIntoView({ block: "start", behavior: "smooth" }); }, 350); }}
           onClose={closeNew}
         />
       )}
