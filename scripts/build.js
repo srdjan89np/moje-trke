@@ -175,6 +175,30 @@ function androidShell(shell) {
       });
     };
   }
+  // Google Play naplata (@capgo/native-purchases): „Bez reklama" i podrška autoru.
+  var NP = P.NativePurchases || (reg ? reg("NativePurchases") : null);
+  if (NP) {
+    window.__billing = {
+      products: function (ids) {
+        return NP.getProducts({ productIdentifiers: ids, productType: "inapp" }).then(function (r) { return (r && r.products) || []; });
+      },
+      buy: function (id, consumable) {
+        return NP.purchaseProduct({ productIdentifier: id, productType: "inapp", quantity: 1, isConsumable: !!consumable }).then(function (tx) {
+          // Podrška može da se kupi ponovo: potroši je (ako dodatak to već nije uradio).
+          if (consumable && tx && tx.purchaseToken && NP.consumePurchase) return Promise.resolve(NP.consumePurchase({ purchaseToken: tx.purchaseToken })).catch(function () {}).then(function () { return tx; });
+          return tx;
+        });
+      },
+      owned: function () {
+        return NP.getPurchases({ productType: "inapp" }).then(function (r) {
+          return ((r && r.purchases) || []).filter(function (p) { return p.purchaseState === undefined || String(p.purchaseState) === "1" || p.purchaseState === "PURCHASED"; }).map(function (p) { return p.productIdentifier; });
+        });
+      },
+      restore: function () { return Promise.resolve(NP.restorePurchases()); }
+    };
+  }
+  // Opciono ažuriranje: aplikacija poredi svoj build (versionCode) sa version.json na GitHub-u.
+  if (APP && APP.getInfo) window.__appInfo = function () { return APP.getInfo(); };
   // Tekst za „Uporedi sa prijateljem": sistemski „Deli" (Viber, WhatsApp, poruke…).
   if (SH) window.__nativeShareText = function (text) { return SH.share({ title: "Moje trke", text: text, dialogTitle: "Moje trke" }); };
   // Nalog (Google prijava) i sinhronizacija (Firestore) — samo kad postoji assets/android/google-services.json.
@@ -199,6 +223,18 @@ function androidShell(shell) {
   if (AD) {
     AD.addListener("bannerAdSizeChanged", function (s) { setH(s && s.height); });
     AD.addListener("bannerAdFailedToLoad", function () { setH(0); });
+    // „Bez reklama" (kupovina na Google Play-u): baner se ne prikazuje.
+    var NOADS_KEY = "trke-bez-reklama", bannerOn = false;
+    var noAds = function () { try { return localStorage.getItem(NOADS_KEY) === "1"; } catch (e) { return false; } };
+    window.__adsOff = function () {
+      try { localStorage.setItem(NOADS_KEY, "1"); } catch (e) {}
+      if (bannerOn) { bannerOn = false; Promise.resolve(AD.removeBanner()).catch(function () {}); }
+      setH(0);
+    };
+    window.__adsOn = function () {
+      try { localStorage.removeItem(NOADS_KEY); } catch (e) {}
+      if (!bannerOn) { bannerOn = true; adReady.catch(function () {}).then(function () { return AD.showBanner({ adId: BANNER, adSize: "ADAPTIVE_BANNER", position: "BOTTOM_CENTER", margin: 0, isTesting: TESTING }); }).catch(function () { setH(0); }); }
+    };
     var adReady = AD.initialize({ initializeForTesting: TESTING });
     // Vraća Promise<boolean>: true ako je reklama odgledana do nagrade.
     window.__rewardAd = function () {
@@ -237,6 +273,8 @@ function androidShell(shell) {
           window.__adPrivacy = function () { return AD.showPrivacyOptionsForm().catch(function () {}); };
           window.dispatchEvent(new Event("adprivacy"));
         }
+        if (noAds()) { setH(0); return null; }
+        bannerOn = true;
         return AD.showBanner({ adId: BANNER, adSize: "ADAPTIVE_BANNER", position: "BOTTOM_CENTER", margin: 0, isTesting: TESTING });
       })
       .catch(function () { setH(0); });

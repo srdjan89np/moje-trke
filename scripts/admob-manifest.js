@@ -22,6 +22,8 @@ for (const p of ["READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE"]) {
   const perm = `<uses-permission android:name="android.permission.${p}" android:maxSdkVersion="29" />`;
   if (!xml.includes(`android.permission.${p}"`)) xml = xml.replace("</manifest>", `    ${perm}\n</manifest>`);
 }
+// Google Play naplata („Bez reklama", podrška autoru).
+if (!xml.includes("com.android.vending.BILLING")) xml = xml.replace("</manifest>", '    <uses-permission android:name="com.android.vending.BILLING" />\n</manifest>');
 if (!xml.includes("requestLegacyExternalStorage")) xml = xml.replace("<application", '<application android:requestLegacyExternalStorage="true"');
 fs.writeFileSync(file, xml);
 
