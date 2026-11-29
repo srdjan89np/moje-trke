@@ -1414,13 +1414,19 @@ const STR = {
     placeShort: (n) => `${n}. mesto`, pr: (km) => `Lični rekord na ${km} km`,
     onMap: "Prikaži na mapi ↗", detailsH: "O trci", legsH: "Deonice",
     tabHome: "Početna", tabRaces: "Trke", tabStats: "Statistika", tabProfile: "Profil",
+    noAdsH: "Bez reklama", noAdsP: "Jednokratna kupovina: baner sa dna ekrana nestaje zauvek, na svakom telefonu sa istim Google nalogom.",
+    noAdsBuy: (p) => `Ukloni reklame · ${p}`, noAdsOn: "✓ Reklame su isključene. Hvala što podržavaš Moje trke!", restoreBuy: "Vrati kupovinu",
+    supPaidH: "Ili jednokratna podrška",
+    toastNoAds: "Reklame su isključene. Hvala!", toastRestored: "Kupovine su vraćene.", toastNothingRestored: "Nema kupovina za vraćanje na ovom Google nalogu.",
+    errBuy: "Kupovina nije uspela. Pokušaj ponovo.",
+    updH: "Dostupna je nova verzija", updP: (v) => `Moje trke ${v} je spremna na Google Play-u.`, updGo: "Ažuriraj", updLater: "Kasnije",
     profPhoto: "Dodaj sliku", profPhotoChange: "Promeni sliku", profPhotoDel: "Ukloni sliku", profName: "Ime", profNamePh: "Kako da te zovemo?",
     profYear: (y, km, n) => `Sezona ${y}: ${km} km · ${n} ${srPl(n, "trka", "trke", "trka")}`, profNoRuns: "Još nema upisanih rezultata.",
     profLocal: "Slika i ime čuvaju se samo na ovom telefonu.", errPhoto: "Slika nije mogla da se učita. Probaj drugu.",
     nextLbl: "Tvoja sledeća trka · prijavljen", daysToStart: (n) => `${srPl(n, "dan", "dana", "dana")} do starta`,
     yourPb: "tvoj rekord", details: "Detalji",
     welcomeLbl: "Dobro došao", welcomeH: "Napravi svoj trkački kalendar",
-    welcomeP: () => `900+ trka iz više od 40 zemalja. Označi šta te zanima i dobićeš podsetnik pred start.`,
+    welcomeP: () => `1200+ trka iz više od 40 zemalja. Označi šta te zanima i dobićeš podsetnik pred start.`,
     noNextLbl: "Sledeća trka", noNextH: "Nemaš prijavu za sledeću trku",
     noNextP: "Pronađi trku i označi „Prijavljen\" — ovde ćeš videti odbrojavanje do starta.",
     findRace: "Pronađi trku", addOwn: "+ Dodaj svoju",
@@ -1458,7 +1464,7 @@ const STR = {
     toastFb: "Otvoren email sa porukom.",
     onbSkip: "Preskoči", onbNext: "Dalje", onbStart: "Počni", onbAgain: "Prikaži uvod ponovo",
     onb1H: "Dobro došao u Moje trke",
-    onb1P: () => `Kalendar trčanja: 900+ trka iz više od 40 zemalja — asfalt, trail, ultra, OCR trke sa preprekama, triatlon i dečje trke. Kalendar se sam osvežava svake nedelje.`,
+    onb1P: () => `Kalendar trčanja: 1200+ trka iz više od 40 zemalja — asfalt, trail, ultra, OCR trke sa preprekama, triatlon i dečje trke. Kalendar se sam osvežava svake nedelje.`,
     onb2H: "Pronađi svoju trku",
     onb2P: "Na Početnoj vidiš šta je uskoro u tvojoj zemlji. U tabu Trke pretražuj, filtriraj po zemlji, mesecu i podlozi i sortiraj po datumu ili dužini.",
     onb3H: "Označi i ne propusti start",
@@ -1526,11 +1532,11 @@ const STR = {
     supBody: "Moje trke su besplatne i bez pretplate. Ako ti aplikacija pomaže, pogledaj kratku reklamu — nema ograničenja, možeš koliko god puta želiš.",
     supBtn: "Pogledaj reklamu",
     supLoading: "Učitavam reklamu…",
-    supCount: (n) => `Pogledao/la si ${n} ${srPl(n, "reklamu", "reklame", "reklama")} za podršku. Hvala!`,
+    supCount: (n) => `Bodovi podrške: ${n}. Hvala!`,
     toastThanks: "Hvala na podršci!",
     badge: { bronze: "Bronzani podržavalac", silver: "Srebrni podržavalac", gold: "Zlatni podržavalac" },
     badgeShort: { bronze: "bronzane", silver: "srebrne", gold: "zlatne" },
-    badgeNext: (k, b) => `Još ${k} ${srPl(k, "reklama", "reklame", "reklama")} do ${b} značke.`,
+    badgeNext: (k, b) => `Još ${k} ${srPl(k, "bod", "boda", "bodova")} do ${b} značke.`,
     badgeTop: "Imaš najvišu značku — hvala što si uz Moje trke!",
     cmpH: "Uporedi sa prijateljem",
     cmpP: "Pošalji svoj kod prijatelju, a on tebi svoj — uporedite sezonu i lične rekorde. Kod ide samo porukom koju ti pošalješ.",
@@ -1605,13 +1611,19 @@ const STR = {
     placeShort: (n) => `Place ${n}`, pr: (km) => `Personal best over ${km} km`,
     onMap: "Show on map ↗", detailsH: "About the race", legsH: "Distances",
     tabHome: "Home", tabRaces: "Races", tabStats: "Stats", tabProfile: "Profile",
+    noAdsH: "Ad-free", noAdsP: "One-time purchase: the banner at the bottom disappears for good, on every phone with the same Google account.",
+    noAdsBuy: (p) => `Remove ads · ${p}`, noAdsOn: "✓ Ads are off. Thanks for supporting Moje trke!", restoreBuy: "Restore purchase",
+    supPaidH: "Or a one-time tip",
+    toastNoAds: "Ads are off. Thank you!", toastRestored: "Purchases restored.", toastNothingRestored: "No purchases to restore on this Google account.",
+    errBuy: "The purchase didn't go through. Please try again.",
+    updH: "A new version is available", updP: (v) => `Moje trke ${v} is ready on Google Play.`, updGo: "Update", updLater: "Later",
     profPhoto: "Add photo", profPhotoChange: "Change photo", profPhotoDel: "Remove photo", profName: "Name", profNamePh: "What should we call you?",
     profYear: (y, km, n) => `${y} season: ${km} km · ${n} ${n === 1 ? "race" : "races"}`, profNoRuns: "No results logged yet.",
     profLocal: "Your photo and name are kept on this phone only.", errPhoto: "That picture couldn't be loaded. Try another one.",
     nextLbl: "Your next race · entered", daysToStart: (n) => `${n === 1 ? "day" : "days"} to start`,
     yourPb: "your best", details: "Details",
     welcomeLbl: "Welcome", welcomeH: "Build your race calendar",
-    welcomeP: () => `900+ races from over 40 countries. Mark the ones you like and get a reminder before the start.`,
+    welcomeP: () => `1,200+ races from over 40 countries. Mark the ones you like and get a reminder before the start.`,
     noNextLbl: "Next race", noNextH: "No entry for an upcoming race",
     noNextP: "Find a race and mark it Entered — the countdown to the start shows up here.",
     findRace: "Find a race", addOwn: "+ Add your own",
@@ -1649,7 +1661,7 @@ const STR = {
     toastFb: "Email with your message opened.",
     onbSkip: "Skip", onbNext: "Next", onbStart: "Get started", onbAgain: "Show the intro again",
     onb1H: "Welcome to Moje trke",
-    onb1P: () => `A running calendar: 900+ races from over 40 countries — road, trail, ultra, OCR obstacle races, triathlon and kids' races. It updates itself every week.`,
+    onb1P: () => `A running calendar: 1,200+ races from over 40 countries — road, trail, ultra, OCR obstacle races, triathlon and kids' races. It updates itself every week.`,
     onb2H: "Find your race",
     onb2P: "Home shows what's coming up in your country. In the Races tab you can search, filter by country, month and surface, and sort by date or length.",
     onb3H: "Mark it, don't miss the start",
@@ -1717,11 +1729,11 @@ const STR = {
     supBody: "Moje trke is free with no subscription. If the app helps you, watch a short ad — there's no limit, watch as many as you like.",
     supBtn: "Watch an ad",
     supLoading: "Loading ad…",
-    supCount: (n) => `You've watched ${n} ${n === 1 ? "ad" : "ads"} to support the app. Thank you!`,
+    supCount: (n) => `Support points: ${n}. Thank you!`,
     toastThanks: "Thanks for your support!",
     badge: { bronze: "Bronze supporter", silver: "Silver supporter", gold: "Gold supporter" },
     badgeShort: { bronze: "bronze", silver: "silver", gold: "gold" },
-    badgeNext: (k, b) => `${k} more ${k === 1 ? "ad" : "ads"} to the ${b} badge.`,
+    badgeNext: (k, b) => `${k} more ${k === 1 ? "point" : "points"} to the ${b} badge.`,
     badgeTop: "You have the top badge — thanks for backing Moje trke!",
     cmpH: "Compare with a friend",
     cmpP: "Send your code to a friend and get theirs — compare your season and personal bests. The code only travels in the message you send.",
@@ -2846,6 +2858,111 @@ function ConfirmWipe({ count, onConfirm, onClose }) {
 
 const SUPPORT_KEY = "trke-podrska";
 
+/* ------------------- Google Play naplata: bez reklama i podrška ------------------- */
+
+const IAP_NOADS = "bez_reklama";
+// proizvod → koliko „reklama" vredi za značku (bronzana 1, srebrna 5, zlatna 10)
+const IAP_TIPS = [["podrska_100", 1, "100 din"], ["podrska_300", 5, "300 din"], ["podrska_500", 10, "500 din"], ["podrska_1000", 20, "1000 din"]];
+const NOADS_KEY = "trke-bez-reklama";
+const isCancel2 = (e) => /cancel|canceled|cancelled|user.?cancel|abort/i.test(String((e && (e.message || e.code)) || e));
+
+function useBilling() {
+  const [noAds, setNoAds] = useState(() => { try { return localStorage.getItem(NOADS_KEY) === "1"; } catch { return false; } });
+  const [prices, setPrices] = useState({});
+  const apply = useCallback((on) => {
+    setNoAds(on);
+    try { if (on) window.__adsOff && window.__adsOff(); else window.__adsOn && window.__adsOn(); } catch {}
+  }, []);
+  useEffect(() => {
+    const B = typeof window !== "undefined" && window.__billing;
+    if (!B) return;
+    let alive = true;
+    B.products([IAP_NOADS, ...IAP_TIPS.map((x) => x[0])])
+      .then((list) => { if (!alive) return; const m = {}; for (const p of list) if (p && p.identifier) m[p.identifier] = p.priceString; setPrices(m); })
+      .catch(() => {});
+    B.owned().then((ids) => { if (alive) apply(ids.includes(IAP_NOADS)); }).catch(() => {});
+    return () => { alive = false; };
+  }, [apply]);
+  return { noAds, prices, apply };
+}
+
+function NoAdsZone({ billing, onToast }) {
+  const t = useT();
+  const [busy, setBusy] = useState(false);
+  const price = billing.prices[IAP_NOADS] || "699 din";
+  const buy = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await window.__billing.buy(IAP_NOADS, false);
+      billing.apply(true);
+      onToast("toastNoAds");
+    } catch (e) {
+      if (/already|owned|ITEM_ALREADY/i.test(String((e && e.message) || e))) { billing.apply(true); onToast("toastRestored"); }
+      else if (!isCancel2(e)) onToast("errBuy");
+    } finally { setBusy(false); }
+  };
+  const restore = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      try { await window.__billing.restore(); } catch {}
+      const ids = await window.__billing.owned();
+      const on = ids.includes(IAP_NOADS);
+      billing.apply(on);
+      onToast(on ? "toastRestored" : "toastNothingRestored");
+    } catch { onToast("errBuy"); } finally { setBusy(false); }
+  };
+  return (
+    <div className="backup-zone noads-zone" data-testid="noads-zone">
+      <div className="dz-text">
+        <h2 className="bz-h">{t.noAdsH}</h2>
+        <p className="dz-p">{billing.noAds ? t.noAdsOn : t.noAdsP}</p>
+      </div>
+      <div className="bz-actions">
+        {!billing.noAds && (
+          <button type="button" className="btn btn-primary" onClick={buy} disabled={busy} data-testid="noads-buy">{t.noAdsBuy(price)}</button>
+        )}
+        <button type="button" className="btn btn-outline" onClick={restore} disabled={busy} data-testid="noads-restore">{t.restoreBuy}</button>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------- opciono ažuriranje (nova verzija na Play-u) ------------------- */
+
+// version.json na GitHub-u menja se ručno kad verzija stigne u produkciju:
+// {"build": 40, "version": "1.0.40", "notes": {"sr": "…", "en": "…"}}
+const UPDATE_URL = "https://raw.githubusercontent.com/srdjan89np/moje-trke/main/version.json";
+const UPDATE_KEY = "trke-azuriranje";
+const UPDATE_SNOOZE_DAYS = 3;
+
+function UpdateModal({ info, onLater, onClose }) {
+  const t = useT();
+  const lang = useLang();
+  const first = useRef(null);
+  useEffect(() => { first.current?.focus(); }, []);
+  useEffect(() => {
+    const esc = (e) => e.key === "Escape" && onLater();
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [onLater]);
+  const note = info.notes && (info.notes[lang] || info.notes.sr || info.notes.en);
+  return (
+    <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && onLater()}>
+      <div className="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="upd-h" data-testid="update-modal">
+        <h2 id="upd-h" className="modal-h">{t.updH}</h2>
+        <p className="wipe-p">{t.updP(info.version)}</p>
+        {note && <p className="wipe-p upd-note">{note}</p>}
+        <div className="modal-actions">
+          <button ref={first} type="button" className="btn" onClick={onLater} data-testid="update-later">{t.updLater}</button>
+          <a className="btn btn-primary" href={PLAY_URL} target="_blank" rel="noopener noreferrer" onClick={onClose} data-testid="update-go">{t.updGo}</a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ------------------- uporedi sa prijateljem (kod u poruci) ------------------- */
 
 const FRIEND_KEY = "trke-prijatelj";
@@ -3025,7 +3142,7 @@ function useSupportCount() {
   return [count, setCount];
 }
 
-function SupportZone({ onToast, count, setCount }) {
+function SupportZone({ onToast, count, setCount, prices = {} }) {
   const t = useT();
   const [busy, setBusy] = useState(false);
   const next = nextBadgeOf(count);
@@ -3049,6 +3166,15 @@ function SupportZone({ onToast, count, setCount }) {
       setBusy(false);
     }
   };
+  const [tipBusy, setTipBusy] = useState("");
+  const add = (k) => setCount((c) => { const n = c + k; try { window.storage.set(SUPPORT_KEY, String(n)).catch(() => {}); } catch {} return n; });
+  const tip = async (id, bonus) => {
+    if (tipBusy) return;
+    setTipBusy(id);
+    try { await window.__billing.buy(id, true); add(bonus); onToast("toastThanks"); }
+    catch (e) { if (!isCancel2(e)) onToast("errBuy"); }
+    finally { setTipBusy(""); }
+  };
   return (
     <div className="backup-zone sup-zone" data-testid="support-zone">
       <div className="dz-text">
@@ -3068,6 +3194,18 @@ function SupportZone({ onToast, count, setCount }) {
           <span aria-hidden="true">▶</span> {busy ? t.supLoading : t.supBtn}
         </button>
       </div>
+      {typeof window !== "undefined" && window.__billing && (
+        <div className="sup-paid" data-testid="support-paid">
+          <p className="sup-paid-h">{t.supPaidH}</p>
+          <div className="sup-tips">
+            {IAP_TIPS.map(([id, bonus, fb]) => (
+              <button key={id} type="button" className="btn btn-outline" onClick={() => tip(id, bonus)} disabled={!!tipBusy} data-testid={`tip-${id}`}>
+                ♥ {prices[id] || fb}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -4377,6 +4515,35 @@ export default function App() {
   const [storageOff, setStorageOff] = useState(false);
   const [acct, setAcct] = useState(null);
   const [supCount, setSupCount] = useSupportCount();
+  const billing = useBilling();
+  const [update, setUpdate] = useState(null);
+  // Opciono ažuriranje: samo u Android aplikaciji, ako je na Play-u noviji build; „Kasnije" odlaže 3 dana.
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.__appInfo) return;
+    let alive = true;
+    (async () => {
+      try {
+        const info = await window.__appInfo();
+        const mine = parseInt(info && info.build, 10);
+        const res = await fetch(UPDATE_URL, { cache: "no-store" });
+        if (!res.ok) return;
+        const v = await res.json();
+        const latest = parseInt(v && v.build, 10);
+        if (!(mine > 0) || !(latest > mine) || typeof v.version !== "string") return;
+        let snooze = null;
+        try { const r = await window.storage.get(UPDATE_KEY); snooze = JSON.parse(r.value); } catch {}
+        if (snooze && snooze.build === latest && snooze.until > Date.now()) return;
+        if (alive) setUpdate({ build: latest, version: v.version, notes: v.notes && typeof v.notes === "object" ? v.notes : null });
+      } catch {}
+    })();
+    return () => { alive = false; };
+  }, []);
+  const laterUpdate = useCallback(() => {
+    setUpdate((u) => {
+      if (u) { try { window.storage.set(UPDATE_KEY, JSON.stringify({ build: u.build, until: Date.now() + UPDATE_SNOOZE_DAYS * 864e5 })).catch(() => {}); } catch {} }
+      return null;
+    });
+  }, []);
   const [syncSt, setSyncSt] = useState({ s: "idle", at: "" });
   const [delAcct, setDelAcct] = useState(false);
   const stateRef = useRef(state);
@@ -5206,7 +5373,8 @@ export default function App() {
       {tab === "profile" && (
         <main className="main main-tab">
           <ProfileTab races={races} tracking={state.tracking} acct={acct} supCount={supCount} onToast={setToast}>
-            {typeof window !== "undefined" && window.__rewardAd && <SupportZone onToast={setToast} count={supCount} setCount={setSupCount} />}
+            {typeof window !== "undefined" && window.__billing && <NoAdsZone billing={billing} onToast={setToast} />}
+            {typeof window !== "undefined" && (window.__rewardAd || window.__billing) && <SupportZone onToast={setToast} count={supCount} setCount={setSupCount} prices={billing.prices} />}
             {cloudAvailable() && (
               <AccountZone
                 acct={acct}
@@ -5267,6 +5435,7 @@ export default function App() {
           onClose={closeNew}
         />
       )}
+      {update && !onb && <UpdateModal info={update} onLater={laterUpdate} onClose={() => setUpdate(null)} />}
       {showFb && <Feedback onSent={() => { setShowFb(false); setToast("toastFb"); }} onClose={closeFb} />}
       {onb && <Onboarding raceCount={races.length} countryCount={countryChips.length} onDone={finishOnb} onLang={switchLang} />}
 
@@ -5643,6 +5812,13 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .sup-zone .bz-h span { color: var(--ochre, #E0A63C); }
 .sup-count { font-size: 13px; color: var(--snow); margin-top: 6px; }
 .sup-badge-row { margin-top: 8px; }
+.upd-note { color: #B7C9D6; font-size: 14px; }
+.noads-zone { border-color: rgba(70,182,166,.45); background: linear-gradient(180deg, rgba(70,182,166,.10), var(--panel)); }
+.sup-paid { width: 100%; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--contour); }
+.sup-paid-h { font-size: 13px; font-weight: 700; color: var(--snow); margin-bottom: 8px; }
+.sup-tips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sup-tips .btn { font-size: 14px; padding-left: 6px; padding-right: 6px; white-space: nowrap; }
+.app a.btn-primary, .app a.btn-primary:visited { color: var(--slate, #16202B); text-decoration: none; }
 .prof-card { display: grid; grid-template-columns: 96px 1fr; gap: 14px 16px; align-items: start; background: var(--panel); border: 1px solid var(--contour); border-radius: 18px; padding: 18px; margin-bottom: 18px; }
 .prof-av { position: relative; width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--contour); background: #31465A; color: var(--snow); font-family: var(--disp); font-size: 40px; font-weight: 700; padding: 0; overflow: visible; cursor: pointer; }
 .prof-av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
