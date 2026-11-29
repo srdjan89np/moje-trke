@@ -5862,6 +5862,17 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 }
 .dz-h { font-family: var(--disp); font-size: 21px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #FFB3C0; }
 .dz-p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+/* Profil: više prostora između elemenata */
+[data-testid="tab-profile-pane"] .prof-card { gap: 18px 16px; padding: 20px; margin-bottom: 20px; }
+[data-testid="tab-profile-pane"] .prof-name { margin-top: 8px; }
+[data-testid="tab-profile-pane"] .acct-who { margin-top: 10px; }
+[data-testid="tab-profile-pane"] .dz-p { margin-top: 8px; line-height: 1.5; }
+[data-testid="tab-profile-pane"] .backup-zone { margin-bottom: 18px; padding: 20px; gap: 18px; }
+[data-testid="tab-profile-pane"] .bz-h { margin-bottom: 4px; }
+[data-testid="tab-profile-pane"] .bz-actions { gap: 10px; }
+[data-testid="tab-profile-pane"] .sup-count { margin-top: 10px; }
+[data-testid="tab-profile-pane"] .sup-prog { margin-top: 14px; }
+[data-testid="tab-profile-pane"] .sup-next { margin-top: 10px; }
 .btn-danger { background: var(--crimson); border-color: var(--crimson); color: #FFF1F4; font-weight: 700; }
 .btn-danger:hover { background: #E8546F; }
 
