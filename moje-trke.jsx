@@ -3222,7 +3222,6 @@ function AccountZone({ acct, sync, onSignIn, onSync, onSignOut, onDelete, supCou
         {acct ? (
           <>
             <p className="acct-who" data-testid="acct-who">{t.acctAs(acct.email || acct.name || "Google")}</p>
-            {supCount > 0 && <div className="sup-badge-row"><SupBadge count={supCount} testid="acct-badge" /></div>}
             {status && <p className={`dz-p${sync.s === "err" ? " acct-err" : ""}`} data-testid="acct-sync">{status}</p>}
           </>
         ) : (
@@ -5811,12 +5810,12 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .sup-zone { border-color: rgba(224,166,60,.45); background: linear-gradient(180deg, rgba(224,166,60,.10), var(--panel)); }
 .sup-zone .bz-h span { color: var(--ochre, #E0A63C); }
 .sup-count { font-size: 13px; color: var(--snow); margin-top: 6px; }
-.sup-badge-row { margin-top: 8px; }
+.sup-badge-row { margin: 14px 0 12px; }
 .upd-note { color: #B7C9D6; font-size: 14px; }
 .noads-zone { border-color: rgba(70,182,166,.45); background: linear-gradient(180deg, rgba(70,182,166,.10), var(--panel)); }
-.sup-paid { width: 100%; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--contour); }
-.sup-paid-h { font-size: 13px; font-weight: 700; color: var(--snow); margin-bottom: 8px; }
-.sup-tips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sup-paid { width: 100%; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--contour); }
+.sup-paid-h { font-size: 13px; font-weight: 700; color: var(--snow); margin-bottom: 16px; }
+.sup-tips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
 .sup-tips .btn { font-size: 14px; padding-left: 6px; padding-right: 6px; white-space: nowrap; }
 .app a.btn-primary, .app a.btn-primary:visited { color: var(--slate, #16202B); text-decoration: none; }
 .prof-card { display: grid; grid-template-columns: 96px 1fr; gap: 14px 16px; align-items: start; background: var(--panel); border: 1px solid var(--contour); border-radius: 18px; padding: 18px; margin-bottom: 18px; }
