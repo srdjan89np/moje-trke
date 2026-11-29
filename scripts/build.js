@@ -216,6 +216,7 @@ function androidShell(shell) {
     window.__cloud = {
       get: function (ref) { return FF.getDocument({ reference: ref }).then(function (r) { return r && r.snapshot ? r.snapshot.data || null : null; }); },
       set: function (ref, data) { return FF.setDocument({ reference: ref, data: data, merge: false }); },
+      merge: function (ref, data) { return FF.setDocument({ reference: ref, data: data, merge: true }); },
       del: function (ref) { return FF.deleteDocument({ reference: ref }); }
     };
   }
