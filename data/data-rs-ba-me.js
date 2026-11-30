@@ -29,7 +29,7 @@ module.exports = [
   ["gucevo-winter", "Gučevo Winter Trail", "Gučevo", "RS", "trail", "2026-12-06", [[13,700],[7.5,340]]],
   ["deliblatska-pescara", "Deliblatska peščara", "Čardak", "RS", "trail", "2026-12-06", []],
   ["cudesna-suma", "Čudesna šuma", "Šuma Makove sedmice", "RS", "trail", "2026-12-20", []],
-  ["winter-fg", "Winter Trail Race Fruška gora", "Fruška gora", "RS", "trail", "2026-12-27", [[17,0],[10,0]]],
+  ["winter-fg", "Winter Trail Race Fruška gora", "Fruška gora", "RS", "trail", "2026-12-26", [[17,0],[10,0]]],
 
   // --- odrađene u sezoni 2026 ---
   ["rudnik-trail", "Rudnik Trail", "Varoš Rudnik", "RS", "trail", "2026-09-20", [[9.6,450]]],
@@ -347,4 +347,22 @@ module.exports = [
   ["tuzlanska-nocna-petica-2027", "Tuzlanska noćna petica", "Tuzla", "BA", "city", "2027-07-31", [[5,0]]],
   ["tuzlanski-maraton-2027", "11. Tuzlanski maraton", "Tuzla", "BA", "city", "2027-10-31", [[42.195,0],[21.097,0],[10,0],[5,0]]],
   ["tuzlanski-maraton-skolska-2027", "Tuzlanski maraton – školska trka (dečja trka)", "Tuzla", "BA", "city", "2027-10-31", [[2,0]]],
+  // --- Nedeljno ažuriranje 30.11.2026 ---
+  ["sidski-novogodisnji-maraton-2027", "14. Šidski novogodišnji maraton", "Šid", "RS", "trail", "2027-01-14", [[43.03,0],[32.86,0],[17.27,0]]],
+  ["novosadski-polumaraton-2027", "34. Novosadski polumaraton", "Novi Sad", "RS", "city", "2027-03-21", [[21.097,0],[10.5,0],[5,0]]],
+  ["business-run-subotica-2027", "Serbia Business Run & Walk Subotica", "Palić, Subotica", "RS", "city", "2027-05-27", [[5,0]]],
+  ["tour-de-fruska-2027", "Tour de Fruška", "Vrdnik, Fruška gora", "RS", "trail", "2027-05-29", [[22,800],[15,550],[7,0]]],
+  ["tour-de-fruska-decja-trka-2027", "Tour de Fruška (dečja trka)", "Vrdnik, Fruška gora", "RS", "trail", "2027-05-29", [[1,0]]],
+  ["tara-ultra-trail-2027", "Tara Ultra Trail", "Mitrovac, Tara (Bajina Bašta)", "RS", "trail", "2027-06-05", [[69,3600],[21,1000],[12,450]]],
+  ["business-run-novi-sad-2027", "Serbia Business Run & Walk Novi Sad", "Novi Sad", "RS", "city", "2027-06-10", [[5,0]]],
+  ["crnovrski-polumaraton-2027", "31. Crnovrški polumaraton", "Crni vrh, Bor", "RS", "city", "2027-06-13", [[21.097,0]]],
+  ["business-run-nis-2027", "Schneider Electric Niš Business Run & Walk", "Niš", "RS", "city", "2027-09-09", [[5,0]]],
+  ["business-run-beograd-2027", "Schneider Electric Belgrade Business Run & Walk", "Ada Ciganlija, Beograd", "RS", "city", "2027-09-23", [[5,0]]],
+  ["sirokobrijeska-bozicna-decja-2026", "Širokobriješka božićna utrka (dečja trka)", "Široki Brijeg", "BA", "city", "2026-12-19", [[0.05,0],[0.8,0]]],
+  ["sirokobrijeska-bozicna-utrka-2026", "Širokobriješka božićna utrka", "Široki Brijeg", "BA", "city", "2026-12-27", [[5,0]]],
+  ["jablanicki-polumaraton-decja-2027", "Jablanički polumaraton (dečja trka)", "Jablanica", "BA", "city", "2027-02-20", [[0.1,0],[0.6,0]]],
+  ["banjaluka-5k-decja-2027", "2. Banjaluka 5k (dečja trka)", "Banjaluka", "BA", "city", "2027-04-24", [[0.05,0],[0.1,0],[0.15,0],[0.2,0],[0.3,0]]],
+  ["banjaluka-5k-2027", "2. Banjaluka 5k", "Banjaluka", "BA", "city", "2027-04-25", [[5,0]]],
+  ["mostar-business-run-2027", "EVONA B&H Business Run", "Mostar", "BA", "city", "2027-06-10", [[4,0]]],
+  ["sarajevo-polumaraton-2027", "Persil Sarajevo polumaraton", "Marijin Dvor, Sarajevo", "BA", "city", "2027-09-12", [[21.097,0],[5,0]]],
 ];
