@@ -1537,6 +1537,13 @@ const STR = {
     placeShort: (n) => `${n}. mesto`, pr: (km) => `Lični rekord na ${km} km`,
     onMap: "Prikaži na mapi ↗", detailsH: "O trci", legsH: "Deonice",
     tabHome: "Početna", tabRaces: "Trke", tabStats: "Statistika", tabProfile: "Profil",
+    achTab: "Dostignuća", profTab: "Profil", achH: "Dostignuća", achP: "Značke se otključavaju same kad upišeš rezultat.", achLv: "Nivoi",
+    achN: { first: "Prvi start", k5: "Petica", k10: "Desetka", half: "Polumaratonac", full: "Maratonac", ultra: "Ultra", goat: "Planinska koza", trav: "Putnik", both: "Asfalt i trail", pb: "Novi rekord", chal: "Pobednik izazova", plan: "Planer", km: "Kilometri u sezoni", races: "Broj trka", gain: "Uspon ukupno" },
+    achD: { first: "Upiši rezultat svoje prve trke.", k5: "Istrči trku od 5 km ili dužu.", k10: "Istrči trku od 10 km ili dužu.", half: "Istrči polumaraton (21,1 km).", full: "Istrči maraton (42,2 km).", ultra: "Istrči trku dužu od maratona.", goat: "Istrči trail trku sa usponom od 1000 m ili više.", trav: "Istrči trke u 3 različite zemlje.", both: "Istrči i asfaltnu i trail trku.", pb: "Obori svoj lični rekord na nekoj deonici.", chal: "Pobedi u izazovu prijatelja.", plan: "Označi 5 trka kao Prijavljen.", km: "Kilometri sa upisanih trka u ovoj godini.", races: "Sve trke sa upisanim rezultatom.", gain: "Ukupan uspon sa upisanih trka." },
+    achLvN: ["Bronza", "Srebro", "Zlato"], achLvTo: ["bronze", "srebra", "zlata"], achUnit: { km: "km", races: "trka", gain: "m" },
+    achTierTxt: (cur, next, unit, left, to) => `${cur} / ${next} ${unit} · još ${left} do ${to}`, achMax: "Zlato je osvojeno",
+    achNew: "Novo dostignuće", achOne: "Dostignuće", achGot: "Otključano", achNext: "Sledeće:", achHome: "Sledeće dostignuće",
+    achShareTxt: (n) => `Novo dostignuće u aplikaciji Moje trke: ${n} 🏅`, achAll: "Sva dostignuća →", toastAchCopied: "Tekst je kopiran.",
     noAdsH: "Bez reklama", noAdsP: "Jednokratna kupovina: baner sa dna ekrana nestaje zauvek, na svakom telefonu sa istim Google nalogom.",
     noAdsBuy: (p) => `Ukloni reklame · ${p}`, noAdsOn: "✓ Reklame su isključene. Hvala što podržavaš Moje trke!", restoreBuy: "Obnovi kupovinu",
     supPaidH: "Ili jednokratna podrška",
@@ -1560,6 +1567,7 @@ const STR = {
     prsH: "Lični rekordi", finishedH: (n) => `Istrčane trke (${n})`,
     statsEmpty: "Kad upišeš rezultat trke, ovde vidiš kilometre, uspon, lične rekorde i istoriju trka.",
     newH: "Šta je novo", newSub: "Uputstvo i nove funkcionalnosti", newBadge: "Novo",
+    newAchH: "Dostignuća", newAchP: "Značke za prvu trku, polumaraton, maraton, trke u više zemalja i nivoi za kilometre i uspon. Otključavaju se same kad upišeš rezultat — Profil › Dostignuća.", newAchBtn: "Pogledaj dostignuća",
     newChalH: "Izazovi prijatelja", newChalP: "Ko istrči više kilometara do roka ili je brži na istoj trci? Pošalji kod prijatelju, a napredak se osvežava sam za oboje.", newChalBtn: "Izazovi prijatelja",
     newGuideH: "Uputstvo", newGuideP: "Kratak uvod kroz aplikaciju: kako da pronađeš trku, označiš je i upišeš rezultat.", newGuideBtn: "Otvori uputstvo",
     newStatsH: "Statistika", newStatsP: "Novi tab sa kilometrima po mesecima, usponom, vremenom na stazi i ličnim rekordima po dužini.", newStatsBtn: "Otvori statistiku",
@@ -1671,7 +1679,7 @@ const STR = {
     chalKmLbl: (d) => `Kilometri · do ${d}`, chalRaceLbl: (n) => `Ista trka · ${n}`,
     chalDaysLeft: (n) => (n <= 0 ? "poslednji dan" : `još ${n} ${srPl(n, "dan", "dana", "dana")}`), chalOpen: (c) => `čeka prijatelja · ${c}`, chalDone: "završeno",
     chalWaiting: "čeka", chalAfterRace: "posle trke", chalNoTime: "bez vremena", chalWon: "Pobeda! Ti si pobednik izazova.", chalLost: (n) => `${n} je pobedio ovaj put.`, chalTie: "Nerešeno!",
-    chalWins: (n) => `Pobede u izazovima: ${n}`, chalHomeH: "Izazovi", chalAll: "Profil →", toastChalJoined: "Izazov je prihvaćen!",
+    chalWins: (n) => `Pobede u izazovima: ${n}`, chalHomeH: "Izazovi", chalAll: "Svi izazovi →", toastChalJoined: "Izazov je prihvaćen!",
     badge: { bronze: "Bronzani podržavalac", silver: "Srebrni podržavalac", gold: "Zlatni podržavalac" },
     badgeShort: { bronze: "bronzane", silver: "srebrne", gold: "zlatne" },
     badgeNext: (k, b) => `Još ${k} ${srPl(k, "bod", "boda", "bodova")} do ${b} značke.`,
@@ -1749,6 +1757,13 @@ const STR = {
     placeShort: (n) => `Place ${n}`, pr: (km) => `Personal best over ${km} km`,
     onMap: "Show on map ↗", detailsH: "About the race", legsH: "Distances",
     tabHome: "Home", tabRaces: "Races", tabStats: "Stats", tabProfile: "Profile",
+    achTab: "Achievements", profTab: "Profile", achH: "Achievements", achP: "Badges unlock by themselves when you log a result.", achLv: "Levels",
+    achN: { first: "First start", k5: "5K", k10: "10K", half: "Half marathoner", full: "Marathoner", ultra: "Ultra", goat: "Mountain goat", trav: "Traveller", both: "Road and trail", pb: "New PB", chal: "Challenge winner", plan: "Planner", km: "Season kilometres", races: "Races", gain: "Total climb" },
+    achD: { first: "Log the result of your first race.", k5: "Run a race of 5 km or longer.", k10: "Run a race of 10 km or longer.", half: "Run a half marathon (21.1 km).", full: "Run a marathon (42.2 km).", ultra: "Run a race longer than a marathon.", goat: "Run a trail race with 1000 m or more of climbing.", trav: "Run races in 3 different countries.", both: "Run both a road race and a trail race.", pb: "Beat your personal best at a distance.", chal: "Win a challenge against a friend.", plan: "Mark 5 races as Entered.", km: "Kilometres from races logged this year.", races: "All races with a logged result.", gain: "Total climbing from logged races." },
+    achLvN: ["Bronze", "Silver", "Gold"], achLvTo: ["bronze", "silver", "gold"], achUnit: { km: "km", races: "races", gain: "m" },
+    achTierTxt: (cur, next, unit, left, to) => `${cur} / ${next} ${unit} · ${left} to ${to}`, achMax: "Gold reached",
+    achNew: "New achievement", achOne: "Achievement", achGot: "Unlocked", achNext: "Next:", achHome: "Next achievement",
+    achShareTxt: (n) => `New achievement in the Moje trke app: ${n} 🏅`, achAll: "All achievements →", toastAchCopied: "Text copied.",
     noAdsH: "Ad-free", noAdsP: "One-time purchase: the banner at the bottom disappears for good, on every phone with the same Google account.",
     noAdsBuy: (p) => `Remove ads · ${p}`, noAdsOn: "✓ Ads are off. Thanks for supporting Moje trke!", restoreBuy: "Restore purchase",
     supPaidH: "Or a one-time tip",
@@ -1772,6 +1787,7 @@ const STR = {
     prsH: "Personal bests", finishedH: (n) => `Finished races (${n})`,
     statsEmpty: "Log a race result and you'll see your kilometres, climbing, personal bests and race history here.",
     newH: "What's new", newSub: "Guide and new features", newBadge: "New",
+    newAchH: "Achievements", newAchP: "Badges for your first race, half marathon, marathon, races in several countries, plus levels for kilometres and climbing. They unlock by themselves when you log a result — Profile › Achievements.", newAchBtn: "See achievements",
     newChalH: "Challenge a friend", newChalP: "Who runs more kilometres by a deadline, or who's faster at the same race? Send a friend a code and progress updates by itself for both of you.", newChalBtn: "Challenge a friend",
     newGuideH: "Guide", newGuideP: "A short tour of the app: how to find a race, mark it and log your result.", newGuideBtn: "Open the guide",
     newStatsH: "Stats", newStatsP: "A new tab with kilometres by month, climbing, time on course and personal bests by distance.", newStatsBtn: "Open stats",
@@ -1883,7 +1899,7 @@ const STR = {
     chalKmLbl: (d) => `Kilometres · by ${d}`, chalRaceLbl: (n) => `Same race · ${n}`,
     chalDaysLeft: (n) => (n <= 0 ? "last day" : `${n} ${n === 1 ? "day" : "days"} left`), chalOpen: (c) => `waiting for a friend · ${c}`, chalDone: "finished",
     chalWaiting: "waiting", chalAfterRace: "after the race", chalNoTime: "no time yet", chalWon: "You won the challenge!", chalLost: (n) => `${n} won this time.`, chalTie: "It's a tie!",
-    chalWins: (n) => `Challenges won: ${n}`, chalHomeH: "Challenges", chalAll: "Profile →", toastChalJoined: "Challenge accepted!",
+    chalWins: (n) => `Challenges won: ${n}`, chalHomeH: "Challenges", chalAll: "All challenges →", toastChalJoined: "Challenge accepted!",
     badge: { bronze: "Bronze supporter", silver: "Silver supporter", gold: "Gold supporter" },
     badgeShort: { bronze: "bronze", silver: "silver", gold: "gold" },
     badgeNext: (k, b) => `${k} more ${k === 1 ? "point" : "points"} to the ${b} badge.`,
@@ -3943,7 +3959,7 @@ function SecHead({ children, link, onLink, testid }) {
   );
 }
 
-function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOpen, onFind, onAdd, onStats, countryCount, onNew, newSeen, onFeedback, onShare, chal, onChal }) {
+function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOpen, onFind, onAdd, onStats, countryCount, onNew, newSeen, onFeedback, onShare, chal, onChal, ach }) {
   const t = useT();
   const lang = useLang();
   const next = stats.upcoming;
@@ -4004,6 +4020,8 @@ function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOp
           </div>
         </section>
       )}
+
+      {ach && <HomeAchCard ach={ach} onOpen={onChal} />}
 
       {chal && chal.list.length > 0 && (
         <section data-testid="home-chal">
@@ -4228,7 +4246,220 @@ function shrinkPhoto(file) {
   });
 }
 
-function ProfileTab({ races, tracking, acct, supCount, onToast, children }) {
+/* --------------------------- dostignuća --------------------------- */
+
+const ACH_KEY = "trke-dost-1";
+const ACH_TIERS = { km: [50, 200, 500], races: [5, 15, 30], gain: [1000, 5000, 10000] };
+const ACH_ICON = {
+  mtn: <path d="M2 20l7-12 4 6 3-4 6 10z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />,
+  globe: <g fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9" strokeWidth="2" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" strokeWidth="1.6" /></g>,
+  mix: <g><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><circle cx="8" cy="7" r="2" fill="currentColor" /><circle cx="15" cy="12" r="2" fill="currentColor" /><circle cx="10" cy="17" r="2" fill="currentColor" /></g>,
+  bolt: <path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />,
+  cup: <path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v4M8 20h8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />,
+  cal: <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4M8 15l3 3 5-6" /></g>,
+};
+
+function computeAch(races, tracking, chalWins, kept) {
+  const byId = new Map(races.map((r) => [r.id, r]));
+  const done = [];
+  let planned = 0;
+  for (const [id, e] of Object.entries(tracking || {})) {
+    if (!e) continue;
+    if (e.status === "registered" || e.status === "done") planned++;
+    if (e.status === "done" && e.result && e.result.km > 0) done.push({ r: byId.get(id), res: e.result });
+  }
+  const maxKm = done.reduce((a, d) => Math.max(a, d.res.km), 0);
+  const countries = new Set(done.filter((d) => d.r).map((d) => countryOf(d.r)));
+  const types = new Set(done.filter((d) => d.r).map((d) => (d.r.type === "trail" ? "trail" : "city")));
+  const goat = done.some((d) => d.r && d.r.type === "trail" && (d.res.gain || 0) >= 1000);
+  // Novi rekord: na istoj deonici kasnija trka je brža od svih ranijih.
+  let pb = false;
+  const groups = {};
+  for (const d of done) if (d.res.secs > 0) (groups[kmKey(d.res.km)] = groups[kmKey(d.res.km)] || []).push(d);
+  for (const g of Object.values(groups)) {
+    g.sort((a, b) => ((a.r && a.r.date) || "").localeCompare((b.r && b.r.date) || ""));
+    let best = Infinity;
+    g.forEach((d, i) => { if (i > 0 && d.res.secs < best) pb = true; best = Math.min(best, d.res.secs); });
+  }
+  const B = (id, med, ok, gold, prog) => ({ id, med, ok: !!ok || kept.has(id), gold, prog });
+  const items = [
+    B("first", "1", done.length >= 1, false, [Math.min(done.length, 1), 1]),
+    B("k5", "5K", maxKm >= 4.95, false, [maxKm >= 4.95 ? 1 : 0, 1]),
+    B("k10", "10K", maxKm >= 9.95, false, [maxKm >= 9.95 ? 1 : 0, 1]),
+    B("half", "21", maxKm >= 21, true, [maxKm >= 21 ? 1 : 0, 1]),
+    B("full", "42", maxKm >= 42, true, [maxKm >= 42 ? 1 : 0, 1]),
+    B("ultra", "UL", maxKm > 42.5, true, [maxKm > 42.5 ? 1 : 0, 1]),
+    B("goat", "mtn", goat, true, [goat ? 1 : 0, 1]),
+    B("trav", "globe", countries.size >= 3, false, [Math.min(countries.size, 3), 3]),
+    B("both", "mix", types.size >= 2, false, [Math.min(types.size, 2), 2]),
+    B("pb", "bolt", pb, true, [pb ? 1 : 0, 1]),
+    B("chal", "cup", chalWins > 0, false, [chalWins > 0 ? 1 : 0, 1]),
+    B("plan", "cal", planned >= 5, false, [Math.min(planned, 5), 5]),
+  ];
+  const y = String(new Date().getFullYear());
+  const cur = {
+    km: Math.round(done.reduce((a, d) => a + (d.r && d.r.date.startsWith(y) ? d.res.km : 0), 0)),
+    races: done.length,
+    gain: Math.round(done.reduce((a, d) => a + (d.res.gain || 0), 0)),
+  };
+  const tiers = Object.keys(ACH_TIERS).map((k) => {
+    const L = ACH_TIERS[k];
+    const lv = L.filter((v) => cur[k] >= v).length;
+    return { id: k, cur: cur[k], lv, next: L[lv] || null, key: (k === "km" ? "km" + y : k) + "-" + lv };
+  });
+  const count = items.filter((b) => b.ok).length + tiers.filter((x) => x.lv > 0).length;
+  return { items, tiers, count, total: items.length + tiers.length };
+}
+
+function achUnlockedIds(a) {
+  return [...a.items.filter((b) => b.ok).map((b) => b.id), ...a.tiers.filter((x) => x.lv > 0).map((x) => x.key)];
+}
+
+function useAchievements(races, tracking, chalWins) {
+  const [seen, setSeen] = useState(() => { try { const v = localStorage.getItem(ACH_KEY); return v ? new Set(JSON.parse(v)) : null; } catch { return null; } });
+  const [pop, setPop] = useState(null);
+  const kept = useMemo(() => new Set(seen && seen.has("chal") ? ["chal"] : []), [seen]);
+  const ach = useMemo(() => computeAch(races, tracking, chalWins || 0, kept), [races, tracking, chalWins, kept]);
+  useEffect(() => {
+    if (!races.length) return;
+    const ids = achUnlockedIds(ach);
+    const save = (set) => { try { localStorage.setItem(ACH_KEY, JSON.stringify([...set])); } catch {} setSeen(set); };
+    if (!seen) { save(new Set(ids)); return; }
+    const fresh = ids.filter((id) => !seen.has(id));
+    if (!fresh.length) return;
+    const it = ach.items.find((b) => fresh.includes(b.id));
+    const tr = ach.tiers.find((x) => fresh.includes(x.key));
+    setPop(it ? { kind: "b", id: it.id } : tr ? { kind: "t", id: tr.id, lv: tr.lv } : null);
+    save(new Set([...seen, ...ids]));
+  }, [ach, races.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  return { ach, pop, closePop: () => setPop(null) };
+}
+
+function AchMed({ v, cls = "", lv }) {
+  const t = useT();
+  return (
+    <span className={`ach-med ${cls}`} aria-hidden="true">
+      {ACH_ICON[v] ? <svg viewBox="0 0 24 24">{ACH_ICON[v]}</svg> : <b>{v}</b>}
+      {lv ? <i className="ach-lvtag">{t.achLvN[lv - 1]}</i> : null}
+    </span>
+  );
+}
+const ACH_TIER_MED = { km: "KM", races: "#", gain: "↑" };
+const achTierCls = (lv) => ["lock", "bronze", "silver", "gold"][lv] || "lock";
+
+function achTierLine(t, x, lang) {
+  const loc = lang === "sr" ? "sr-Latn-RS" : "en-GB";
+  if (!x.next) return t.achMax;
+  return t.achTierTxt(x.cur.toLocaleString(loc), x.next.toLocaleString(loc), t.achUnit[x.id], (x.next - x.cur).toLocaleString(loc), t.achLvTo[x.lv]);
+}
+
+function AchDetail({ title, med, name, desc, prog, line, onClose, children }) {
+  const t = useT();
+  const ref = useRef(null);
+  useEffect(() => {
+    ref.current?.focus();
+    const esc = (e) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [onClose]);
+  return (
+    <div className="overlay ach-ov" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="ach-pop" role="dialog" aria-modal="true" aria-label={name} tabIndex={-1} ref={ref} data-testid="ach-pop">
+        <p className="ach-kick">{title}</p>
+        {med}
+        <h3 className="ach-pop-h">{name}</h3>
+        <p className="ach-pop-p">{desc}</p>
+        {prog && <span className="ach-pop-bar"><i style={{ width: `${Math.round((prog[0] / prog[1]) * 100)}%` }} /></span>}
+        {line && <p className="ach-pop-meta">{line}</p>}
+        {children || <div className="ach-acts ach-acts-1"><button type="button" className="btn btn-outline" onClick={onClose}>{t.close}</button></div>}
+      </div>
+    </div>
+  );
+}
+
+function AchZone({ ach, onToast }) {
+  const t = useT();
+  const lang = useLang();
+  const [open, setOpen] = useState(null);
+  const b = open && open.kind === "b" ? ach.items.find((x) => x.id === open.id) : null;
+  const x = open && open.kind === "t" ? ach.tiers.find((y) => y.id === open.id) : null;
+  return (
+    <div className="backup-zone ach-zone" data-testid="ach-zone">
+      <div className="ach-head"><h2 className="bz-h">{t.achH}</h2><span className="ach-count" data-testid="ach-count">{ach.count} / {ach.total}</span></div>
+      <p className="ach-sub">{t.achP}</p>
+      <div className="ach-grid">
+        {ach.items.map((it) => (
+          <button key={it.id} type="button" className={`ach${it.ok ? "" : " off"}`} onClick={() => setOpen({ kind: "b", id: it.id })} data-testid={`ach-${it.id}`}>
+            <AchMed v={it.med} cls={it.ok ? (it.gold ? "gold" : "teal") : "lock"} />
+            <span className="ach-n">{t.achN[it.id]}</span>
+            {!it.ok && it.prog[1] > 1 && <><span className="ach-p"><i style={{ width: `${Math.round((it.prog[0] / it.prog[1]) * 100)}%` }} /></span><span className="ach-pt">{it.prog[0]}/{it.prog[1]}</span></>}
+          </button>
+        ))}
+      </div>
+      <p className="ach-sec">{t.achLv}</p>
+      {ach.tiers.map((y) => (
+        <button key={y.id} type="button" className="ach-tier" onClick={() => setOpen({ kind: "t", id: y.id })} data-testid={`ach-t-${y.id}`}>
+          <AchMed v={ACH_TIER_MED[y.id]} cls={achTierCls(y.lv)} />
+          <span className="ach-tier-b">
+            <span className="ach-t1">{t.achN[y.id]}{y.lv > 0 && <em>{t.achLvN[y.lv - 1]}</em>}</span>
+            <span className="ach-bar"><i style={{ width: `${y.next ? Math.round((y.cur / y.next) * 100) : 100}%` }} /></span>
+            <span className="ach-t2">{achTierLine(t, y, lang)}</span>
+          </span>
+        </button>
+      ))}
+      {b && <AchDetail title={b.ok ? t.achGot : t.achOne} med={<AchMed v={b.med} cls={`big ${b.ok ? (b.gold ? "gold" : "teal") : "lock"}`} />} name={t.achN[b.id]} desc={t.achD[b.id]}
+        prog={!b.ok && b.prog[1] > 1 ? b.prog : null} line={!b.ok && b.prog[1] > 1 ? `${b.prog[0]} / ${b.prog[1]}` : ""} onClose={() => setOpen(null)} />}
+      {x && <AchDetail title={x.lv > 0 ? `${t.achOne} · ${t.achLvN[x.lv - 1]}` : t.achOne} med={<AchMed v={ACH_TIER_MED[x.id]} cls={`big ${achTierCls(x.lv)}`} />} name={t.achN[x.id]} desc={t.achD[x.id]}
+        prog={x.next ? [x.cur, x.next] : null} line={achTierLine(t, x, lang)} onClose={() => setOpen(null)} />}
+    </div>
+  );
+}
+
+function AchPopup({ item, ach, onClose, onToast }) {
+  const t = useT();
+  const lang = useLang();
+  const isB = item.kind === "b";
+  const b = isB ? ach.items.find((x) => x.id === item.id) : null;
+  const x = !isB ? ach.tiers.find((y) => y.id === item.id) : null;
+  if (!b && !x) return null;
+  const name = isB ? t.achN[b.id] : `${t.achN[x.id]} · ${t.achLvN[item.lv - 1]}`;
+  const nextB = isB ? ach.items.find((y) => !y.ok) : null;
+  const share = async () => {
+    try { const r = await shareText(`${t.achShareTxt(name)}\n${PLAY_URL}`); if (r === "copied") onToast("toastAchCopied"); } catch {}
+    onClose();
+  };
+  return (
+    <AchDetail title={t.achNew} med={isB ? <AchMed v={b.med} cls={`big ${b.gold ? "gold" : "teal"}`} /> : <AchMed v={ACH_TIER_MED[x.id]} cls={`big ${achTierCls(item.lv)}`} />}
+      name={name} desc={isB ? t.achD[b.id] : achTierLine(t, x, lang)} onClose={onClose}>
+      <div className="ach-acts">
+        <button type="button" className="btn btn-outline" onClick={onClose} data-testid="ach-pop-close">{t.close}</button>
+        <button type="button" className="btn btn-primary" onClick={share} data-testid="ach-pop-share">{t.share}</button>
+      </div>
+      {nextB && <p className="ach-next">{t.achNext} <b>{t.achN[nextB.id]}</b> — {t.achD[nextB.id]}</p>}
+    </AchDetail>
+  );
+}
+
+function HomeAchCard({ ach, onOpen }) {
+  const t = useT();
+  const lang = useLang();
+  const cand = ach.tiers.filter((x) => x.next && x.cur > 0).sort((a, b) => b.cur / b.next - a.cur / a.next)[0];
+  if (!cand) return null;
+  return (
+    <button type="button" className="home-ach" onClick={onOpen} data-testid="home-ach">
+      <AchMed v={ACH_TIER_MED[cand.id]} cls={achTierCls(cand.lv + 1)} />
+      <span className="home-ach-b">
+        <span className="home-ach-l">{t.achHome}</span>
+        <span className="home-ach-n">{t.achN[cand.id]} · {t.achLvN[cand.lv]}</span>
+        <span className="ach-bar"><i style={{ width: `${Math.round((cand.cur / cand.next) * 100)}%` }} /></span>
+        <span className="ach-t2">{achTierLine(t, cand, lang)}</span>
+      </span>
+    </button>
+  );
+}
+
+
+function ProfileTab({ races, tracking, acct, supCount, onToast, sub, setSub, achNode, children }) {
   const t = useT();
   const lang = useLang();
   const [photo, setPhoto] = useState("");
@@ -4262,6 +4493,11 @@ function ProfileTab({ races, tracking, acct, supCount, onToast, children }) {
   const km = Math.round(yr.reduce((a, [, e]) => a + e.result.km, 0));
   return (
     <div className="tab-pane" data-testid="tab-profile-pane">
+      <div className="seg seg-wide prof-seg" role="group" data-testid="prof-seg">
+        <button type="button" className="seg-btn" aria-pressed={sub !== "ach"} onClick={() => setSub("prof")} data-testid="prof-sub-prof">{t.profTab}</button>
+        <button type="button" className="seg-btn" aria-pressed={sub === "ach"} onClick={() => setSub("ach")} data-testid="prof-sub-ach">{t.achTab}</button>
+      </div>
+      {sub === "ach" ? <section data-testid="ach-pane">{achNode}</section> : <>
       <section className="prof-card" data-testid="profile-card">
         <button type="button" className="prof-av" onClick={() => fileRef.current && fileRef.current.click()} aria-label={photo ? t.profPhotoChange : t.profPhoto} data-testid="profile-photo">
           {photo ? <img src={photo} alt="" /> : <span>{initial}</span>}
@@ -4284,6 +4520,7 @@ function ProfileTab({ races, tracking, acct, supCount, onToast, children }) {
       <section>
         {children}
       </section>
+      </>}
     </div>
   );
 }
@@ -4310,7 +4547,7 @@ function TabBar({ tab, setTab }) {
 
 /* --------------------------- šta je novo --------------------------- */
 
-const NEW_KEY = "trke-novo-2";
+const NEW_KEY = "trke-novo-3";
 
 function WhatsNew({ onGuide, onStats, onFeedback, onChal, onClose }) {
   const t = useT();
@@ -4329,6 +4566,8 @@ function WhatsNew({ onGuide, onStats, onFeedback, onChal, onClose }) {
   }, [onClose]);
 
   const items = [
+    { h: t.newAchH, p: t.newAchP, btn: t.newAchBtn, go: onChal, id: "new-ach",
+      ico: <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="9" r="6" /><path d="M8.5 14l-1.5 7 5-2.5 5 2.5-1.5-7M12 6.5v5M10 8.5h4" /></g> },
     { h: t.newChalH, p: t.newChalP, btn: t.newChalBtn, go: onChal, id: "new-chal",
       ico: <path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4.5a2.5 2.5 0 0 0 2.6 3.4M17 6h2.5a2.5 2.5 0 0 1-2.6 3.4M12 13v4M8.5 20h7M9.5 17h5v3h-5z" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /> },
     { h: t.newGuideH, p: t.newGuideP, btn: t.newGuideBtn, go: onGuide, id: "new-guide",
@@ -4996,6 +5235,7 @@ export default function App() {
   const [detailId, setDetailId] = useState(null);
   const [logId, setLogId] = useState(null);
   const [tab, setTab] = useState("home");
+  const [profSub, setProfSub] = useState("prof");
   const [onb, setOnb] = useState(false);
   const [showNew, setShowNew] = useState(false);
   const [showFb, setShowFb] = useState(false);
@@ -5424,6 +5664,8 @@ export default function App() {
   }, [importing]);
 
   const chal = useChallenges(acct, races, state.tracking);
+  const achState = useAchievements(races, state.tracking, chal.wins);
+  const openAch = useCallback(() => { setProfSub("ach"); setTab("profile"); try { window.scrollTo(0, 0); } catch {} }, []);
   const stats = useMemo(() => {
     let km = 0, gain = 0, done = 0, reg = 0;
     for (const [id, e] of Object.entries(state.tracking)) {
@@ -5716,7 +5958,8 @@ export default function App() {
             onFeedback={() => setShowFb(true)}
             onShare={setShareCard}
             chal={chal}
-            onChal={() => goTab("profile")}
+            onChal={openAch}
+            ach={achState.ach}
           />
         </main>
       )}
@@ -5807,8 +6050,11 @@ export default function App() {
 
       {tab === "profile" && (
         <main className="main main-tab">
-          <ProfileTab races={races} tracking={state.tracking} acct={acct} supCount={supCount} onToast={setToast}>
-            {cloudAvailable() && <ChallengeZone acct={acct} chal={chal} races={races} tracking={state.tracking} onSignIn={signIn} onToast={setToast} onShare={setShareCard} />}
+          <ProfileTab races={races} tracking={state.tracking} acct={acct} supCount={supCount} onToast={setToast} sub={profSub} setSub={(v) => { setProfSub(v); try { window.scrollTo(0, 0); } catch {} }}
+            achNode={<>
+              <AchZone ach={achState.ach} onToast={setToast} />
+              {cloudAvailable() && <ChallengeZone acct={acct} chal={chal} races={races} tracking={state.tracking} onSignIn={signIn} onToast={setToast} onShare={setShareCard} />}
+            </>}>
             {typeof window !== "undefined" && window.__billing && <NoAdsZone billing={billing} onToast={setToast} />}
             {typeof window !== "undefined" && (window.__rewardAd || window.__billing) && <SupportZone onToast={setToast} count={supCount} setCount={setSupCount} prices={billing.prices} />}
             {cloudAvailable() && (
@@ -5868,7 +6114,7 @@ export default function App() {
           onGuide={() => { setShowNew(false); setOnb(true); }}
           onStats={() => { setShowNew(false); goTab("stats"); }}
           onFeedback={() => { setShowNew(false); setShowFb(true); }}
-          onChal={() => { setShowNew(false); goTab("profile"); setTimeout(() => { const z = document.querySelector('[data-testid="chal-zone"]'); if (z) z.scrollIntoView({ block: "start", behavior: "smooth" }); }, 350); }}
+          onChal={() => { setShowNew(false); openAch(); setTimeout(() => { const z = document.querySelector('[data-testid="chal-zone"]'); if (z) z.scrollIntoView({ block: "start", behavior: "smooth" }); }, 350); }}
           onClose={closeNew}
         />
       )}
@@ -5936,6 +6182,7 @@ export default function App() {
           onClose={() => setImporting(null)}
         />
       )}
+      {achState.pop && <AchPopup item={achState.pop} ach={achState.ach} onClose={achState.closePop} onToast={setToast} />}
       {shareCard && <ShareSheet card={shareCard} onClose={closeShare} onError={() => { setShareCard(null); setToast("errShare"); }} />}
       {toast && (
         <div className="toast" role="status" data-testid="toast">
@@ -6425,6 +6672,59 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .seg-btn[aria-pressed="true"] { background: var(--ochre); color: #1B1405; font-weight: 700; }
 .seg-btn[aria-pressed="true"]::before { content: "✓ "; }
 .seg-wide { margin-top: 0; }
+.prof-seg { margin: 0 0 18px; }
+.prof-seg .seg-btn { white-space: nowrap; }
+.ach-zone { display: block; border-color: rgba(224,166,60,.45); }
+.ach-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.ach-count { font-family: var(--mono); font-size: 12px; color: var(--ochre); letter-spacing: .06em; }
+.ach-sub { font-size: 13.5px; color: var(--muted); margin: 6px 0 16px; line-height: 1.45; }
+.ach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 8px; }
+.ach { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+.ach-med { width: 66px; height: 66px; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; flex: none; color: var(--snow);
+  background: radial-gradient(circle at 35% 30%, #2a3d50, #16212c 70%); box-shadow: inset 0 0 0 3px var(--ring, #46B6A6), 0 6px 14px rgba(0,0,0,.35); }
+.ach-med b { font-family: var(--disp); font-weight: 700; font-size: 22px; letter-spacing: .02em; }
+.ach-med svg { width: 30px; height: 30px; }
+.ach-med.gold { --ring: #E0A63C; } .ach-med.teal { --ring: #46B6A6; } .ach-med.bronze { --ring: #C07A45; } .ach-med.silver { --ring: #B9C6D2; }
+.ach-med.lock { --ring: #31465A; opacity: .45; }
+.ach-med.big { width: 112px; height: 112px; margin: 18px auto 14px; }
+.ach-med.big b { font-size: 38px; } .ach-med.big svg { width: 52px; height: 52px; }
+.ach-med.big.lock { opacity: .8; }
+.ach-n { font-size: 12.5px; color: var(--snow); line-height: 1.2; font-weight: 600; }
+.ach.off .ach-n { color: var(--muted); font-weight: 500; }
+.ach-p { width: 62px; height: 4px; border-radius: 4px; background: var(--contour); overflow: hidden; }
+.ach-p i { display: block; height: 100%; background: #5C7A92; }
+.ach-pt { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.ach-sec { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: #9FE3D8; text-transform: uppercase; margin: 22px 0 12px; }
+.ach-tier { width: 100%; display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--contour); border-radius: 12px; margin-bottom: 10px; background: rgba(255,255,255,.02); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ach-tier .ach-med, .home-ach .ach-med { width: 52px; height: 52px; }
+.ach-tier .ach-med b, .home-ach .ach-med b { font-size: 17px; }
+.ach-tier .ach-med.lock { opacity: .6; }
+.ach-tier-b, .home-ach-b { display: block; min-width: 0; }
+.ach-t1 { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--snow); font-weight: 600; }
+.ach-t1 em { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--ochre); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+.ach-bar { display: block; height: 7px; border-radius: 7px; background: var(--contour); overflow: hidden; margin: 8px 0 5px; }
+.ach-bar i { display: block; height: 100%; border-radius: 7px; background: linear-gradient(90deg, #46B6A6, var(--ochre)); }
+.ach-t2 { display: block; font-size: 12px; color: var(--muted); }
+.ach-ov { display: flex; align-items: center; justify-content: center; padding: 22px; }
+.ach-pop { width: 100%; max-width: 360px; background: var(--panel); border: 1px solid var(--contour); border-radius: 18px; padding: 26px 22px 20px; text-align: center; position: relative; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: rise .22s cubic-bezier(.2,.8,.3,1); outline: none; }
+.app .ach-pop:focus-visible, .ach-pop:focus { outline: none; }
+.ach-pop::before { content: ""; position: absolute; left: 50%; top: -80px; width: 320px; height: 320px; margin-left: -160px; background: radial-gradient(rgba(224,166,60,.25), transparent 65%); pointer-events: none; }
+.ach-kick { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ochre); position: relative; }
+.ach-pop-h { font-family: var(--disp); font-size: 30px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--snow); position: relative; line-height: 1.1; }
+.ach-pop-p { font-size: 14px; color: var(--muted); margin: 8px 0 4px; line-height: 1.45; position: relative; }
+.ach-pop-bar { display: block; width: 200px; height: 8px; border-radius: 8px; background: var(--contour); overflow: hidden; margin: 14px auto 6px; position: relative; }
+.ach-pop-bar i { display: block; height: 100%; background: linear-gradient(90deg, #46B6A6, var(--ochre)); }
+.ach-pop-meta { font-family: var(--mono); font-size: 11.5px; color: #9FE3D8; margin-top: 8px; position: relative; }
+.ach-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; position: relative; }
+.ach-acts-1 { grid-template-columns: 1fr; }
+.ach-next { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--contour); font-size: 12.5px; color: var(--muted); text-align: left; position: relative; line-height: 1.4; }
+.ach-next b { color: var(--snow); }
+.home-ach { width: 100%; display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center; margin: 0 0 22px; padding: 14px 16px; border: 1px solid rgba(224,166,60,.45); border-radius: 14px; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  background: linear-gradient(135deg, rgba(224,166,60,.12), rgba(224,166,60,.02) 60%), var(--panel); }
+.home-ach-l { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--ochre); text-transform: uppercase; }
+.home-ach-n { display: block; font-size: 16px; color: var(--snow); font-weight: 600; margin-top: 3px; }
+.home-ach .ach-bar { margin-top: 8px; }
+
 
 .actions { margin-top: 10px; column-gap: 8px; }
 .app .reg-link, .app .reg-link:hover { color: #1B1405; text-decoration: none; }
