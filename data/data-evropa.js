@@ -484,7 +484,7 @@ module.exports = [
   ["poznan-half-2027", "PKO Poznań Półmaraton", "Poznanj", "PL", "city", "2027-04-11", [[21.097,0]]],
   ["gdynia-half-2027", "PKO Gdynia Półmaraton", "Gdinja", "PL", "city", "2027-04-24", [[21.097,0]]],
   ["girja-ghawdex-2027", "Il-Ġirja t'Għawdex (Gozo Half Marathon)", "Gozo", "MT", "city", "2027-04-25", [[21.097,0]]],
-  ["istanbul-half-2027", "Türkiye İş Bankası İstanbul Half Marathon", "Istanbul", "TR", "city", "2027-04-25", [[21.097,0]]],
+  ["istanbul-half-2027", "Türkiye İş Bankası İstanbul Half Marathon", "Istanbul", "TR", "city", "2027-04-18", [[21.097,0]]],
   ["lviv-half-2027", "New Run Lviv Halfmarathon", "Lavov", "UA", "city", "2027-05-09", [[21.097,0]]],
   ["geneve-marathon-2027", "Generali Genève Marathon", "Ženeva", "CH", "city", "2027-05-09", [[42.195,0],[21.097,0]]],
   ["wings-for-life-wien-2027", "Wings for Life World Run – Flagship Run Wien (bez fiksne distance)", "Beč", "AT", "city", "2027-05-09", []],
@@ -585,4 +585,11 @@ module.exports = [
   ["porto-marathon-2027", "Maratona do Porto", "Porto", "PT", "city", "2027-11-07", [[42.195,0],[10,0]]],
   ["french-riviera-marathon-2027", "French Riviera Marathon Nice-Cannes", "Nica — Kan", "FR", "city", "2027-11-07", [[42.195,0]]],
   ["verona-marathon-2027", "Verona Run Marathon", "Verona", "IT", "city", "2027-11-21", [[42.195,0],[21.097,0],[7,0]]],
+  // --- Nedeljno ažuriranje 7.12.2026 (zakazano) ---
+  ["halbmarathon-muenchen-2027", "Halbmarathon München", "Minhen", "DE", "city", "2027-04-18", [[21.097,0],[10,0],[5,0]]],
+  ["longford-marathon-2027", "Abbott Longford Marathon", "Longford", "IE", "city", "2027-08-29", [[42.195,0],[21.097,0]]],
+  ["halbmarathon-altoetting-2027", "Halbmarathon Altötting", "Altetting", "DE", "city", "2027-09-12", [[21.097,0]]],
+  ["trento-half-2027", "Trento Half Marathon", "Trento", "IT", "city", "2027-09-26", [[21.097,0],[10,0]]],
+  ["grand-trail-templiers-2027", "Grand Trail des Templiers", "Mijo", "FR", "trail", "2027-10-24", [[80.4,3443]]],
+  ["milano21-2027", "Powerade Milano21 Half Marathon", "Milano", "IT", "city", "2027-11-28", [[21.097,40],[10,14]]],
 ];

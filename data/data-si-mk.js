@@ -188,4 +188,6 @@ module.exports = [
   ["krsko-tece-2026", "Krško teče – Županov tek", "Krško", "SI", "city", "2026-12-19", [[5,0]]],
   ["kztl-sv-mohor-3-2027", "KZTL 2026/27 – Sv. Mohor (3. krog)", "Kranj", "SI", "trail", "2027-02-14", [[9,637]]],
   ["kztl-brdo-3-2027", "KZTL 2026/27 – Brdo pri Kranju (3. krog)", "Brdo pri Kranju", "SI", "trail", "2027-02-21", [[9.7,0]]],
+  ["hrastnik-trail-2027", "Hrastnik Trail", "Hrastnik", "SI", "trail", "2027-04-17", [[12,0],[6,0]]],
+  ["hrastkov-tek-2027", "Hrastkov tek (dečja trka, Hrastnik Trail)", "Hrastnik", "SI", "trail", "2027-04-17", [[1.3,0]]],
 ];

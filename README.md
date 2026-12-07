@@ -8,19 +8,19 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 
 ## Kalendar
 
-1414 trka iz 42 zemlje: region, susedne zemlje i veliki evropski maratoni, polumaratoni i trail trke, sezona 2026. i 2027. (poslednje ažuriranje 7.12.2026; „Predstojećih” = od tog datuma)
+1424 trke iz 42 zemlje: region, susedne zemlje i veliki evropski maratoni, polumaratoni i trail trke, sezona 2026. i 2027. (poslednje ažuriranje 7.12.2026; „Predstojećih” = od tog datuma)
 
 | Zemlja | Ukupno | Predstojećih |
 |---|---|---|
-| Hrvatska | 242 | 145 |
+| Hrvatska | 244 | 147 |
 | Srbija | 195 | 61 |
-| Slovenija | 154 | 104 |
+| Slovenija | 156 | 106 |
 | Bosna i Hercegovina | 130 | 54 |
 | Velika Britanija | 70 | 64 |
-| Italija | 66 | 50 |
+| Italija | 68 | 52 |
 | Španija | 65 | 52 |
-| Nemačka | 63 | 50 |
-| Francuska | 51 | 38 |
+| Nemačka | 65 | 52 |
+| Francuska | 52 | 39 |
 | Austrija | 31 | 26 |
 | Portugal | 28 | 17 |
 | Crna Gora | 26 | 8 |
@@ -36,7 +36,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Turska | 13 | 4 |
 | Švedska | 13 | 10 |
 | Finska | 10 | 8 |
-| Irska | 9 | 7 |
+| Irska | 10 | 8 |
 | Malta | 8 | 6 |
 | Mađarska | 8 | 6 |
 | Rumunija | 8 | 6 |
@@ -55,7 +55,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Lihtenštajn | 1 | 0 |
 | Ukrajina | 1 | 1 |
 
-574 trka ima link za prijavu (stanje 7.12.2026) — dugme se ne prikazuje kad trka prođe.
+584 trke ima link za prijavu (stanje 7.12.2026) — dugme se ne prikazuje kad trka prođe.
 
 ### Odakle podaci
 

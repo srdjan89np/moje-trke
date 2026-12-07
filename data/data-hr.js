@@ -264,4 +264,6 @@ module.exports = [
   ["b2run-cakovec-2027", "B2Run Čakovec", "Čakovec", "HR", "city", "2027-05-06", [[5,0]]],
   ["kajbumscak-trail-2027", "Kajbumščak Trail", "Krapina", "HR", "trail", "2027-06-05", [[29,1800],[18,1100],[9,440]]],
   ["b2run-zagreb-2027", "B2Run Zagreb", "Zagreb", "HR", "city", "2027-09-30", [[5,0]]],
+  ["split-tri-2027", "Split TRI – triatlon (olimpijski, supersprint)", "Split", "HR", "city", "2027-05-08", [[50.5,0],[11.875,0]]],
+  ["split-tri-kids-2027", "Split TRI Kids Run (dečja trka)", "Split", "HR", "city", "2027-05-08", [[0.5,0]]],
 ];
