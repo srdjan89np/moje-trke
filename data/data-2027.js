@@ -16,7 +16,8 @@ module.exports = [
   ["utvv-2027", "Ultra Trail Vipava Valley", "Ajdovščina", "SI", "trail", "2027-04-23", [[165,6400],[107,4500],[59,2400],[30,1600],[15,250],[10,150]]],
   ["three-hearts-marathon-2027", "Maraton treh src", "Radenci", "SI", "city", "2027-05-15", [[42.195,0],[21.097,0],[10,0],[5,0]]],
   ["pelister-trail-2027", "Pelister Unique Trail Marathon", "Bitolj", "MK", "trail", "2027-06-12", [[65,4000],[42,2454],[21,1200]]],
-  ["beogradski-maraton-2027", "Beogradski maraton", "Beograd", "RS", "city", "2027-04-17", [[42.195,0],[21.097,0],[10,0]]],
+  ["beogradski-maraton-2027", "Beogradski maraton", "Beograd", "RS", "city", "2027-04-18", [[42.195,0]]],
+  ["beogradski-polumaraton-10k-2027", "Beogradski maraton – polumaraton i 10K", "Beograd", "RS", "city", "2027-04-17", [[21.097,0],[10,0]]],
   ["krusevacki-polumaraton-2027", "Kruševački polumaraton", "Kruševac", "RS", "city", "2027-03-14", [[21.097,0],[10,0],[5,0]]],  // spisaktrka.com
   ["mokra-gora-2027", "Mokra Gora Trail", "Mokra Gora", "RS", "trail", "2027-05-29", [[12,0],[6,0]]],
   // --- Ažuriranje 22.11.2026: sezona 2027 (irun42.com, potvrđeni datumi; runtrace.net) ---
@@ -71,7 +72,6 @@ module.exports = [
   ["pieniny-2027", "Pieniny Ultra-Trail by UTMB", "Szczawnica", "PL", "trail", "2027-04-22", [[137,6115],[96,4980],[65,3260],[44,2130]]],
   ["ultrabalaton-2027", "Ultrabalaton", "Balatonfüred", "HU", "city", "2027-04-23", [[209,800]]],
   ["miut-2027", "MIUT – Madeira Island Ultra-Trail", "Porto Moniz, Madeira", "PT", "trail", "2027-04-24", [[110,7200],[80,4760],[56,2800],[40,1450]]],
-  ["connemara-2027", "Connemarathon", "Lough Inagh", "IE", "city", "2027-04-25", [[42.195,400],[21.097,200]]],
   ["gdansk-2027", "Gdańsk Marathon", "Gdanjsk", "PL", "city", "2027-04-25", [[42.195,111]]],
   ["aveiro-2027", "Maratona da Europa Aveiro", "Aveiro", "PT", "city", "2027-04-25", [[42.195,165],[21.097,93]]],
   ["castelldefels-half-2027", "Mitja Marató Castelldefels", "Castelldefels", "ES", "city", "2027-04-25", [[21.097,20]]],

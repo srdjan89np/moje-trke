@@ -171,7 +171,7 @@ module.exports = [
 
   // --- Irska (finishers.com, samo potvrđeni datumi; Dablinski maraton već postoji) ---
   ["dublin-half-2026", "Dublin Half Marathon", "Dablin", "IE", "city", "2026-09-20", [[21.097,0]]],
-  ["connemara-marathon-2027", "Connemara Marathon", "Maam Cross", "IE", "city", "2027-04-25", [[63,0],[42.195,0],[21.097,0]]],
+  ["connemara-marathon-2027", "Connemara Marathon", "Maam Cross", "IE", "city", "2027-04-25", [[63,0],[42.195,400],[21.097,200]]],
   ["great-limerick-run-2027", "Great Limerick Run", "Limerik", "IE", "city", "2027-05-02", [[42.195,0],[21.097,0],[10,0]]],
   ["cork-marathon-2027", "Cork City Marathon", "Kork", "IE", "city", "2027-06-06", [[42.195,0],[21.097,0],[10,0]]],
 
@@ -432,7 +432,6 @@ module.exports = [
   ["ironman-703-valencia-2027", "IRONMAN 70.3 Valencia", "Valensija", "ES", "city", "2027-04-18", [[113,0]]],
   ["duesseldorf-marathon-2027", "Uniper Düsseldorf Marathon", "Diseldorf", "DE", "city", "2027-04-18", [[42.195,0]]],
   ["ventoux-by-utmb-2027", "Ventoux by UTMB", "Bedoin", "FR", "trail", "2027-04-23", [[100,0],[50,0],[20,0]]],
-  ["ohmeudeus-2027", "Ohmeudeus by UTMB", "Serra da Estrela", "PT", "trail", "2027-04-30", [[100,0],[50,0],[20,0]]],
   ["ironman-703-alcudia-2027", "IRONMAN 70.3 Alcúdia-Mallorca", "Alkudija, Majorka", "ES", "city", "2027-05-08", [[113,0]]],
   ["challenge-salou-2027", "Challenge Salou-Costa Daurada (100 & Standard)", "Salou", "ES", "city", "2027-05-09", [[100,0],[51.5,0]]],
   ["trail-alsace-2027", "Trail Alsace Grand Est by UTMB", "Alzas", "FR", "trail", "2027-05-13", [[100,0],[50,0],[20,0]]],
@@ -501,7 +500,6 @@ module.exports = [
   ["world-triathlon-hamburg-2027", "World Triathlon Hamburg (sprint i olimpijski)", "Hamburg", "DE", "city", "2027-09-11", [[25.75,0],[51.5,0]]],
   ["ironman-703-erkner-2027", "IRONMAN 70.3 Erkner (70.3, olimpijski, sprint)", "Erkner", "DE", "city", "2027-09-12", [[113,0],[51.5,0],[25.75,0]]],
   ["baden-marathon-2027", "Baden-Marathon Karlsruhe", "Karlsrue", "DE", "city", "2027-09-19", [[42.195,0],[21.097,0]]],
-  ["wachaumarathon-2027", "WACHAUmarathon", "Spitz", "AT", "city", "2027-09-26", [[42.195,0],[21.097,0]]],
   ["einstein-marathon-2027", "Einstein-Marathon Ulm", "Ulm", "DE", "city", "2027-09-26", [[42.195,0],[21.097,0]]],
   ["koeln-marathon-2027", "Köln Marathon", "Keln", "DE", "city", "2027-10-03", [[42.195,0],[21.097,0]]],
   ["bremen-marathon-2027", "swb-Marathon Bremen", "Bremen", "DE", "city", "2027-10-03", [[42.195,0],[21.097,0]]],

@@ -81,7 +81,7 @@ const countryOf = (race) => race.country || REGIONS[race.region]?.c || "RS";
 // ako je noviji od ugrađenog (SEED_GENERATED). Bez mreže ostaje poslednji sačuvani ili ugrađeni.
 const REMOTE_URL = "https://raw.githubusercontent.com/srdjan89np/moje-trke/main/races.json";
 const REMOTE_KEY = "trke-kalendar-v1";
-const SEED_GENERATED = "2026-12-07T16:48:54Z";
+const SEED_GENERATED = "2026-12-07T16:54:58Z";
 
 function cleanRemote(data) {
   if (!data || typeof data.generated !== "string" || !Array.isArray(data.races)) return null;
@@ -995,7 +995,7 @@ const SEED_RACES = [
   {"id":"cluj-marathon-2027","name":"Wizz Air Cluj-Napoca Marathon","city":"Kluž-Napoka","cityEn":"Cluj-Napoca","country":"RO","type":"city","date":"2027-04-11","distances":[{"km":42.195,"gain":0},{"km":21.097,"gain":0},{"km":10,"gain":0}]},
   {"id":"osjecki-ferivi-5k-2027","name":"Osječki Ferivi – 5 km „Jel' trčiš, lega?”","city":"Osijek","country":"HR","type":"city","date":"2027-04-16","distances":[{"km":5,"gain":0}]},
   {"id":"konjuh-trail-2027","name":"7. Konjuh Trail & Run","city":"Zlača, Konjuh","country":"BA","type":"trail","date":"2027-04-17","distances":[]},
-  {"id":"beogradski-maraton-2027","name":"Beogradski maraton","city":"Beograd","cityEn":"Belgrade","country":"RS","type":"city","date":"2027-04-17","distances":[{"km":42.195,"gain":0},{"km":21.097,"gain":0},{"km":10,"gain":0}]},
+  {"id":"beogradski-polumaraton-10k-2027","name":"Beogradski maraton – polumaraton i 10K","city":"Beograd","cityEn":"Belgrade","country":"RS","type":"city","date":"2027-04-17","distances":[{"km":21.097,"gain":0},{"km":10,"gain":0}]},
   {"id":"blagaj-5k-2027","name":"Blagaj 5k","city":"Blagaj, Mostar","country":"BA","type":"city","date":"2027-04-17","distances":[{"km":5,"gain":0}]},
   {"id":"challenge-mogan-2027","name":"Challenge Mogán-Gran Canaria (100 & Standard)","city":"Mogan, Gran Kanarija","cityEn":"Mogán, Gran Canaria","country":"ES","type":"city","date":"2027-04-17","distances":[{"km":100,"gain":0},{"km":51.5,"gain":0}],"reg":"https://challengefamily.com/races/"},
   {"id":"magaluf-half-2027","name":"Magaluf Half Marathon","city":"Magaluf","country":"ES","type":"city","date":"2027-04-17","distances":[{"km":21.097,"gain":34}]},
@@ -1005,6 +1005,7 @@ const SEED_RACES = [
   {"id":"hop-na-grad-2027","name":"9. Rokusov Hop na Grad","city":"Ljubljana","country":"SI","type":"city","date":"2027-04-18","distances":[{"km":6,"gain":0}],"reg":"https://hopnagrad.si/"},
   {"id":"newport-marathon-2027","name":"ABP Newport Wales Marathon","city":"Newport","country":"GB","type":"city","date":"2027-04-18","distances":[{"km":42.195,"gain":0}],"reg":"https://newportwalesmarathon.co.uk/"},
   {"id":"antwerp-10-miles-2027","name":"Baloise Antwerp 10 Miles","city":"Antverpen","cityEn":"Antwerp","country":"BE","type":"city","date":"2027-04-18","distances":[{"km":16.093,"gain":0},{"km":8.047,"gain":0}],"reg":"https://baloiseantwerp10miles.be/en"},
+  {"id":"beogradski-maraton-2027","name":"Beogradski maraton","city":"Beograd","cityEn":"Belgrade","country":"RS","type":"city","date":"2027-04-18","distances":[{"km":42.195,"gain":0}]},
   {"id":"brno-half-2027","name":"Brno Half Marathon","city":"Brno","country":"CZ","type":"city","date":"2027-04-18","distances":[{"km":21.097,"gain":30}]},
   {"id":"cracovia-marathon-2027","name":"Cracovia Maraton","city":"Krakov","cityEn":"Kraków","country":"PL","type":"city","date":"2027-04-18","distances":[{"km":42.195,"gain":0}]},
   {"id":"guernsey-2027","name":"Guernsey Marathon","city":"St Peter Port","country":"GB","type":"city","date":"2027-04-18","distances":[{"km":42.195,"gain":300}]},
@@ -1043,8 +1044,7 @@ const SEED_RACES = [
   {"id":"athens-half-2027","name":"Athens Half Marathon (Poseidon)","city":"Atina","cityEn":"Athens","country":"GR","type":"city","date":"2027-04-25","distances":[{"km":21.097,"gain":0},{"km":10,"gain":0},{"km":5,"gain":0}]},
   {"id":"bucharest-half-2027","name":"Bucharest International Half Marathon","city":"Bukurešt","cityEn":"Bucharest","country":"RO","type":"city","date":"2027-04-25","distances":[{"km":21.097,"gain":0},{"km":10,"gain":0},{"km":3.5,"gain":0}]},
   {"id":"charleroi-marathon-2027","name":"Charleroi International Marathon","city":"Šarloa","cityEn":"Charleroi","country":"BE","type":"city","date":"2027-04-25","distances":[{"km":42.195,"gain":0},{"km":21.097,"gain":0},{"km":10,"gain":0},{"km":5,"gain":0}]},
-  {"id":"connemara-marathon-2027","name":"Connemara Marathon","city":"Maam Cross","country":"IE","type":"city","date":"2027-04-25","distances":[{"km":63,"gain":0},{"km":42.195,"gain":0},{"km":21.097,"gain":0}]},
-  {"id":"connemara-2027","name":"Connemarathon","city":"Lough Inagh","country":"IE","type":"city","date":"2027-04-25","distances":[{"km":42.195,"gain":400},{"km":21.097,"gain":200}]},
+  {"id":"connemara-marathon-2027","name":"Connemara Marathon","city":"Maam Cross","country":"IE","type":"city","date":"2027-04-25","distances":[{"km":63,"gain":0},{"km":42.195,"gain":400},{"km":21.097,"gain":200}]},
   {"id":"dubrovnik-half-2027","name":"Du Motion – Runners' Days Dubrovnik (Dubrovnik Half Marathon)","city":"Dubrovnik","country":"HR","type":"city","date":"2027-04-25","distances":[{"km":21.097,"gain":0},{"km":5,"gain":0}]},
   {"id":"gdansk-2027","name":"Gdańsk Marathon","city":"Gdanjsk","cityEn":"Gdańsk","country":"PL","type":"city","date":"2027-04-25","distances":[{"km":42.195,"gain":111}]},
   {"id":"hamburg-marathon-2027","name":"Hamburg Marathon","city":"Hamburg","country":"DE","type":"city","date":"2027-04-25","distances":[{"km":42.195,"gain":0},{"km":21.097,"gain":0}]},
@@ -1064,7 +1064,6 @@ const SEED_RACES = [
   {"id":"kortrijk-marathon-2027","name":"Skylux Marathon Kortrijk","city":"Kortrajk","cityEn":"Kortrijk","country":"BE","type":"city","date":"2027-04-25","distances":[{"km":42.195,"gain":0},{"km":21.097,"gain":0}]},
   {"id":"istanbul-half-2027","name":"Türkiye İş Bankası İstanbul Half Marathon","city":"Istanbul","country":"TR","type":"city","date":"2027-04-25","distances":[{"km":21.097,"gain":0}]},
   {"id":"oh-meu-deus-2027","name":"Oh Meu Deus by UTMB","city":"Seia","country":"PT","type":"trail","date":"2027-04-30","distances":[{"km":167,"gain":8900},{"km":94,"gain":5300},{"km":52,"gain":2900},{"km":22,"gain":1000}]},
-  {"id":"ohmeudeus-2027","name":"Ohmeudeus by UTMB","city":"Serra da Estrela","country":"PT","type":"trail","date":"2027-04-30","distances":[{"km":100,"gain":0},{"km":50,"gain":0},{"km":20,"gain":0}]},
   {"id":"trail-menorca-185k-2027","name":"Trail Menorca Camí de Cavalls","city":"Ciutadella, Menorka","cityEn":"Ciutadella, Menorca","country":"ES","type":"trail","date":"2027-04-30","distances":[{"km":185,"gain":3500}]},
   {"id":"griffon-trail-xcres-2027","name":"Griffon Trail xCRES","city":"Cres","country":"HR","type":"trail","date":"2027-05-01","distances":[{"km":21,"gain":900},{"km":14,"gain":450},{"km":8,"gain":200}],"reg":"https://www.traceysport.com/eventCalendar/eventDetails/3200-griffon-trail-xcres-2027"},
   {"id":"griffon-trail-bambino-2027","name":"Griffon Trail xCRES – Bambino (dečja trka)","city":"Cres","country":"HR","type":"trail","date":"2027-05-01","distances":[{"km":0.5,"gain":0}],"reg":"https://www.traceysport.com/eventCalendar/eventDetails/3200-griffon-trail-xcres-2027"},
@@ -1427,7 +1426,6 @@ const SEED_RACES = [
   {"id":"robin-hood-half-2027","name":"Robin Hood Half Marathon","city":"Nottingham","country":"GB","type":"city","date":"2027-09-26","distances":[{"km":21.097,"gain":100}]},
   {"id":"stralugano-2027","name":"StraLugano","city":"Lugano","country":"CH","type":"city","date":"2027-09-26","distances":[{"km":21.097,"gain":0},{"km":10,"gain":0}]},
   {"id":"wachau-2027","name":"Wachau Marathon","city":"Emmersdorf – Krems","country":"AT","type":"city","date":"2027-09-26","distances":[{"km":42.195,"gain":60},{"km":21.097,"gain":30}]},
-  {"id":"wachaumarathon-2027","name":"WACHAUmarathon","city":"Spitz","country":"AT","type":"city","date":"2027-09-26","distances":[{"km":42.195,"gain":0},{"km":21.097,"gain":0}]},
   {"id":"zadarhalf-triathlon-2027","name":"Zadarhalf Triathlon (triatlon 113K i 45.5K)","city":"Zaton (Nin)","country":"HR","type":"city","date":"2027-09-26","distances":[{"km":113,"gain":0},{"km":45.5,"gain":0}],"reg":"https://www.utrka.com/utrke/zadarhalf/2027/"},
   {"id":"b2run-zagreb-2027","name":"B2Run Zagreb","city":"Zagreb","country":"HR","type":"city","date":"2027-09-30","distances":[{"km":5,"gain":0}],"reg":"https://www.b2run.hr/"},
   {"id":"challenge-vieux-boucau-2027","name":"Challenge Vieux-Boucau (100, Standard & Sprint)","city":"Vieux-Boucau-les-Bains","country":"FR","type":"city","date":"2027-10-02","distances":[{"km":100,"gain":0},{"km":51.5,"gain":0},{"km":25.75,"gain":0}],"reg":"https://challengefamily.com/races/"},

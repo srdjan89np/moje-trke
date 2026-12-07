@@ -8,12 +8,12 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 
 ## Kalendar
 
-1416 trka iz 42 zemlje: region, susedne zemlje i veliki evropski maratoni, polumaratoni i trail trke, sezona 2026. i 2027. (poslednje ažuriranje 7.12.2026; „Predstojećih” = od tog datuma)
+1414 trka iz 42 zemlje: region, susedne zemlje i veliki evropski maratoni, polumaratoni i trail trke, sezona 2026. i 2027. (poslednje ažuriranje 7.12.2026; „Predstojećih” = od tog datuma)
 
 | Zemlja | Ukupno | Predstojećih |
 |---|---|---|
 | Hrvatska | 242 | 145 |
-| Srbija | 194 | 60 |
+| Srbija | 195 | 61 |
 | Slovenija | 154 | 104 |
 | Bosna i Hercegovina | 130 | 54 |
 | Velika Britanija | 70 | 64 |
@@ -21,8 +21,8 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Španija | 65 | 52 |
 | Nemačka | 63 | 50 |
 | Francuska | 51 | 38 |
-| Austrija | 32 | 27 |
-| Portugal | 29 | 18 |
+| Austrija | 31 | 26 |
+| Portugal | 28 | 17 |
 | Crna Gora | 26 | 8 |
 | Poljska | 24 | 15 |
 | Švajcarska | 24 | 23 |
@@ -36,7 +36,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Turska | 13 | 4 |
 | Švedska | 13 | 10 |
 | Finska | 10 | 8 |
-| Irska | 10 | 8 |
+| Irska | 9 | 7 |
 | Malta | 8 | 6 |
 | Mađarska | 8 | 6 |
 | Rumunija | 8 | 6 |
