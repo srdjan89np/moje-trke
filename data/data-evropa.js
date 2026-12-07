@@ -592,4 +592,16 @@ module.exports = [
   ["trento-half-2027", "Trento Half Marathon", "Trento", "IT", "city", "2027-09-26", [[21.097,0],[10,0]]],
   ["grand-trail-templiers-2027", "Grand Trail des Templiers", "Mijo", "FR", "trail", "2027-10-24", [[80.4,3443]]],
   ["milano21-2027", "Powerade Milano21 Half Marathon", "Milano", "IT", "city", "2027-11-28", [[21.097,40],[10,14]]],
+  // --- OCR 2027 (Spartan), dodato 7.12.2026 ---
+  ["spartan-milano-2027", "Spartan Milano City (OCR)", "Milano", "IT", "trail", "2027-03-06", [[10,0],[5,0]]],
+  ["spartan-orte-2027", "Spartan Rome – Orte Weekend (OCR)", "Orte", "IT", "trail", "2027-04-24", [[21,0],[10,0],[5,0]]],
+  ["spartan-orte-kids-2027", "Spartan Kids Orte (dečja trka)", "Orte", "IT", "trail", "2027-04-24", [[3,0],[1,0]]],
+  ["spartan-st-poelten-kids-2027", "Spartan Kids St. Pölten (dečja trka)", "Sankt Pelten", "AT", "trail", "2027-06-18", [[3,0],[1,0]]],
+  ["spartan-st-poelten-2027", "Spartan St. Pölten Weekend (OCR)", "Sankt Pelten", "AT", "trail", "2027-06-19", [[21,0],[10,0],[5,0]]],
+  ["spartan-cheile-gradistei-2027", "Spartan Cheile Grădiştei Ultra Trifecta Weekend (OCR)", "Fundata, Brašov", "RO", "trail", "2027-06-19", [[50,0],[21,0],[10,0],[5,0]]],
+  ["spartan-belluno-2027", "Spartan Belluno Weekend (OCR)", "Nevegal, Beluno", "IT", "trail", "2027-06-26", [[21,0],[10,0],[5,0]]],
+  ["spartan-belluno-kids-2027", "Spartan Kids Belluno (dečja trka)", "Nevegal, Beluno", "IT", "trail", "2027-06-26", [[3,0],[1,0]]],
+  ["spartan-kaprun-kids-2027", "Spartan Kids Zell am See-Kaprun (dečja trka)", "Kaprun", "AT", "trail", "2027-09-10", [[3,0],[1,0]]],
+  ["spartan-kaprun-2027", "Spartan Zell am See-Kaprun Trifecta & Ultra Weekend (OCR)", "Kaprun", "AT", "trail", "2027-09-11", [[50,0],[21,0],[10,0],[5,0]]],
+  ["spartan-misano-2027", "Spartan Misano Adriatico – finale Italian National Series (OCR)", "Mizano Adrijatiko", "IT", "trail", "2027-09-18", [[21,0],[10,0],[5,0]]],
 ];

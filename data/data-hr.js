@@ -137,7 +137,7 @@ module.exports = [
   ["sibenik-pivska-milja-2027", "Šibenskih deset — Pivska milja (beer mile)", "Šibenik", "HR", "city", "2027-10-22", [[1.609,0]]],
   ["sibenskih-deset-2027", "Šibenskih deset & Draženova četvorka", "Šibenik", "HR", "city", "2027-10-23", [[10,0],[4,0]]],
   // Vraćeno iz izmena od 21.10.2026 (OCR, triatlon/duatlon, trke na vreme, ženske i dečje trke).
-  ["spartan-santa-domenica-2027", "Santa Domenica Spartan Trifecta Weekend (OCR)", "Sveta Nedelja", "HR", "trail", "2027-04-03", [[21,0],[10,0],[5,0]]],
+  ["spartan-santa-domenica-2027", "Santa Domenica Spartan Trifecta Weekend (OCR)", "Sveta Nedelja", "HR", "trail", "2027-04-02", [[50,0],[21,0],[10,0],[5,0]]],
   ["spartan-hvar-2027", "Spartan Race Hvar – 100 m & Sprint World Championship (OCR)", "Hvar", "HR", "trail", "2027-10-08", [[21,0],[10,0],[5,0],[0.1,0]]],
   ["split-tri-2026", "Split TRI (triatlon sprint 0.75/20/5, supersprint 0.375/10/2)", "Split", "HR", "city", "2026-10-03", [[25.75,0],[12.375,0]]],
   ["ironman-703-porec-2026", "Plava Laguna Ironman 70.3 Poreč (triatlon 1.9/90/21.1)", "Poreč", "HR", "city", "2026-10-18", [[113,0]]],
@@ -266,4 +266,5 @@ module.exports = [
   ["b2run-zagreb-2027", "B2Run Zagreb", "Zagreb", "HR", "city", "2027-09-30", [[5,0]]],
   ["split-tri-2027", "Split TRI – triatlon (olimpijski, supersprint)", "Split", "HR", "city", "2027-05-08", [[50.5,0],[11.875,0]]],
   ["split-tri-kids-2027", "Split TRI Kids Run (dečja trka)", "Split", "HR", "city", "2027-05-08", [[0.5,0]]],
+  ["spartan-hvar-kids-2027", "Spartan Kids Hvar (dečja trka)", "Hvar", "HR", "trail", "2027-10-08", [[3,0],[1,0]]],
 ];
