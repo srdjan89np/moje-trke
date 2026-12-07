@@ -184,4 +184,8 @@ module.exports = [
   ["lj-maraton-solski-teki-2027", "NLB Ljubljanski maraton — šolski teki (dečja trka)", "Ljubljana", "SI", "city", "2027-10-16", [[0.2,0]]],
   ["celjski-mali-maraton-2027", "16. Celjski mali maraton", "Celje", "SI", "city", "2027-11-07", [[21.097,0],[14,0],[11.1,0],[6.2,0],[1.6,0]]],
   ["movember-tek-2027", "Movember tek", "Ljubljana", "SI", "city", "2027-11-27", [[8,0]]],
+  // --- Nedeljno ažuriranje 7.12.2026 ---
+  ["krsko-tece-2026", "Krško teče – Županov tek", "Krško", "SI", "city", "2026-12-19", [[5,0]]],
+  ["kztl-sv-mohor-3-2027", "KZTL 2026/27 – Sv. Mohor (3. krog)", "Kranj", "SI", "trail", "2027-02-14", [[9,637]]],
+  ["kztl-brdo-3-2027", "KZTL 2026/27 – Brdo pri Kranju (3. krog)", "Brdo pri Kranju", "SI", "trail", "2027-02-21", [[9.7,0]]],
 ];

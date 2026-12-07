@@ -365,4 +365,12 @@ module.exports = [
   ["banjaluka-5k-2027", "2. Banjaluka 5k", "Banjaluka", "BA", "city", "2027-04-25", [[5,0]]],
   ["mostar-business-run-2027", "EVONA B&H Business Run", "Mostar", "BA", "city", "2027-06-10", [[4,0]]],
   ["sarajevo-polumaraton-2027", "Persil Sarajevo polumaraton", "Marijin Dvor, Sarajevo", "BA", "city", "2027-09-12", [[21.097,0],[5,0]]],
+  // --- Nedeljno ažuriranje 7.12.2026 ---
+  ["jevik-trail-za-janu-2026", "Jevik Trail za Janu", "Knjaževac", "RS", "trail", "2026-12-13", [[10,0],[5,0]]],
+  ["portonovi-new-years-run-2027", "Portonovi New Year's Run", "Herceg Novi", "ME", "city", "2027-01-02", [[5,0]]],
+  ["memorijal-djemal-kasumovic-2027", "3. Memorijal Đemal Kasumović (ultramaraton 6h)", "Mostar", "BA", "city", "2027-02-06", []],
+  ["suboticki-polumaraton-2027", "10. Subotički polumaraton", "Subotica", "RS", "city", "2027-08-28", [[21.097,0],[10,0],[5,0]]],
+  ["bosanskokrupski-polumaraton-2027", "5. Bosanskokrupski polumaraton", "Bosanska Krupa", "BA", "city", "2027-09-11", [[21.097,0],[5,0]]],
+  ["bosanskokrupski-polumaraton-decje-2027", "Bosanskokrupski polumaraton – dečje trke (dečja trka)", "Bosanska Krupa", "BA", "city", "2027-09-11", [[0.8,0],[0.4,0],[0.2,0],[0.05,0]]],
+  ["podgorica-millennium-run-2027", "NLB Podgorica Millennium Run", "Podgorica", "ME", "city", "2027-11-07", [[42.195,0],[21.097,0],[10,0],[5,0]]],
 ];

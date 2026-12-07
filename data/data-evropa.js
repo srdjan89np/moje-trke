@@ -574,4 +574,17 @@ module.exports = [
   ["neapolis-marathon-2027", "Neapolis Marathon", "Napulj", "IT", "city", "2027-10-24", [[42.195,0],[21.097,0]]],
   ["istanbul-marathon-2027", "Istanbul Marathon", "Istanbul", "TR", "city", "2027-11-07", [[42.195,0],[15,0]]],
   ["ravenna-marathon-2027", "Ravenna Marathon City of Art", "Ravena", "IT", "city", "2027-11-14", [[42.195,0],[21.097,0]]],
+  // --- Nedeljno ažuriranje 7.12.2026 ---
+  ["san-silvestre-valencia-2026", "San Silvestre Valencia", "Valensija", "ES", "city", "2026-12-30", [[5,0]]],
+  ["wiener-silvesterlauf-2026", "Wiener Silvesterlauf", "Beč", "AT", "city", "2026-12-31", [[5.35,0]]],
+  ["vilnius-trail-run-2027", "Vilnius Trail Run", "Vilnjus", "LT", "trail", "2027-05-01", [[108,0],[70,0],[42,0],[21,0],[15,0],[4,0]]],
+  ["ironman-703-hradec-kralove-2027", "IRONMAN 70.3 Hradec Králové (triatlon 70.3)", "Hradec Kralove", "CZ", "city", "2027-08-15", [[113,0]]],
+  ["damloop-by-night-2027", "Damloop by Night", "Amsterdam", "NL", "city", "2027-09-18", [[8.05,0]]],
+  ["dam-tot-damloop-2027", "NN Dam tot Damloop", "Amsterdam — Zandam", "NL", "city", "2027-09-19", [[16.09,0]]],
+  ["eindhoven-city-run-2027", "Aon City Run (ASML Marathon Eindhoven)", "Ajndhoven", "NL", "city", "2027-10-09", [[5,0]]],
+  ["eindhoven-marathon-2027", "ASML Marathon Eindhoven", "Ajndhoven", "NL", "city", "2027-10-10", [[42.195,0],[21.097,0],[10,0]]],
+  ["mont-saint-michel-utmb-2027", "Baie du Mont-Saint-Michel by UTMB", "Mon Sen Mišel — Granvil", "FR", "trail", "2027-10-15", [[153,2200],[111,1250],[50,370],[25,250]]],
+  ["porto-marathon-2027", "Maratona do Porto", "Porto", "PT", "city", "2027-11-07", [[42.195,0],[10,0]]],
+  ["french-riviera-marathon-2027", "French Riviera Marathon Nice-Cannes", "Nica — Kan", "FR", "city", "2027-11-07", [[42.195,0]]],
+  ["verona-marathon-2027", "Verona Run Marathon", "Verona", "IT", "city", "2027-11-21", [[42.195,0],[21.097,0],[7,0]]],
 ];

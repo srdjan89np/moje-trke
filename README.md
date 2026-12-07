@@ -8,32 +8,32 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 
 ## Kalendar
 
-1374 trka iz 42 zemlje: region, susedne zemlje i veliki evropski maratoni, polumaratoni i trail trke, sezona 2026. i 2027. (poslednje ažuriranje 30.11.2026; „Predstojećih” = od tog datuma)
+1416 trka iz 42 zemlje: region, susedne zemlje i veliki evropski maratoni, polumaratoni i trail trke, sezona 2026. i 2027. (poslednje ažuriranje 7.12.2026; „Predstojećih” = od tog datuma)
 
 | Zemlja | Ukupno | Predstojećih |
 |---|---|---|
-| Hrvatska | 222 | 139 |
-| Srbija | 192 | 63 |
-| Slovenija | 151 | 108 |
-| Bosna i Hercegovina | 127 | 51 |
+| Hrvatska | 242 | 145 |
+| Srbija | 194 | 60 |
+| Slovenija | 154 | 104 |
+| Bosna i Hercegovina | 130 | 54 |
 | Velika Britanija | 70 | 64 |
-| Italija | 65 | 50 |
-| Španija | 64 | 53 |
-| Nemačka | 63 | 52 |
-| Francuska | 49 | 36 |
-| Austrija | 31 | 26 |
-| Portugal | 28 | 18 |
-| Crna Gora | 24 | 6 |
+| Italija | 66 | 50 |
+| Španija | 65 | 52 |
+| Nemačka | 63 | 50 |
+| Francuska | 51 | 38 |
+| Austrija | 32 | 27 |
+| Portugal | 29 | 18 |
+| Crna Gora | 26 | 8 |
 | Poljska | 24 | 15 |
-| Švajcarska | 24 | 24 |
+| Švajcarska | 24 | 23 |
 | Severna Makedonija | 23 | 9 |
-| Češka | 21 | 13 |
+| Češka | 22 | 13 |
+| Holandija | 21 | 18 |
 | Grčka | 17 | 11 |
-| Holandija | 17 | 14 |
 | Danska | 16 | 12 |
 | Belgija | 15 | 12 |
 | Norveška | 14 | 10 |
-| Turska | 13 | 5 |
+| Turska | 13 | 4 |
 | Švedska | 13 | 10 |
 | Finska | 10 | 8 |
 | Irska | 10 | 8 |
@@ -46,16 +46,16 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Island | 6 | 5 |
 | Andora | 4 | 1 |
 | Kipar | 4 | 3 |
+| Litvanija | 3 | 2 |
 | Moldavija | 3 | 2 |
 | Letonija | 2 | 2 |
-| Litvanija | 2 | 1 |
 | Luksemburg | 2 | 2 |
 | Albanija | 1 | 0 |
 | Gruzija | 1 | 0 |
 | Lihtenštajn | 1 | 0 |
 | Ukrajina | 1 | 1 |
 
-550 trka ima link za prijavu (stanje 30.11.2026) — dugme se ne prikazuje kad trka prođe.
+574 trka ima link za prijavu (stanje 7.12.2026) — dugme se ne prikazuje kad trka prođe.
 
 ### Odakle podaci
 
