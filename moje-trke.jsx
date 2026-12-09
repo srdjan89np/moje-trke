@@ -299,7 +299,7 @@ const STR = {
     chalEnterCode: "Kod izazova", chalAccept: "Prihvati izazov", chalBad: "Kod nije pronađen. Proveri da li je dobro prepisan.", chalFull: "Ovaj izazov je pun (10 učesnika).",
     chalKmLbl: (d) => `Kilometri · do ${d}`, chalRaceLbl: (n) => `Ista trka · ${n}`,
     chalDaysLeft: (n) => (n <= 0 ? "poslednji dan" : `još ${n} ${srPl(n, "dan", "dana", "dana")}`), chalOpen: (c) => `čeka prijatelje · ${c}`, chalDone: "završeno",
-    chalWaiting: "čeka", chalAfterRace: "posle trke", chalNoTime: "bez vremena", chalWon: "Pobeda! Ti si pobednik izazova.", chalLost: (n) => `${n} je pobedio ovaj put.`, chalCrew: (n, c) => `Učesnika: ${n}/10 · kod ${c}`, chalTie: "Nerešeno!",
+    chalWaiting: "čeka", chalAfterRace: "posle trke", chalNoTime: "bez vremena", chalWon: "Pobeda! Ti si pobednik izazova.", chalLost: (n) => `${n} je pobedio ovaj put.`, chalCrew: (n, c) => `Učesnika: ${n}/10 · kod ${c}`, chalCopy: "Kopiraj kod", chalDel: "Obriši izazov", chalDelSure: "Sigurno obriši?", chalDelP: "Niko se još nije pridružio — izazov možeš da obrišeš.", toastChalCopied: "Kod izazova je kopiran.", toastChalDeleted: "Izazov je obrisan.", chalTie: "Nerešeno!",
     chalWins: (n) => `Pobede u izazovima: ${n}`, chalHomeH: "Izazovi", chalAll: "Svi izazovi →", toastChalJoined: "Izazov je prihvaćen!",
     badge: { bronze: "Bronzani podržavalac", silver: "Srebrni podržavalac", gold: "Zlatni podržavalac" },
     badgeShort: { bronze: "bronzane", silver: "srebrne", gold: "zlatne" },
@@ -520,7 +520,7 @@ const STR = {
     chalEnterCode: "Challenge code", chalAccept: "Accept challenge", chalBad: "Code not found. Check it was copied correctly.", chalFull: "This challenge is full (10 people).",
     chalKmLbl: (d) => `Kilometres · by ${d}`, chalRaceLbl: (n) => `Same race · ${n}`,
     chalDaysLeft: (n) => (n <= 0 ? "last day" : `${n} ${n === 1 ? "day" : "days"} left`), chalOpen: (c) => `waiting for friends · ${c}`, chalDone: "finished",
-    chalWaiting: "waiting", chalAfterRace: "after the race", chalNoTime: "no time yet", chalWon: "You won the challenge!", chalLost: (n) => `${n} won this time.`, chalCrew: (n, c) => `${n}/10 people · code ${c}`, chalTie: "It's a tie!",
+    chalWaiting: "waiting", chalAfterRace: "after the race", chalNoTime: "no time yet", chalWon: "You won the challenge!", chalLost: (n) => `${n} won this time.`, chalCrew: (n, c) => `${n}/10 people · code ${c}`, chalCopy: "Copy code", chalDel: "Delete challenge", chalDelSure: "Delete for sure?", chalDelP: "Nobody has joined yet — you can delete the challenge.", toastChalCopied: "Challenge code copied.", toastChalDeleted: "Challenge deleted.", chalTie: "It's a tie!",
     chalWins: (n) => `Challenges won: ${n}`, chalHomeH: "Challenges", chalAll: "All challenges →", toastChalJoined: "Challenge accepted!",
     badge: { bronze: "Bronze supporter", silver: "Silver supporter", gold: "Gold supporter" },
     badgeShort: { bronze: "bronze", silver: "silver", gold: "gold" },
@@ -1909,6 +1909,14 @@ function CompareSheet({ me, friend, name, onName, onFriend, onClose }) {
 
 const CHAL_KEY = "trke-izazovi";
 const CHAL_MAX = 10;
+async function copyCode(code) {
+  try { await navigator.clipboard.writeText(code); return true; } catch {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = code; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok;
+  } catch { return false; }
+}
 const CHAL_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function chalCode() {
   const a = new Uint32Array(6);
@@ -2012,12 +2020,21 @@ function useChallenges(acct, races, tracking) {
     await refresh();
     return code;
   };
+  // Brisanje: samo vlasnik, dok se niko drugi nije pridružio.
+  const remove = async (code) => {
+    const c = list.find((x) => x.code === code);
+    if (!c || c.owner !== uid || (c.members || []).length > 1) throw new Error("no");
+    await window.__cloud.del("challenges/" + code);
+    saveCodes(codes().filter((x) => x !== code));
+    await refresh();
+  };
   const wins = list.filter((c) => chalState(c, uid).win === 1).length;
-  return { list, uid, create, join, refresh, wins };
+  return { list, uid, create, join, refresh, remove, wins };
 }
 
-function ChallengeCard({ c, uid, compact }) {
+function ChallengeCard({ c, uid, compact, chal, onToast }) {
   const t = useT();
+  const [sure, setSure] = useState(false);
   const lang = useLang();
   const { fr, over, win, left, players, winner } = chalState(c, uid);
   const loc = lang === "sr" ? "sr-Latn-RS" : "en-GB";
@@ -2056,6 +2073,21 @@ function ChallengeCard({ c, uid, compact }) {
         );
       })}
       {fr && !over && players.length < CHAL_MAX && compact && <p className="chal-crew">{t.chalCrew(players.length, c.code)}</p>}
+      {compact && onToast && (
+        <div className="chal-acts">
+          {!over && players.length < CHAL_MAX && (
+            <button type="button" className="btn btn-outline btn-sm" onClick={async () => onToast((await copyCode(c.code)) ? "toastChalCopied" : "errShare")} data-testid="chal-copy">{t.chalCopy}</button>
+          )}
+          {chal && c.owner === uid && players.length === 1 && (
+            <button type="button" className={`btn btn-sm ${sure ? "btn-danger" : "btn-outline"}`} data-testid="chal-del"
+              onClick={async () => {
+                if (!sure) { setSure(true); return; }
+                try { await chal.remove(c.code); onToast("toastChalDeleted"); } catch { onToast("chalErr"); setSure(false); }
+              }}>{sure ? t.chalDelSure : t.chalDel}</button>
+          )}
+        </div>
+      )}
+      {compact && onToast && chal && c.owner === uid && players.length === 1 && <p className="chal-crew">{t.chalDelP}</p>}
     </div>
   );
 }
@@ -2082,7 +2114,7 @@ function ChallengeZone({ acct, chal, races, tracking, onSignIn, onToast, onShare
         <p className="dz-p">{t.chalP}</p>
         {chal.wins > 0 && <p className="sup-count">{t.chalWins(chal.wins)}</p>}
       </div>
-      {chal.list.length > 0 && <div className="chal-list">{chal.list.map((c) => <ChallengeCard key={c.code} c={c} uid={chal.uid} compact />)}</div>}
+      {chal.list.length > 0 && <div className="chal-list">{chal.list.map((c) => <ChallengeCard key={c.code} c={c} uid={chal.uid} compact chal={chal} onToast={onToast} />)}</div>}
       <div className="bz-actions">
         <button type="button" className="btn btn-primary" onClick={() => setMk(true)} data-testid="chal-new">{t.chalNew}</button>
         <button type="button" className="btn btn-outline" onClick={() => setJn(true)} data-testid="chal-join">{t.chalHaveCode}</button>
@@ -2127,6 +2159,7 @@ function NewChallengeSheet({ chal, races, tracking, onToast, onShare, onClose })
         <div className="chal-code-box" data-testid="chal-code">
           <p className="dz-p">{t.chalCodeP}</p>
           <div className="chal-code">{code}</div>
+          <button type="button" className="btn btn-outline chal-copy-big" onClick={async () => onToast((await copyCode(code)) ? "toastChalCopied" : "errShare")} data-testid="chal-copy-new">⧉ {t.chalCopy}</button>
           <p className="dz-p">{what}</p>
         </div>
       ) : (
@@ -5386,6 +5419,9 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .chal-rank { font-style: normal; color: var(--muted); font-family: var(--mono); font-size: 12px; margin-right: 6px; }
 .chal-me .chal-name { font-weight: 700; }
 .chal-crew { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.chal-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.chal-acts .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13.5px; }
+.chal-copy-big { justify-self: center; }
 
 
 .actions { margin-top: 10px; column-gap: 8px; }
