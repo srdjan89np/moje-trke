@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Build: data/*.js -> SEED_RACES u moje-trke.jsx -> dist/moje-trke.html
+// Build: data/*.js -> data/seed.js (SEED_RACES) + assets/banner.js + moje-trke.jsx -> dist/moje-trke.html
 //
-//   node scripts/build.js seed    samo regeneriše SEED_RACES iz data/
+//   node scripts/build.js seed    samo regeneriše data/seed.js i races.json iz data/ (moje-trke.jsx se ne dira)
 //   node scripts/build.js         seed + transpile + sklapanje HTML-a
 //   node scripts/build.js android seed + www/index.html za Android (APK)
 //
@@ -16,6 +16,8 @@ const { execSync } = require("child_process");
 const ROOT = path.join(__dirname, "..");
 const SRC = path.join(ROOT, "moje-trke.jsx");
 const DIST = path.join(ROOT, "dist");
+const SEED = path.join(ROOT, "data", "seed.js");
+const BANNER_JS = path.join(ROOT, "assets", "banner.js");
 
 function loadRaces() {
   const files = ["data-rs-ba-me.js", "data-si-mk.js", "data-hr.js", "data-me-extra.js", "data-2027.js", "data-evropa.js"];
@@ -60,13 +62,8 @@ function writeSeed() {
   // Oznaka verzije kalendara: aplikacija sa interneta uzima races.json samo ako je noviji.
   const generated = new Date().toISOString().slice(0, 19) + "Z";
 
-  let src = fs.readFileSync(SRC, "utf8").replace(/\r\n/g, "\n");
-  const start = src.indexOf("const SEED_RACES = [");
-  const end = src.indexOf("\n];", start) + 3;
-  if (start < 0 || end < 3) throw new Error("SEED_RACES blok nije pronađen u moje-trke.jsx");
-  src = src.slice(0, start) + "const SEED_RACES = [\n" + lines.join("\n") + "\n];" + src.slice(end);
-  src = src.replace(/const SEED_GENERATED = "[^"]*";/, `const SEED_GENERATED = "${generated}";`);
-  fs.writeFileSync(SRC, src.replace(/\n/g, "\r\n"));
+  // Ugrađeni kalendar ide u poseban fajl, pa nedeljna dopuna trka ne menja kod aplikacije.
+  fs.writeFileSync(SEED, `// Ugrađeni kalendar trka. Generiše \`node scripts/build.js seed\` iz data/*.js — ne menjaj ručno.\nconst SEED_GENERATED = "${generated}";\nconst SEED_RACES = [\n${lines.join("\n")}\n];\n`);
 
   // Javni kalendar koji aplikacija povlači sa GitHub-a (bez nove instalacije).
   const body = races.map((r) => "  " + JSON.stringify(r)).join(",\n");
@@ -86,7 +83,9 @@ function buildHtml(target) {
   // JSX -> JS. Komponenta se izvozi kao default; u pregledaču nema modula,
   // pa import zamenjujemo globalnim React-om i dodajemo poziv za render.
   let s = fs.readFileSync(SRC, "utf8");
-  s = s.replace(/^import React[^\n]*\n/, "const { useState, useEffect, useMemo, useCallback, useContext, useRef } = React;\n");
+  // Ispred koda aplikacije: slika zaglavlja (assets/banner.js) i ugrađeni kalendar (data/seed.js).
+  const pre = fs.readFileSync(BANNER_JS, "utf8") + "\n" + fs.readFileSync(SEED, "utf8") + "\n";
+  s = s.replace(/\r\n/g, "\n").replace(/^import React[^\n]*\n/, () => "const { useState, useEffect, useMemo, useCallback, useContext, useRef } = React;\n" + pre);
   s = s.replace("export default function App()", "function App()");
   s += `
 if (ReactDOM.createRoot) { ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App)); }

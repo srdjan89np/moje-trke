@@ -122,14 +122,14 @@ Nema sinhronizacije između uređaja. Brisanje podataka pregledača briše i sez
 
 ## Build
 
-Kalendar živi u `data/` kao obične JS liste, odvojeno od koda. `scripts/build.js` ih validira, upisuje u `SEED_RACES` unutar `moje-trke.jsx` i sklapa samostalan HTML u `dist/`.
+Kalendar živi u `data/` kao obične JS liste, odvojeno od koda. `scripts/build.js` ih validira, upisuje u `data/seed.js` (`SEED_RACES`, ugrađeni kalendar) i sklapa samostalan HTML u `dist/` — ispred koda iz `moje-trke.jsx` ubacuje `assets/banner.js` (slika zaglavlja) i `data/seed.js`. Nedeljna dopuna trka zato ne menja `moje-trke.jsx`.
 
 ```bash
 node scripts/build.js seed   # samo regeneriši kalendar
 node scripts/build.js        # kalendar + HTML (traži npx tsc)
 ```
 
-**Kalendar sa interneta.** `node scripts/build.js seed` pored `SEED_RACES` upisuje i `races.json` u koren repozitorijuma. Aplikacija (web i APK) pri pokretanju povlači `https://raw.githubusercontent.com/srdjan89np/moje-trke/main/races.json` i koristi ga ako je noviji od ugrađenog kalendara; poslednji preuzeti čuva za rad bez mreže. Zato nove trke stižu bez nove instalacije — dovoljno je poslati `data/` i `races.json` na GitHub. Datum kalendara piše na dnu aplikacije.
+**Kalendar sa interneta.** `node scripts/build.js seed` pored `data/seed.js` upisuje i `races.json` u koren repozitorijuma. Aplikacija (web i APK) pri pokretanju povlači `https://raw.githubusercontent.com/srdjan89np/moje-trke/main/races.json` i koristi ga ako je noviji od ugrađenog kalendara; poslednji preuzeti čuva za rad bez mreže. Zato nove trke stižu bez nove instalacije — dovoljno je poslati `data/` i `races.json` na GitHub. Datum kalendara piše na dnu aplikacije.
 
 Build puca na dupliranom ID-u, lošem datumu ili tipu, negativnoj dužini i linku koji pokazuje na trku koja ne postoji — bolje nego da greška tiho prođe u podatke.
 
