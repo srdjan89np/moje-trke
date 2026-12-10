@@ -157,7 +157,7 @@ function androidShell(shell) {
       // Ako fajl sa tim imenom već postoji (npr. od ranije instalacije), probaj ime sa satom.
       return perm.then(function () { return write(name); }).catch(function () {
         var d = new Date(), p2 = function (x) { return String(x).padStart(2, "0"); };
-        return write(name.replace(/\.json$/, "-" + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds()) + ".json"));
+        return write(name.replace(/[.]json$/, "-" + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds()) + ".json"));
       });
     };
   }
@@ -198,7 +198,7 @@ function androidShell(shell) {
   }
   // Health Connect (capacitor-health): samo čitanje trčanja — vrsta, datum, trajanje, km.
   var HP = P.HealthPlugin || (reg ? reg("HealthPlugin") : null);
-  var AV = /Android (\d+)/.exec(navigator.userAgent || "");
+  var AV = /Android ([0-9]+)/.exec(navigator.userAgent || "");
   if (HP && AV && Number(AV[1]) >= 9) {
     var HCP = ["READ_WORKOUTS", "READ_DISTANCE"];
     var granted = function (r) {
