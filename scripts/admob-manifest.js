@@ -24,6 +24,48 @@ for (const p of ["READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE"]) {
 }
 // Google Play naplata („Bez reklama", podrška autoru).
 if (!xml.includes("com.android.vending.BILLING")) xml = xml.replace("</manifest>", '    <uses-permission android:name="com.android.vending.BILLING" />\n</manifest>');
+// Health Connect (capacitor-health): čitamo samo trčanja i pređeni put. Ostale dozvole koje dodatak
+// navodi (puls, težina, ishrana…) uklanjamo, da se ne traže i ne pojavljuju u Health Connect-u.
+if (!xml.includes("xmlns:tools=")) xml = xml.replace("<manifest ", '<manifest xmlns:tools="http://schemas.android.com/tools" ');
+if (!xml.includes("com.google.android.apps.healthdata")) {
+  xml = xml.replace("</manifest>", `    <queries>
+        <package android:name="com.google.android.apps.healthdata" />
+    </queries>
+    <uses-permission android:name="android.permission.health.READ_EXERCISE" />
+    <uses-permission android:name="android.permission.health.READ_DISTANCE" />
+${["READ_STEPS", "READ_ACTIVE_CALORIES_BURNED", "READ_TOTAL_CALORIES_BURNED", "READ_FLOORS_CLIMBED", "READ_HEART_RATE", "READ_EXERCISE_ROUTE", "READ_WEIGHT", "READ_HEIGHT", "READ_BODY_FAT", "READ_LEAN_BODY_MASS", "READ_NUTRITION"]
+  .map((p) => `    <uses-permission android:name="android.permission.health.${p}" tools:node="remove" />`).join("\n")}
+</manifest>`);
+  // Ekran „zašto aplikacija traži dozvolu” (Health Connect otvara politiku privatnosti).
+  xml = xml.replace("</application>", `    <activity android:name="com.fit_up.health.capacitor.PermissionsRationaleActivity" android:exported="true">
+            <intent-filter><action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" /></intent-filter>
+        </activity>
+        <activity-alias android:name="ViewPermissionUsageActivity" android:exported="true"
+            android:targetActivity="com.fit_up.health.capacitor.PermissionsRationaleActivity"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
+    </application>`);
+}
+// Adresa politike privatnosti za taj ekran.
+const strings = path.join(__dirname, "..", "android", "app", "src", "main", "res", "values", "strings.xml");
+if (fs.existsSync(strings)) {
+  let sx = fs.readFileSync(strings, "utf8");
+  if (!sx.includes("privacy_policy_url")) {
+    sx = sx.replace("</resources>", '    <string name="privacy_policy_url">https://srdjan89np.github.io/moje-trke/privacy.html</string>\n</resources>');
+    fs.writeFileSync(strings, sx);
+  }
+}
+// Health Connect radi od Androida 8 (API 26), pa je to i najniža podržana verzija.
+const varsFile = path.join(__dirname, "..", "android", "variables.gradle");
+if (fs.existsSync(varsFile)) {
+  let vg = fs.readFileSync(varsFile, "utf8");
+  vg = vg.replace(/minSdkVersion\s*=\s*\d+/, "minSdkVersion = 26");
+  fs.writeFileSync(varsFile, vg);
+}
 if (!xml.includes("requestLegacyExternalStorage")) xml = xml.replace("<application", '<application android:requestLegacyExternalStorage="true"');
 fs.writeFileSync(file, xml);
 

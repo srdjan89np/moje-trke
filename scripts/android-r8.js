@@ -31,6 +31,8 @@ ${MARK}
 -keep class com.capacitorjs.plugins.** { *; }
 -keep class com.getcapacitor.community.admob.** { *; }
 -keep class io.capawesome.capacitorjs.plugins.firebase.** { *; }
+-keep class com.fit_up.health.capacitor.** { *; }
+-keep class androidx.health.connect.client.** { *; }
 # Firebase prijava: koristimo samo Google; SDK-ovi ostalih provajdera (Facebook…) nisu uključeni
 -dontwarn com.facebook.**
 -dontwarn com.google.android.gms.games.**

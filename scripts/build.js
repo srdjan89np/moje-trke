@@ -196,6 +196,25 @@ function androidShell(shell) {
       restore: function () { return Promise.resolve(NP.restorePurchases()); }
     };
   }
+  // Health Connect (capacitor-health): samo čitanje trčanja — vrsta, datum, trajanje, km.
+  var HP = P.HealthPlugin || (reg ? reg("HealthPlugin") : null);
+  var AV = /Android (\d+)/.exec(navigator.userAgent || "");
+  if (HP && AV && Number(AV[1]) >= 9) {
+    var HCP = ["READ_WORKOUTS", "READ_DISTANCE"];
+    var granted = function (r) {
+      var list = (r && r.permissions) || [], ok = {};
+      list.forEach(function (o) { Object.keys(o || {}).forEach(function (k) { if (o[k]) ok[k] = true; }); });
+      return !!ok.READ_WORKOUTS;
+    };
+    window.__health = {
+      available: function () { return HP.isHealthAvailable().then(function (r) { return !!(r && r.available); }); },
+      request: function () { return HP.requestHealthPermissions({ permissions: HCP }).then(granted); },
+      check: function () { return HP.checkHealthPermissions({ permissions: HCP }).then(granted); },
+      store: function () { return HP.showHealthConnectInPlayStore(); },
+      settings: function () { return HP.openHealthConnectSettings(); },
+      workouts: function (s, e) { return HP.queryWorkouts({ startDate: s, endDate: e, includeHeartRate: false, includeRoute: false, includeSteps: false }).then(function (r) { return (r && r.workouts) || []; }); }
+    };
+  }
   // Opciono ažuriranje: aplikacija poredi svoj build (versionCode) sa version.json na GitHub-u.
   if (APP && APP.getInfo) window.__appInfo = function () { return APP.getInfo(); };
   // Tekst za „Uporedi sa prijateljem": sistemski „Deli" (Viber, WhatsApp, poruke…).

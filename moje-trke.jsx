@@ -157,6 +157,10 @@ const STR = {
     placeShort: (n) => `${n}. mesto`, pr: (km) => `Lični rekord na ${km} km`,
     onMap: "Prikaži na mapi ↗", detailsH: "O trci", legsH: "Deonice",
     tabHome: "Početna", tabRaces: "Trke", tabStats: "Statistika", tabProfile: "Profil",
+    hcH: "Povezane aplikacije", hcP: "Poveži Health Connect i aplikacija će posle trke sama pronaći tvoje trčanje i ponuditi da upiše vreme i kilometre.", hcConnect: "Poveži Health Connect", hcPriv: "Čita samo trčanja (datum, km, vreme). Ništa se ne šalje na server.",
+    hcOn: "Povezano sa Health Connect", hcAuto: "Predloži rezultat posle trke", hcAutoP: "Na dan trke traži trčanje iz povezanih aplikacija", hcLast: "Poslednje trčanje", hcNone: "Nema trčanja u poslednje dve nedelje.", hcOff: "Prekini vezu",
+    toastHcOn: "Health Connect je povezan.", toastHcOff: "Veza je prekinuta. Dozvolu možeš da ukloniš i u Health Connect-u.", hcInstall: "Instaliraj Health Connect sa Google Play-a, pa pokušaj ponovo.", hcDenied: "Dozvola nije data.", hcErr: "Health Connect trenutno ne odgovara.",
+    hcImport: "Uvezi iz Health Connect", hcTake: "Uzmi", hcNoRuns: "Za taj dan nema trčanja u Health Connect-u.", hcRun: "Trčanje", hcFound: "Pronađeno trčanje", hcTimeL: "vreme", hcLegIn: "Deonica u aplikaciji:", hcLog: "Upiši rezultat", hcNot: "Nije to",
     rateH: "Sviđa ti se aplikacija?", rateP: "Ocena na Google Play-u mnogo pomaže — tako i drugi trkači pronalaze aplikaciju. Traje 10 sekundi.", rateYes: "Oceni", rateNo: "Imam predlog", rateLater: "Kasnije",
     achTab: "Dostignuća", profTab: "Profil", achH: "Dostignuća", achP: "Značke se otključavaju same kad upišeš rezultat.", achLv: "Nivoi",
     achN: { first: "Prvi start", k5: "Petica", k10: "Desetka", half: "Polumaratonac", full: "Maratonac", ultra: "Ultra", goat: "Planinska koza", trav: "Putnik", both: "Asfalt i trail", pb: "Novi rekord", chal: "Pobednik izazova", plan: "Planer", km: "Kilometri u sezoni", races: "Broj trka", gain: "Uspon ukupno" },
@@ -378,6 +382,10 @@ const STR = {
     placeShort: (n) => `Place ${n}`, pr: (km) => `Personal best over ${km} km`,
     onMap: "Show on map ↗", detailsH: "About the race", legsH: "Distances",
     tabHome: "Home", tabRaces: "Races", tabStats: "Stats", tabProfile: "Profile",
+    hcH: "Connected apps", hcP: "Connect Health Connect and after a race the app finds your run by itself and offers to log your time and distance.", hcConnect: "Connect Health Connect", hcPriv: "Reads runs only (date, km, time). Nothing is sent to a server.",
+    hcOn: "Connected to Health Connect", hcAuto: "Suggest a result after a race", hcAutoP: "On race day, looks for a run from your connected apps", hcLast: "Last run", hcNone: "No runs in the last two weeks.", hcOff: "Disconnect",
+    toastHcOn: "Health Connect connected.", toastHcOff: "Disconnected. You can also remove the permission in Health Connect.", hcInstall: "Install Health Connect from Google Play, then try again.", hcDenied: "Permission not granted.", hcErr: "Health Connect isn't responding right now.",
+    hcImport: "Import from Health Connect", hcTake: "Use", hcNoRuns: "No runs in Health Connect on that day.", hcRun: "Run", hcFound: "Run found", hcTimeL: "time", hcLegIn: "Distance in the app:", hcLog: "Log result", hcNot: "Not this one",
     rateH: "Enjoying the app?", rateP: "A rating on Google Play helps a lot — it's how other runners find the app. It takes 10 seconds.", rateYes: "Rate it", rateNo: "I have a suggestion", rateLater: "Later",
     achTab: "Achievements", profTab: "Profile", achH: "Achievements", achP: "Badges unlock by themselves when you log a result.", achLv: "Levels",
     achN: { first: "First start", k5: "5K", k10: "10K", half: "Half marathoner", full: "Marathoner", ultra: "Ultra", goat: "Mountain goat", trav: "Traveller", both: "Road and trail", pb: "New PB", chal: "Challenge winner", plan: "Planner", km: "Season kilometres", races: "Races", gain: "Total climb" },
@@ -1386,6 +1394,7 @@ function ResultForm({ race, entry, onSave, onClose }) {
 
   return (
     <FormSheet titleId="res-h" title={saved ? t.editResult : t.logResult} sub={race.name} onClose={onClose} onSubmit={submit} footer={footer} testid="result-form">
+      <HcImport race={race} onPick={(r) => { setDur(secsToDigits(r.secs)); clear("time"); if (r.km > 0 && race.distances.length) { const d = hcLeg(race, r.km); const i = race.distances.indexOf(d); if (i >= 0) { setDistIdx(String(i)); clear("leg"); } } }} />
       <p className="req-note">{t.reqNote}</p>
       <div className="grid2">
         <div className="fld fld-wide">
@@ -3126,6 +3135,153 @@ function HomeAchCard({ ach, onOpen }) {
 }
 
 
+/* --------------------------- Health Connect --------------------------- */
+// Samsung Health, Strava, Garmin… upisuju trčanja u Android Health Connect; aplikacija ih samo čita
+// (vrsta, datum, trajanje, km) — ništa se ne šalje na server.
+const HC_KEY = "trke-hc-1";
+const HC_SKIP = "trke-hc-skip";
+const HC_SRC = { "com.sec.android.app.shealth": "Samsung Health", "com.strava": "Strava", "com.garmin.android.apps.connectmobile": "Garmin Connect", "com.google.android.apps.fitness": "Google Fit", "com.huawei.health": "Huawei Health", "com.fitbit.FitbitMobile": "Fitbit", "com.polar.polarflow": "Polar Flow", "com.suunto.android": "Suunto", "com.nike.plusgps": "Nike Run Club", "com.runtastic.android": "adidas Running" };
+const hcSrc = (b) => HC_SRC[b] || (b ? String(b).split(".").slice(-1)[0] : "");
+function hcLoad() { try { return JSON.parse(localStorage.getItem(HC_KEY) || "null") || { on: false, auto: true }; } catch { return { on: false, auto: true }; } }
+function hcSave(o) { try { localStorage.setItem(HC_KEY, JSON.stringify(o)); } catch {} }
+const hcAvail = () => typeof window !== "undefined" && !!window.__health;
+// Trčanja u vremenskom opsegu (lokalni dani), najnovija prva.
+async function hcRuns(fromDay, toDayExcl) {
+  const s = parseDate(fromDay), e = parseDate(toDayExcl);
+  const list = await window.__health.workouts(s.toISOString(), e.toISOString());
+  return list.filter((w) => /RUN/i.test(w.workoutType || "") && w.duration > 0)
+    .map((w) => ({ id: w.id, start: w.startDate, secs: Math.round(w.duration), km: w.distance > 0 ? Math.round(w.distance / 100) / 10 : 0, src: hcSrc(w.sourceBundleId) }))
+    .sort((a, b) => String(b.start).localeCompare(String(a.start)));
+}
+const hcTime = (iso, lang) => { try { return new Date(iso).toLocaleTimeString(lang === "sr" ? "sr-Latn-RS" : "en-GB", { hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
+const hcDay = (iso, lang) => { try { const d = new Date(iso); return `${d.getDate()}. ${MONTHS[lang][d.getMonth()].toLowerCase()}`; } catch { return ""; } };
+const addDays = (day, n) => { const d = parseDate(day); d.setDate(d.getDate() + n); return isoOf(d); };
+// Deonica trke najbliža pretrčanim kilometrima.
+const hcLeg = (race, km) => race.distances.reduce((b, d) => (!b || Math.abs(d.km - km) < Math.abs(b.km - km) ? d : b), null);
+
+function HealthZone({ onToast }) {
+  const t = useT();
+  const lang = useLang();
+  const [st, setSt] = useState(hcLoad);
+  const [last, setLast] = useState(undefined);
+  const [busy, setBusy] = useState(false);
+  const set = (o) => { const n = { ...st, ...o }; setSt(n); hcSave(n); };
+  useEffect(() => {
+    if (!st.on) return;
+    let alive = true;
+    hcRuns(addDays(isoOf(new Date()), -14), addDays(isoOf(new Date()), 1)).then((r) => alive && setLast(r[0] || null)).catch(() => alive && setLast(null));
+    return () => { alive = false; };
+  }, [st.on]);
+  const connect = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      if (!(await window.__health.available())) { onToast("hcInstall"); try { await window.__health.store(); } catch {} return; }
+      const ok = await window.__health.request();
+      if (!ok) { onToast("hcDenied"); return; }
+      set({ on: true }); onToast("toastHcOn");
+    } catch { onToast("hcErr"); } finally { setBusy(false); }
+  };
+  return (
+    <div className="backup-zone hc-zone" data-testid="hc-zone">
+      <h2 className="bz-h">{t.hcH}</h2>
+      <p className="dz-p">{t.hcP}</p>
+      <div className="hc-apps">{["Samsung Health", "Strava", "Garmin Connect", "Google Fit"].map((a) => <span key={a}>{a}</span>)}</div>
+      {st.on ? (
+        <>
+          <div className="hc-ok"><i aria-hidden="true">✓</i>{t.hcOn}</div>
+          <label className="hc-row">
+            <span>{t.hcAuto}<small>{t.hcAutoP}</small></span>
+            <input type="checkbox" className="hc-sw" checked={st.auto !== false} onChange={(e) => set({ auto: e.target.checked })} data-testid="hc-auto" />
+          </label>
+          <div className="hc-row"><span>{t.hcLast}<small className="hc-last">{last === undefined ? "…" : last ? `${hcDay(last.start, lang)} · ${last.km ? `${last.km.toLocaleString(lang === "sr" ? "sr-Latn-RS" : "en-GB")} km · ` : ""}${fmtSecs(last.secs)}${last.src ? ` · ${last.src}` : ""}` : t.hcNone}</small></span></div>
+          <div className="bz-actions"><button type="button" className="btn btn-outline" onClick={() => { set({ on: false }); onToast("toastHcOff"); }} data-testid="hc-off">{t.hcOff}</button></div>
+        </>
+      ) : (
+        <>
+          <div className="bz-actions"><button type="button" className="btn btn-primary" onClick={connect} disabled={busy} data-testid="hc-connect">{t.hcConnect}</button></div>
+          <p className="hint hc-priv">{t.hcPriv}</p>
+        </>
+      )}
+    </div>
+  );
+}
+
+// Uvoz u formu za rezultat: trčanja na dan trke.
+function HcImport({ race, onPick }) {
+  const t = useT();
+  const lang = useLang();
+  const [runs, setRuns] = useState(null);
+  const [busy, setBusy] = useState(false);
+  if (!hcAvail() || !hcLoad().on) return null;
+  const load = async () => {
+    setBusy(true);
+    try { setRuns(await hcRuns(race.date, addDays(race.date, 1))); } catch { setRuns([]); } finally { setBusy(false); }
+  };
+  return (
+    <div className="hc-imp" data-testid="hc-import">
+      <button type="button" className="hc-imp-b" onClick={load} disabled={busy}>⤓ {t.hcImport}</button>
+      {runs && !runs.length && <p className="hint">{t.hcNoRuns}</p>}
+      {runs && runs.map((r) => (
+        <div key={r.id} className="hc-imp-r">
+          <span>{t.hcRun} · {hcTime(r.start, lang)}<small>{r.src}{r.km ? ` · ${r.km.toLocaleString(lang === "sr" ? "sr-Latn-RS" : "en-GB")} km` : ""} · {fmtSecs(r.secs)}</small></span>
+          <button type="button" className="btn btn-outline btn-sm" onClick={() => onPick(r)}>{t.hcTake}</button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Predlog posle trke: na dan trke (i 3 dana posle) traži trčanje za trku bez rezultata.
+function useHealthSuggest(races, tracking) {
+  const [pop, setPop] = useState(null);
+  useEffect(() => {
+    const st = hcLoad();
+    if (!hcAvail() || !st.on || st.auto === false || !races.length) return;
+    let alive = true;
+    (async () => {
+      let skip = [];
+      try { skip = JSON.parse(localStorage.getItem(HC_SKIP) || "[]"); } catch {}
+      const today = isoOf(new Date());
+      const cand = races.filter((r) => {
+        const e = tracking[r.id];
+        return e && ["registered", "interested", "done"].includes(e.status) && !e.result && r.date <= today && r.date >= addDays(today, -3) && !skip.includes(r.id) && r.distances.length;
+      }).slice(0, 3);
+      for (const race of cand) {
+        try {
+          const runs = await hcRuns(race.date, addDays(race.date, 1));
+          const run = runs.filter((x) => x.km > 0).sort((a, b) => b.km - a.km)[0];
+          if (run && run.km >= 1) { const leg = hcLeg(race, run.km); if (alive && leg) setPop({ race, run, leg }); return; }
+        } catch { return; }
+      }
+    })();
+    return () => { alive = false; };
+  }, [races.length, tracking]); // eslint-disable-line react-hooks/exhaustive-deps
+  const skip = (id) => { try { const a = JSON.parse(localStorage.getItem(HC_SKIP) || "[]"); localStorage.setItem(HC_SKIP, JSON.stringify([...a, id].slice(-100))); } catch {} setPop(null); };
+  return { pop, skip };
+}
+
+function HcPopup({ pop, onLog, onSkip }) {
+  const t = useT();
+  const lang = useLang();
+  const loc = lang === "sr" ? "sr-Latn-RS" : "en-GB";
+  const { race, run, leg } = pop;
+  return (
+    <AchDetail title={t.hcFound} med={<span className="hc-gap" aria-hidden="true" />} name={race.name} desc={`${run.src || "Health Connect"} · ${hcDay(run.start, lang)} ${hcTime(run.start, lang)}`} onClose={onSkip}>
+      <div className="hc-stats">
+        <div><b>{run.km.toLocaleString(loc)}</b><span>km</span></div>
+        <div><b>{fmtSecs(run.secs)}</b><span>{t.hcTimeL}</span></div>
+        <div><b>{pace(run.secs, leg.km)}</b><span>/km</span></div>
+      </div>
+      <p className="ach-pop-p">{t.hcLegIn} <b className="hc-leg">{leg.km.toLocaleString(loc)} km</b></p>
+      <div className="ach-acts">
+        <button type="button" className="btn btn-outline" onClick={onSkip} data-testid="hc-skip">{t.hcNot}</button>
+        <button type="button" className="btn btn-primary" onClick={onLog} data-testid="hc-log">{t.hcLog}</button>
+      </div>
+    </AchDetail>
+  );
+}
+
 const RATE_KEY = "trke-ocena-1";
 
 function RateAsk({ onRate, onIdea, onLater }) {
@@ -4359,6 +4515,7 @@ export default function App() {
     return { km: Math.round(km), gain, done, reg, upcoming };
   }, [state.tracking, races]);
   // Molba za ocenu: posle upisanog rezultata, kad korisnik već ima bar dva rezultata.
+  const hcSug = useHealthSuggest(races, state.tracking);
   const [rateAsk, setRateAsk] = useState(false);
   const [rateDue, setRateDue] = useState(false);
   useEffect(() => {
@@ -4746,6 +4903,7 @@ export default function App() {
             </>}>
             {typeof window !== "undefined" && window.__billing && <NoAdsZone billing={billing} onToast={setToast} />}
             {typeof window !== "undefined" && (window.__rewardAd || window.__billing) && <SupportZone onToast={setToast} count={supCount} setCount={setSupCount} prices={billing.prices} />}
+            {hcAvail() && <HealthZone onToast={setToast} />}
             {cloudAvailable() && (
               <AccountZone
                 acct={acct}
@@ -4871,7 +5029,8 @@ export default function App() {
           onClose={() => setImporting(null)}
         />
       )}
-      {rateAsk && !achState.pop && <RateAsk onRate={() => rateSet("done")} onIdea={() => { rateSet("later"); setShowFb(true); }} onLater={() => rateSet("later")} />}
+      {hcSug.pop && !achState.pop && <HcPopup pop={hcSug.pop} onSkip={() => hcSug.skip(hcSug.pop.race.id)} onLog={() => { const { race, run, leg } = hcSug.pop; hcSug.skip(race.id); saveResult(race.id, { km: leg.km, gain: leg.gain, secs: run.secs }); }} />}
+      {rateAsk && !achState.pop && !hcSug.pop && <RateAsk onRate={() => rateSet("done")} onIdea={() => { rateSet("later"); setShowFb(true); }} onLater={() => rateSet("later")} />}
       {achState.pop && <AchPopup item={achState.pop} ach={achState.ach} onClose={achState.closePop} onToast={setToast} />}
       {shareCard && <ShareSheet card={shareCard} onClose={closeShare} onError={() => { setShareCard(null); setToast("errShare"); }} />}
       {toast && (
@@ -5414,6 +5573,29 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .home-ach-l { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--ochre); text-transform: uppercase; }
 .home-ach-n { display: block; font-size: 16px; color: var(--snow); font-weight: 600; margin-top: 3px; }
 .home-ach .ach-bar { margin-top: 8px; }
+.hc-zone { display: block; border-color: rgba(70,182,166,.45); }
+.hc-apps { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 16px; }
+.hc-apps span { border: 1px solid var(--contour); border-radius: 20px; padding: 6px 12px; font-size: 13px; color: var(--snow); background: rgba(255,255,255,.03); }
+.hc-ok { display: flex; align-items: center; gap: 10px; color: #9FE3D8; font-weight: 700; font-size: 15px; margin: 12px 0; }
+.hc-ok i { width: 26px; height: 26px; border-radius: 50%; background: #2f9e8a; color: #fff; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 15px; }
+.hc-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--contour); font-size: 14.5px; color: var(--snow); }
+.hc-row small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+.hc-last { font-family: var(--mono); }
+.hc-sw { appearance: none; -webkit-appearance: none; width: 46px; height: 26px; border-radius: 13px; background: var(--contour); position: relative; flex: none; cursor: pointer; transition: background .15s; }
+.hc-sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .15s; }
+.hc-sw:checked { background: #2f9e8a; } .hc-sw:checked::after { left: 23px; }
+.hc-priv { margin-top: 12px; }
+.hc-imp { margin: 0 0 14px; border: 1px dashed rgba(70,182,166,.6); border-radius: 12px; padding: 12px; display: grid; gap: 8px; }
+.hc-imp-b { width: 100%; min-height: 44px; border-radius: 10px; border: 1px solid #2f9e8a; background: rgba(47,158,138,.12); color: #9FE3D8; font-weight: 700; font-size: 15px; font-family: inherit; cursor: pointer; }
+.hc-imp-r { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 8px; border-top: 1px solid var(--contour); font-size: 14px; color: var(--snow); }
+.hc-imp-r small { display: block; color: var(--muted); font-size: 12px; }
+.hc-imp-r .btn-sm { min-height: 34px; padding: 4px 12px; font-size: 13.5px; }
+.hc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 10px; position: relative; }
+.hc-stats div { border: 1px solid var(--contour); border-radius: 10px; padding: 10px 4px; }
+.hc-stats b { display: block; font-size: 21px; color: var(--snow); font-variant-numeric: tabular-nums; }
+.hc-stats span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+.hc-leg { color: var(--snow); }
+.hc-gap { display: block; height: 10px; }
 .rate-med b { color: var(--ochre); font-size: 52px; }
 .rate-later { margin-top: 14px; background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; position: relative; }
 .chal-rank { font-style: normal; color: var(--muted); font-family: var(--mono); font-size: 12px; margin-right: 6px; }
