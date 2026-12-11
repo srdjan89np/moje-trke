@@ -157,7 +157,7 @@ const STR = {
     placeShort: (n) => `${n}. mesto`, pr: (km) => `Lični rekord na ${km} km`,
     onMap: "Prikaži na mapi ↗", detailsH: "O trci", legsH: "Deonice",
     tabHome: "Početna", tabRaces: "Trke", tabStats: "Statistika", tabProfile: "Profil",
-    hcH: "Povezane aplikacije", hcP: "Poveži Health Connect i aplikacija će posle trke sama pronaći tvoje trčanje i ponuditi da upiše vreme i kilometre.", hcConnect: "Poveži Health Connect", hcPriv: "Čita samo trčanja (datum, km, vreme). Ništa se ne šalje na server.",
+    hcH: "Povezane aplikacije", hcP: "Poveži Health Connect i aplikacija će posle trke sama pronaći tvoje trčanje i ponuditi da upiše vreme i kilometre.", hcConnect: "Poveži Health Connect", hcPriv: "Čita samo trčanja (datum, km, vreme). Ništa se ne šalje na server.", hcNeed: "Za povezivanje treba besplatna aplikacija Health Connect (Google). Instaliraj je, pa se vrati i dodirni „Poveži Health Connect“.", hcGet: "Instaliraj Health Connect",
     hcOn: "Povezano sa Health Connect", hcAuto: "Predloži rezultat posle trke", hcAutoP: "Na dan trke traži trčanje iz povezanih aplikacija", hcLast: "Poslednje trčanje", hcNone: "Nema trčanja u poslednje dve nedelje.", hcOff: "Prekini vezu",
     toastHcOn: "Health Connect je povezan.", toastHcOff: "Veza je prekinuta. Dozvolu možeš da ukloniš i u Health Connect-u.", hcInstall: "Instaliraj Health Connect sa Google Play-a, pa pokušaj ponovo.", hcDenied: "Dozvola nije data.", hcErr: "Health Connect trenutno ne odgovara.",
     hcImport: "Uvezi iz Health Connect", hcTake: "Uzmi", hcNoRuns: "Za taj dan nema trčanja u Health Connect-u.", hcRun: "Trčanje", hcFound: "Pronađeno trčanje", hcTimeL: "vreme", hcLegIn: "Deonica u aplikaciji:", hcLog: "Upiši rezultat", hcNot: "Nije to",
@@ -382,7 +382,7 @@ const STR = {
     placeShort: (n) => `Place ${n}`, pr: (km) => `Personal best over ${km} km`,
     onMap: "Show on map ↗", detailsH: "About the race", legsH: "Distances",
     tabHome: "Home", tabRaces: "Races", tabStats: "Stats", tabProfile: "Profile",
-    hcH: "Connected apps", hcP: "Connect Health Connect and after a race the app finds your run by itself and offers to log your time and distance.", hcConnect: "Connect Health Connect", hcPriv: "Reads runs only (date, km, time). Nothing is sent to a server.",
+    hcH: "Connected apps", hcP: "Connect Health Connect and after a race the app finds your run by itself and offers to log your time and distance.", hcConnect: "Connect Health Connect", hcPriv: "Reads runs only (date, km, time). Nothing is sent to a server.", hcNeed: "Connecting needs the free Health Connect app (by Google). Install it, then come back and tap “Connect Health Connect”.", hcGet: "Install Health Connect",
     hcOn: "Connected to Health Connect", hcAuto: "Suggest a result after a race", hcAutoP: "On race day, looks for a run from your connected apps", hcLast: "Last run", hcNone: "No runs in the last two weeks.", hcOff: "Disconnect",
     toastHcOn: "Health Connect connected.", toastHcOff: "Disconnected. You can also remove the permission in Health Connect.", hcInstall: "Install Health Connect from Google Play, then try again.", hcDenied: "Permission not granted.", hcErr: "Health Connect isn't responding right now.",
     hcImport: "Import from Health Connect", hcTake: "Use", hcNoRuns: "No runs in Health Connect on that day.", hcRun: "Run", hcFound: "Run found", hcTimeL: "time", hcLegIn: "Distance in the app:", hcLog: "Log result", hcNot: "Not this one",
@@ -3157,6 +3157,7 @@ const hcTime = (iso, lang) => { try { return new Date(iso).toLocaleTimeString(la
 const hcDay = (iso, lang) => { try { const d = new Date(iso); return `${d.getDate()}. ${MONTHS[lang][d.getMonth()].toLowerCase()}`; } catch { return ""; } };
 const addDays = (day, n) => { const d = parseDate(day); d.setDate(d.getDate() + n); return isoOf(d); };
 // Deonica trke najbliža pretrčanim kilometrima.
+const HC_PLAY = "https://play.google.com/store/apps/details?id=com.google.android.apps.healthdata";
 const hcLeg = (race, km) => race.distances.reduce((b, d) => (!b || Math.abs(d.km - km) < Math.abs(b.km - km) ? d : b), null);
 
 function HealthZone({ onToast }) {
@@ -3165,6 +3166,7 @@ function HealthZone({ onToast }) {
   const [st, setSt] = useState(hcLoad);
   const [last, setLast] = useState(undefined);
   const [busy, setBusy] = useState(false);
+  const [need, setNeed] = useState(false);
   const set = (o) => { const n = { ...st, ...o }; setSt(n); hcSave(n); };
   useEffect(() => {
     if (!st.on) return;
@@ -3176,7 +3178,15 @@ function HealthZone({ onToast }) {
     if (busy) return;
     setBusy(true);
     try {
-      if (!(await window.__health.available())) { onToast("hcInstall"); try { await window.__health.store(); } catch {} return; }
+      let avail = false;
+      try { avail = await window.__health.available(); } catch {}
+      if (!avail) {
+        // Nema Health Connect-a (Android 9–13) — vodi korisnika na Google Play.
+        setNeed(true); onToast("hcInstall");
+        try { await window.__health.store(); } catch { try { window.open(HC_PLAY, "_blank"); } catch {} }
+        return;
+      }
+      setNeed(false);
       const ok = await window.__health.request();
       if (!ok) { onToast("hcDenied"); return; }
       set({ on: true }); onToast("toastHcOn");
@@ -3199,7 +3209,11 @@ function HealthZone({ onToast }) {
         </>
       ) : (
         <>
-          <div className="bz-actions"><button type="button" className="btn btn-primary" onClick={connect} disabled={busy} data-testid="hc-connect">{t.hcConnect}</button></div>
+          {need && <p className="dz-p hc-need" data-testid="hc-need">{t.hcNeed}</p>}
+          <div className="bz-actions">
+            {need && <a className="btn btn-primary" href={HC_PLAY} target="_blank" rel="noopener noreferrer" data-testid="hc-get">{t.hcGet}</a>}
+            <button type="button" className={need ? "btn btn-outline" : "btn btn-primary"} onClick={connect} disabled={busy} data-testid="hc-connect">{t.hcConnect}</button>
+          </div>
           <p className="hint hc-priv">{t.hcPriv}</p>
         </>
       )}
@@ -3565,13 +3579,26 @@ async function makeShareImage(card, t) {
     if (card.big.unit) { font(600, 48, BODY); g.fillStyle = C.snow; const lines2 = wrap(card.big.unit, MW - bvw - 100, 2); lines2.forEach((ln, i) => g.fillText(ln, X + 70 + bvw, y + 112 + i * 56)); }
     y += BH + 34;
     // oznake
-    let cx = X;
-    card.chips.forEach((ch) => {
-      font(700, 38, BODY); const w = g.measureText(ch.text).width + 56;
-      rrect(cx, y, w, 72, 36); g.fillStyle = ch.fill ? (ch.color || C.ochre) : "rgba(255,255,255,0.04)"; g.fill();
-      if (!ch.fill) { g.strokeStyle = C.contour; g.lineWidth = 3; g.stroke(); }
-      g.fillStyle = ch.fill ? C.slate : C.snow; g.fillText(ch.text, cx + 28, y + 49);
-      cx += w + 16;
+    // u više redova (najviše 2); ako ne staje do podnožja, oznake se smanjuju
+    let fs = 38, rows;
+    const layout = (f) => {
+      font(700, f, BODY); const ch2 = Math.round(f * 1.9), pad = Math.round(f * 0.74), out = []; let cx = X, row = 0;
+      card.chips.forEach((ch) => {
+        let txt = ch.text, w = g.measureText(txt).width + pad * 2;
+        while (w > MW && txt.length > 4) { txt = txt.slice(0, -2).trimEnd() + "…"; w = g.measureText(txt).width + pad * 2; }
+        if (cx > X && cx + w > X + MW) { cx = X; row++; }
+        out.push({ ch, txt, x: cx, row, w }); cx += w + 16;
+      });
+      return { out, rows: row + 1, h: ch2, pad };
+    };
+    const room = H - 170 - 20 - y; // do linije podnožja
+    for (;;) { rows = layout(fs); if ((rows.rows <= 2 && rows.rows * (rows.h + 14) - 14 <= room) || fs <= 26) break; fs -= 2; }
+    font(700, fs, BODY);
+    rows.out.forEach(({ ch, txt, x, row, w }) => {
+      const cy = y + row * (rows.h + 14);
+      rrect(x, cy, w, rows.h, rows.h / 2); g.fillStyle = ch.fill ? (ch.color || C.ochre) : "rgba(255,255,255,0.04)"; g.fill();
+      if (!ch.fill) { g.strokeStyle = ch.mark ? C.ochre : C.contour; g.lineWidth = ch.mark ? 4 : 3; g.stroke(); }
+      g.fillStyle = ch.fill ? C.slate : ch.mark ? C.ochre : C.snow; g.fillText(txt, x + rows.pad, cy + rows.h * 0.68);
     });
   }
   // podnožje
@@ -3685,7 +3712,6 @@ function raceShareCard(race, entry, t, lang) {
   when = when.charAt(0).toUpperCase() + when.slice(1);
   const status = entry?.status;
   const res = entry?.result;
-  const maxKm = race.distances.length ? (chosenKm(race, entry) || Math.max(...race.distances.map((x) => x.km))) : 0;
   const fmtKm = (k) => Number(Number(k).toFixed(1)).toLocaleString(lang === "sr" ? "sr-Latn-RS" : "en-GB");
   const { steepness } = raceLook(race);
   const chips = [{ text: race.type === "trail" ? t.tagTrail : t.tagCity }];
@@ -3698,7 +3724,11 @@ function raceShareCard(race, entry, t, lang) {
   } else {
     title = status === "registered" ? t.shareNext : t.shareRace;
     big = away > 0 ? { value: away, unit: t.shareDays(away) } : { value: "0", unit: t.shareToday };
-    if (maxKm) chips.push({ text: `${fmtKm(maxKm)} km` });
+    // Sve deonice trke (ne samo najduža); izabrana deonica je istaknuta.
+    const kms = [...new Set(race.distances.map((x) => Number(Number(x.km).toFixed(1))))].filter((k) => k > 0).sort((a, b) => a - b);
+    const pick = chosenKm(race, entry);
+    if (kms.length > 4) chips.push({ text: `${kms.map(fmtKm).join(" · ")} km` });
+    else kms.forEach((k) => chips.push({ text: `${fmtKm(k)} km`, mark: pick != null && Math.abs(k - pick) < 0.05 }));
     if (status) chips.push({ text: `✓ ${t[STATUS_KEY[status]]}`, fill: true });
     text = t.shareTextNext(race.name, away > 0 ? `${t.inDays(away)}` : t.shareToday);
   }
@@ -5585,6 +5615,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .hc-sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .15s; }
 .hc-sw:checked { background: #2f9e8a; } .hc-sw:checked::after { left: 23px; }
 .hc-priv { margin-top: 12px; }
+.hc-need { margin: 10px 0 0; color: var(--gold, #E7A93C); }
 .hc-imp { margin: 0 0 14px; border: 1px dashed rgba(70,182,166,.6); border-radius: 12px; padding: 12px; display: grid; gap: 8px; }
 .hc-imp-b { width: 100%; min-height: 44px; border-radius: 10px; border: 1px solid #2f9e8a; background: rgba(47,158,138,.12); color: #9FE3D8; font-weight: 700; font-size: 15px; font-family: inherit; cursor: pointer; }
 .hc-imp-r { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 8px; border-top: 1px solid var(--contour); font-size: 14px; color: var(--snow); }
