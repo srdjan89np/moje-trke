@@ -16,7 +16,7 @@
 
 <section id="sr">
 <h1>Moje trke – Politika privatnosti</h1>
-<p class="muted">Poslednja izmena: 10. decembar 2026.</p>
+<p class="muted">Poslednja izmena: 11. decembar 2026.</p>
 
 <p>Aplikacija „Moje trke” (paket <code>rs.mojetrke.app</code>) je kalendar trkačkih takmičenja. Ova politika objašnjava koje podatke aplikacija koristi.</p>
 
@@ -33,7 +33,7 @@
 <p>Ako ste prijavljeni, možete napraviti izazov ili se pridružiti izazovu pomoću koda. Za svaki izazov u Cloud Firestore-u čuvamo: vrstu izazova, rok ili izabranu trku, identifikatore učesnika (najviše 10) i za svakog učesnika <strong>ime koje ste upisali u profilu</strong> (ili ime sa Google naloga) i <strong>napredak</strong> (zbir kilometara sa upisanih trka u periodu izazova ili vreme na izabranoj trci). Te podatke vide samo ostali učesnici izazova; izazov mogu otvoriti samo prijavljeni korisnici koji znaju kod. Adresu e-pošte ostalim učesnicima ne prikazujemo. Ako želite da se izazov ukloni, pišite nam sa adrese naloga.</p>
 
 <h2>Health Connect (nije obavezno)</h2>
-<p>Ako povežete Health Connect (Profil › Povezane aplikacije), aplikacija na vašem telefonu čita samo <strong>trčanja</strong> (vrstu aktivnosti, datum i vreme, trajanje) i <strong>pređeni put</strong> koje su u Health Connect upisale druge aplikacije (npr. Samsung Health, Strava, Garmin Connect). Koristi ih isključivo da bi vam ponudila da upišete rezultat trke — rezultat se upisuje tek kad ga vi potvrdite. Ostale zdravstvene podatke (puls, težinu, ishranu i sl.) ne traži i ne čita. Podaci iz Health Connect-a se ne šalju na naš ili bilo čiji server, ne koriste se za reklame i ne dele se. Rezultat koji potvrdite čuva se kao i ostali vaši rezultati (na telefonu, i na nalogu ako ste prijavljeni). Vezu prekidate dugmetom „Prekini vezu”, a dozvolu možete ukloniti u podešavanjima Health Connect-a.</p>
+<p>Ako povežete Health Connect (Profil › Povezane aplikacije), aplikacija na vašem telefonu čita samo <strong>trčanja</strong> (vrstu aktivnosti, datum i vreme, trajanje) i <strong>pređeni put</strong> koje su u Health Connect upisale druge aplikacije (npr. Samsung Health, Strava, Garmin Connect). Koristi ih da bi vam ponudila da upišete rezultat trke (rezultat se upisuje tek kad ga vi potvrdite) i za izazove „Sva trčanja”. Ostale zdravstvene podatke (puls, težinu, ishranu i sl.) ne traži i ne čita. Pojedinačna trčanja iz Health Connect-a (datumi, vremena, trajanje) ne šalju se ni na jedan server, ne koriste se za reklame i ne dele se. Izuzetak je izazov „Sva trčanja” u koji ste se sami uključili: tada se u izazov (Firebase Firestore) upisuju samo <strong>ukupni kilometri i broj trčanja</strong> u periodu izazova, i taj zbir vide samo učesnici tog izazova. Kad izazov obrišete ili napustite aplikaciju, više se ne ažurira. Rezultat koji potvrdite čuva se kao i ostali vaši rezultati (na telefonu, i na nalogu ako ste prijavljeni). Vezu prekidate dugmetom „Prekini vezu”, a dozvolu možete ukloniti u podešavanjima Health Connect-a.</p>
 
 <h2>Kupovine u aplikaciji</h2>
 <p>Kupovine „Bez reklama” i jednokratna podrška obavljaju se preko Google Play naplate. Plaćanje obrađuje Google; mi ne dobijamo podatke o vašoj kartici. Aplikacija od Google Play-a dobija samo potvrdu koje ste proizvode kupili, da bi isključila reklame ili zabeležila podršku.</p>
@@ -70,7 +70,7 @@
 
 <section id="en">
 <h1>Moje trke – Privacy Policy</h1>
-<p class="muted">Last updated: 10 December 2026.</p>
+<p class="muted">Last updated: 11 December 2026.</p>
 
 <p>“Moje trke” (package <code>rs.mojetrke.app</code>) is a running race calendar. This policy explains what data the app uses.</p>
 
@@ -87,7 +87,7 @@
 <p>If you are signed in, you can create a challenge or join one with a code. For each challenge we store in Cloud Firestore: the challenge type, the deadline or chosen race, the identifiers of the participants (up to 10) and, for each participant, <strong>the name entered in the profile</strong> (or the Google account name) and <strong>progress</strong> (total kilometres from logged races during the challenge, or the time at the chosen race). Only the other participants see this data; a challenge can be opened only by signed-in users who know its code. We never show your email address to the other participants. To have a challenge removed, email us from your account address.</p>
 
 <h2>Health Connect (optional)</h2>
-<p>If you connect Health Connect (Profile › Connected apps), the app reads on your phone only <strong>runs</strong> (activity type, date and time, duration) and <strong>distance</strong> written to Health Connect by other apps (e.g. Samsung Health, Strava, Garmin Connect). It uses them only to offer to log your race result — a result is saved only after you confirm it. It does not request or read any other health data (heart rate, weight, nutrition, etc.). Data from Health Connect is not sent to our or anyone's server, is not used for advertising and is not shared. A result you confirm is stored like your other results (on the phone, and in your account if you are signed in). You can disconnect with “Disconnect” and remove the permission in Health Connect settings.</p>
+<p>If you connect Health Connect (Profile › Connected apps), the app reads on your phone only <strong>runs</strong> (activity type, date and time, duration) and <strong>distance</strong> written to Health Connect by other apps (e.g. Samsung Health, Strava, Garmin Connect). It uses them to offer to log your race result (a result is saved only after you confirm it) and for “All runs” challenges. It does not request or read any other health data (heart rate, weight, nutrition, etc.). Individual runs from Health Connect (dates, times, duration) are not sent to any server, are not used for advertising and are not shared. The only exception is an “All runs” challenge that you choose to take part in: the challenge (Firebase Firestore) then stores only your <strong>total kilometres and number of runs</strong> during the challenge period, visible only to that challenge's participants. It stops updating once the challenge is deleted or you stop using the app. A result you confirm is stored like your other results (on the phone, and in your account if you are signed in). You can disconnect with “Disconnect” and remove the permission in Health Connect settings.</p>
 
 <h2>In-app purchases</h2>
 <p>The “Ad-free” purchase and one-time tips go through Google Play billing. Google processes the payment; we never receive your card details. The app only receives confirmation from Google Play of which products you bought, to turn off ads or record your support.</p>

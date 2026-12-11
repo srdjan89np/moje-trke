@@ -157,7 +157,7 @@ const STR = {
     placeShort: (n) => `${n}. mesto`, pr: (km) => `Lični rekord na ${km} km`,
     onMap: "Prikaži na mapi ↗", detailsH: "O trci", legsH: "Deonice",
     tabHome: "Početna", tabRaces: "Trke", tabStats: "Statistika", tabProfile: "Profil",
-    hcH: "Povezane aplikacije", hcP: "Poveži Health Connect i aplikacija će posle trke sama pronaći tvoje trčanje i ponuditi da upiše vreme i kilometre.", hcConnect: "Poveži Health Connect", hcPriv: "Čita samo trčanja (datum, km, vreme). Ništa se ne šalje na server.", hcNeed: "Za povezivanje treba besplatna aplikacija Health Connect (Google). Instaliraj je, pa se vrati i dodirni „Poveži Health Connect“.", hcGet: "Instaliraj Health Connect",
+    hcH: "Povezane aplikacije", hcP: "Poveži Health Connect i aplikacija će posle trke sama pronaći tvoje trčanje i ponuditi da upiše vreme i kilometre.", hcConnect: "Poveži Health Connect", hcPriv: "Čita samo trčanja (datum, km, vreme). Trčanja se ne šalju na server — u izazovu „Sva trčanja” deli se samo zbir kilometara.", hcNeed: "Za povezivanje treba besplatna aplikacija Health Connect (Google). Instaliraj je, pa se vrati i dodirni „Poveži Health Connect“.", hcGet: "Instaliraj Health Connect",
     hcOn: "Povezano sa Health Connect", hcAuto: "Predloži rezultat posle trke", hcAutoP: "Na dan trke traži trčanje iz povezanih aplikacija", hcLast: "Poslednje trčanje", hcNone: "Nema trčanja u poslednje dve nedelje.", hcOff: "Prekini vezu",
     toastHcOn: "Health Connect je povezan.", toastHcOff: "Veza je prekinuta. Dozvolu možeš da ukloniš i u Health Connect-u.", hcInstall: "Instaliraj Health Connect sa Google Play-a, pa pokušaj ponovo.", hcDenied: "Dozvola nije data.", hcErr: "Health Connect trenutno ne odgovara.",
     hcImport: "Uvezi iz Health Connect", hcTake: "Uzmi", hcNoRuns: "Za taj dan nema trčanja u Health Connect-u.", hcRun: "Trčanje", hcFound: "Pronađeno trčanje", hcTimeL: "vreme", hcLegIn: "Deonica u aplikaciji:", hcLog: "Upiši rezultat", hcNot: "Nije to",
@@ -294,14 +294,14 @@ const STR = {
     chalH: "Izazovi prijatelja", chalP: "Ko istrči više kilometara ili je brži na istoj trci? Napredak se osvežava sam za oboje.",
     chalSignP: "Prijavi se preko Google-a da bi izazvao prijatelja — napredak se tada osvežava sam za oboje.",
     chalNew: "Novi izazov", chalHaveCode: "Imam kod", chalReady: "Izazov je spreman", chalCreate: "Napravi izazov", chalSend: "Pošalji",
-    chalKind: "Vrsta izazova", chalKindKm: "Kilometri", chalKindKmP: "Ko istrči više km na trkama do roka", chalKindRace: "Ista trka", chalKindRaceP: "Ko je brži na trci na koju ste prijavljeni",
+    chalKind: "Vrsta izazova", chalKindKm: "Kilometri", chalKindKmP: "Ko istrči više kilometara do roka", chalKindRace: "Ista trka", chalKindRaceP: "Ko je brži na trci na koju ste prijavljeni",
     chalUntil: "Do kada", chalEnd: { month: "Kraj meseca", d30: "30 dana", year: "Kraj godine" }, chalWhichRace: "Trka",
     chalNoRaces: "Prvo označi trku kao „Prijavljen” ili „Zanima me”.", chalPickRace: "Izaberi trku.", chalErr: "Izazov nije napravljen. Proveri internet i pokušaj ponovo.",
     chalCodeP: "Pošalji ovaj kod prijateljima — do 10 učesnika. Upisuju ga u Profil › Dostignuća › Imam kod.",
     chalKmMsg: (d) => `Ko istrči više kilometara na trkama do ${d}`, chalRaceMsg: (n) => `Ko je brži na trci ${n}`,
     chalMsg: (what, code) => `Izazivam te u aplikaciji Moje trke! ${what}. Otvori Profil › Dostignuća › Imam kod i upiši: ${code}`,
     chalEnterCode: "Kod izazova", chalAccept: "Prihvati izazov", chalBad: "Kod nije pronađen. Proveri da li je dobro prepisan.", chalFull: "Ovaj izazov je pun (10 učesnika).",
-    chalKmLbl: (d) => `Kilometri · do ${d}`, chalRaceLbl: (n) => `Ista trka · ${n}`,
+    chalKmLbl: (d) => `Kilometri · do ${d}`, chalAllLbl: (d) => `Sva trčanja · do ${d}`, chalAllMsg: (d) => `Ko istrči više kilometara — trke i treninzi — do ${d}`, chalSrc: "Šta se računa", chalSrcRaces: "Samo trke", chalSrcRacesP: "Rezultati upisani za trke", chalSrcAll: "Sva trčanja", chalSrcAllP: "Trke i treninzi iz Strave, Garmina, Samsung Health… (Health Connect)", chalAllP: "Računaju se sva trčanja iz Health Connect-a (Strava, Garmin, Samsung Health…) i trke iz kalendara.", chalHcHint: "Poveži Health Connect u Profilu da ti se računaju i treninzi — sada se broje samo trke.", chalRuns: (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "trčanje" : "trčanja"}`, chalRaceLbl: (n) => `Ista trka · ${n}`,
     chalDaysLeft: (n) => (n <= 0 ? "poslednji dan" : `još ${n} ${srPl(n, "dan", "dana", "dana")}`), chalOpen: (c) => `čeka prijatelje · ${c}`, chalDone: "završeno",
     chalWaiting: "čeka", chalAfterRace: "posle trke", chalNoTime: "bez vremena", chalWon: "Pobeda! Ti si pobednik izazova.", chalLost: (n) => `${n} je pobedio ovaj put.`, chalCrew: (n, c) => `Učesnika: ${n}/10 · kod ${c}`, chalCopy: "Kopiraj kod", chalDel: "Obriši izazov", chalDelSure: "Sigurno obriši?", chalDelP: "Niko se još nije pridružio — izazov možeš da obrišeš.", toastChalCopied: "Kod izazova je kopiran.", toastChalDeleted: "Izazov je obrisan.", chalTie: "Nerešeno!",
     chalWins: (n) => `Pobede u izazovima: ${n}`, chalHomeH: "Izazovi", chalAll: "Svi izazovi →", toastChalJoined: "Izazov je prihvaćen!",
@@ -382,7 +382,7 @@ const STR = {
     placeShort: (n) => `Place ${n}`, pr: (km) => `Personal best over ${km} km`,
     onMap: "Show on map ↗", detailsH: "About the race", legsH: "Distances",
     tabHome: "Home", tabRaces: "Races", tabStats: "Stats", tabProfile: "Profile",
-    hcH: "Connected apps", hcP: "Connect Health Connect and after a race the app finds your run by itself and offers to log your time and distance.", hcConnect: "Connect Health Connect", hcPriv: "Reads runs only (date, km, time). Nothing is sent to a server.", hcNeed: "Connecting needs the free Health Connect app (by Google). Install it, then come back and tap “Connect Health Connect”.", hcGet: "Install Health Connect",
+    hcH: "Connected apps", hcP: "Connect Health Connect and after a race the app finds your run by itself and offers to log your time and distance.", hcConnect: "Connect Health Connect", hcPriv: "Reads runs only (date, km, time). Runs are not sent to a server — an “All runs” challenge shares only your kilometre total.", hcNeed: "Connecting needs the free Health Connect app (by Google). Install it, then come back and tap “Connect Health Connect”.", hcGet: "Install Health Connect",
     hcOn: "Connected to Health Connect", hcAuto: "Suggest a result after a race", hcAutoP: "On race day, looks for a run from your connected apps", hcLast: "Last run", hcNone: "No runs in the last two weeks.", hcOff: "Disconnect",
     toastHcOn: "Health Connect connected.", toastHcOff: "Disconnected. You can also remove the permission in Health Connect.", hcInstall: "Install Health Connect from Google Play, then try again.", hcDenied: "Permission not granted.", hcErr: "Health Connect isn't responding right now.",
     hcImport: "Import from Health Connect", hcTake: "Use", hcNoRuns: "No runs in Health Connect on that day.", hcRun: "Run", hcFound: "Run found", hcTimeL: "time", hcLegIn: "Distance in the app:", hcLog: "Log result", hcNot: "Not this one",
@@ -519,14 +519,14 @@ const STR = {
     chalH: "Challenge a friend", chalP: "Who runs more kilometres, or who's faster at the same race? Progress updates by itself for both of you.",
     chalSignP: "Sign in with Google to challenge a friend — progress then updates by itself for both of you.",
     chalNew: "New challenge", chalHaveCode: "I have a code", chalReady: "Your challenge is ready", chalCreate: "Create challenge", chalSend: "Send",
-    chalKind: "Challenge type", chalKindKm: "Kilometres", chalKindKmP: "Who runs more race km by the deadline", chalKindRace: "Same race", chalKindRaceP: "Who's fastest at a race you're entered in",
+    chalKind: "Challenge type", chalKindKm: "Kilometres", chalKindKmP: "Who runs more kilometres by the deadline", chalKindRace: "Same race", chalKindRaceP: "Who's fastest at a race you're entered in",
     chalUntil: "Until", chalEnd: { month: "End of month", d30: "30 days", year: "End of year" }, chalWhichRace: "Race",
     chalNoRaces: "First mark a race as “Entered” or “Interested”.", chalPickRace: "Choose a race.", chalErr: "The challenge wasn't created. Check your connection and try again.",
     chalCodeP: "Send this code to your friends — up to 10 people. They enter it in Profile › Achievements › I have a code.",
     chalKmMsg: (d) => `Who runs more race kilometres by ${d}`, chalRaceMsg: (n) => `Who's faster at ${n}`,
     chalMsg: (what, code) => `I challenge you on Moje trke! ${what}. Open Profile › Achievements › I have a code and enter: ${code}`,
     chalEnterCode: "Challenge code", chalAccept: "Accept challenge", chalBad: "Code not found. Check it was copied correctly.", chalFull: "This challenge is full (10 people).",
-    chalKmLbl: (d) => `Kilometres · by ${d}`, chalRaceLbl: (n) => `Same race · ${n}`,
+    chalKmLbl: (d) => `Kilometres · by ${d}`, chalAllLbl: (d) => `All runs · by ${d}`, chalAllMsg: (d) => `Who runs more kilometres — races and training — by ${d}`, chalSrc: "What counts", chalSrcRaces: "Races only", chalSrcRacesP: "Results logged for races", chalSrcAll: "All runs", chalSrcAllP: "Races and training from Strava, Garmin, Samsung Health… (Health Connect)", chalAllP: "Every run from Health Connect (Strava, Garmin, Samsung Health…) counts, plus races from the calendar.", chalHcHint: "Connect Health Connect in Profile so your training counts too — only races count right now.", chalRuns: (n) => `${n} ${n === 1 ? "run" : "runs"}`, chalRaceLbl: (n) => `Same race · ${n}`,
     chalDaysLeft: (n) => (n <= 0 ? "last day" : `${n} ${n === 1 ? "day" : "days"} left`), chalOpen: (c) => `waiting for friends · ${c}`, chalDone: "finished",
     chalWaiting: "waiting", chalAfterRace: "after the race", chalNoTime: "no time yet", chalWon: "You won the challenge!", chalLost: (n) => `${n} won this time.`, chalCrew: (n, c) => `${n}/10 people · code ${c}`, chalCopy: "Copy code", chalDel: "Delete challenge", chalDelSure: "Delete for sure?", chalDelP: "Nobody has joined yet — you can delete the challenge.", toastChalCopied: "Challenge code copied.", toastChalDeleted: "Challenge deleted.", chalTie: "It's a tie!",
     chalWins: (n) => `Challenges won: ${n}`, chalHomeH: "Challenges", chalAll: "All challenges →", toastChalJoined: "Challenge accepted!",
@@ -1955,6 +1955,22 @@ function chalMine(c, races, tracking) {
   }
   return { km: Math.round(km * 10) / 10 };
 }
+// „Sva trčanja": trčanja iz Health Connect-a + trke iz kalendara (trka se ne broji dvaput ako tog dana postoji trčanje).
+async function chalMineAll(c, races, tracking) {
+  const byId = new Map(races.map((r) => [r.id, r]));
+  const raceRuns = [];
+  for (const [id, e] of Object.entries(tracking)) {
+    const r = byId.get(id);
+    if (r && e.result && r.date >= c.start && r.date <= c.end) raceRuns.push({ day: r.date, km: e.result.km });
+  }
+  let runs = [];
+  const st = hcLoad();
+  if (hcAvail() && st.on) { try { runs = await hcRuns(c.start, addDays(c.end, 1)); } catch {} }
+  const days = new Set(runs.map((w) => isoOf(new Date(w.start))));
+  const extra = raceRuns.filter((x) => !days.has(x.day));
+  const km = runs.reduce((a, w) => a + w.km, 0) + extra.reduce((a, x) => a + x.km, 0);
+  return { km: Math.round(km * 10) / 10, r: runs.length + extra.length, hc: hcAvail() && st.on ? 1 : 0 };
+}
 function chalState(c, uid) {
   const me = (c.p && c.p[uid]) || {};
   const ids = c.members || [];
@@ -1992,9 +2008,9 @@ function useChallenges(acct, races, tracking) {
       try {
         const c = await window.__cloud.get("challenges/" + k);
         if (!c || !(c.members || []).includes(uid)) continue;
-        const mine = chalMine(c, races, tracking);
+        const mine = c.src === "all" ? await chalMineAll(c, races, tracking) : chalMine(c, races, tracking);
         const cur = (c.p && c.p[uid]) || {};
-        if (cur.km !== mine.km || cur.s !== mine.s) {
+        if (cur.km !== mine.km || cur.s !== mine.s || cur.r !== mine.r || cur.hc !== mine.hc) {
           const p = { ...cur, ...mine };
           await window.__cloud.merge("challenges/" + k, { p: { [uid]: p } });
           c.p = { ...(c.p || {}), [uid]: p };
@@ -2006,10 +2022,12 @@ function useChallenges(acct, races, tracking) {
     setList(out);
   }, [uid, races, tracking]);
   useEffect(() => { refresh(); }, [refresh]);
-  const create = async ({ kind, end, race, raceName }) => {
+  const mineOf = (c) => (c.src === "all" ? chalMineAll(c, races, tracking) : chalMine(c, races, tracking));
+  const create = async ({ kind, end, race, raceName, src }) => {
     const code = chalCode();
     const c = { v: 1, kind, start: isoOf(new Date()), end, race: race || "", raceName: raceName || "", owner: uid, members: [uid], created: Date.now() };
-    c.p = { [uid]: { n: await myName(), ...chalMine(c, races, tracking) } };
+    if (kind === "km" && src === "all") c.src = "all";
+    c.p = { [uid]: { n: await myName(), ...(await mineOf(c)) } };
     await window.__cloud.set("challenges/" + code, c);
     saveCodes([...codes().filter((x) => x !== code), code]);
     await refresh();
@@ -2023,7 +2041,7 @@ function useChallenges(acct, races, tracking) {
     const m = c.members || [];
     if (!m.includes(uid)) {
       if (m.length >= CHAL_MAX) throw new Error("full");
-      await window.__cloud.merge("challenges/" + code, { members: [...m, uid], p: { [uid]: { n: await myName(), ...chalMine(c, races, tracking) } } });
+      await window.__cloud.merge("challenges/" + code, { members: [...m, uid], p: { [uid]: { n: await myName(), ...(await mineOf(c)) } } });
     }
     saveCodes([...codes().filter((x) => x !== code), code]);
     await refresh();
@@ -2047,7 +2065,8 @@ function ChallengeCard({ c, uid, compact, chal, onToast }) {
   const lang = useLang();
   const { fr, over, win, left, players, winner } = chalState(c, uid);
   const loc = lang === "sr" ? "sr-Latn-RS" : "en-GB";
-  const head = c.kind === "race" ? t.chalRaceLbl(c.raceName) : t.chalKmLbl(chalDate(c.end, lang));
+  const all = c.kind === "km" && c.src === "all";
+  const head = c.kind === "race" ? t.chalRaceLbl(c.raceName) : all ? t.chalAllLbl(chalDate(c.end, lang)) : t.chalKmLbl(chalDate(c.end, lang));
   const nameOf = (p) => (p.mine ? t.cmpYou : p.n || t.cmpFriend);
   const max = Math.max(1, ...players.map((p) => p.km || 0));
   const val = (p) => {
@@ -2077,11 +2096,12 @@ function ChallengeCard({ c, uid, compact, chal, onToast }) {
           <div key={p.id || i} className={`chal-row${lead ? " chal-lead" : ""}${p.mine ? " chal-me" : ""}`}>
             <span className="chal-name">{group ? <i className="chal-rank">{rank}.</i> : null}{nameOf(p)}</span>
             {c.kind === "km" ? <span className="chal-bar" aria-hidden="true"><i style={{ width: `${Math.round(((p.km || 0) / max) * 100)}%` }} /></span> : <span className="chal-sp" />}
-            <b className="chal-val">{val(p)}</b>
+            <b className="chal-val">{val(p)}{all && p.r > 0 ? <small className="chal-runs">{t.chalRuns(p.r)}</small> : null}</b>
           </div>
         );
       })}
       {fr && !over && players.length < CHAL_MAX && compact && <p className="chal-crew">{t.chalCrew(players.length, c.code)}</p>}
+      {all && compact && !over && (players.find((p) => p.mine) || {}).hc !== 1 && <p className="chal-crew chal-hc-hint" data-testid="chal-hc-hint">{t.chalHcHint}</p>}
       {compact && onToast && (
         <div className="chal-acts">
           {!over && players.length < CHAL_MAX && (
@@ -2139,6 +2159,7 @@ function NewChallengeSheet({ chal, races, tracking, onToast, onShare, onClose })
   const lang = useLang();
   const [kind, setKind] = useState("km");
   const [end, setEnd] = useState("month");
+  const [src, setSrc] = useState(hcAvail() ? "all" : "races");
   const mine = useMemo(() => races.filter((r) => ["registered", "interested"].includes(tracking[r.id]?.status) && daysUntil(r.date) >= 0).sort((a, b) => a.date.localeCompare(b.date)), [races, tracking]);
   const [race, setRace] = useState(mine[0] ? mine[0].id : "");
   const [code, setCode] = useState("");
@@ -2150,11 +2171,11 @@ function NewChallengeSheet({ chal, races, tracking, onToast, onShare, onClose })
     if (kind === "race" && !raceObj) return setErr(t.chalPickRace);
     setBusy(true); setErr("");
     try {
-      const k = await chal.create(kind === "km" ? { kind, end: chalEnd(end) } : { kind, end: raceObj.date, race: raceObj.id, raceName: raceObj.name });
+      const k = await chal.create(kind === "km" ? { kind, end: chalEnd(end), src } : { kind, end: raceObj.date, race: raceObj.id, raceName: raceObj.name });
       setCode(k);
     } catch { setErr(t.chalErr); } finally { setBusy(false); }
   };
-  const what = kind === "km" ? t.chalKmMsg(chalDate(chalEnd(end), lang)) : t.chalRaceMsg(raceObj ? raceObj.name : "");
+  const what = kind === "km" ? (src === "all" ? t.chalAllMsg : t.chalKmMsg)(chalDate(chalEnd(end), lang)) : t.chalRaceMsg(raceObj ? raceObj.name : "");
   const send = async () => {
     try { const r = await shareText(`${t.chalMsg(what, code)}\n${PLAY_URL}`); if (r === "copied") onToast("toastCodeCopied"); }
     catch (e) { if (!/cancel|abort/i.test(String((e && e.message) || e))) onToast("errShare"); }
@@ -2180,6 +2201,16 @@ function NewChallengeSheet({ chal, races, tracking, onToast, onShare, onClose })
               <button type="button" className={`chal-kind${kind === "race" ? " on" : ""}`} onClick={() => setKind("race")} data-testid="chal-kind-race"><b>{t.chalKindRace}</b><span>{t.chalKindRaceP}</span></button>
             </div>
           </div>
+          {kind === "km" && (
+            <div className="fld fld-wide">
+              <span className="lab">{t.chalSrc}</span>
+              <div className="chal-kinds">
+                <button type="button" className={`chal-kind${src === "races" ? " on" : ""}`} onClick={() => setSrc("races")} data-testid="chal-src-races"><b>{t.chalSrcRaces}</b><span>{t.chalSrcRacesP}</span></button>
+                <button type="button" className={`chal-kind${src === "all" ? " on" : ""}`} onClick={() => setSrc("all")} data-testid="chal-src-all"><b>{t.chalSrcAll}</b><span>{t.chalSrcAllP}</span></button>
+              </div>
+              {src === "all" && !(hcAvail() && hcLoad().on) && <p className="hint">{t.chalHcHint}</p>}
+            </div>
+          )}
           {kind === "km" ? (
             <div className="fld fld-wide">
               <span className="lab">{t.chalUntil}</span>
@@ -5446,6 +5477,8 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .chal-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .chal-kind { text-align: left; display: grid; gap: 4px; padding: 12px; border-radius: 12px; border: 1px solid var(--contour); background: var(--panel); color: var(--snow); }
 .chal-kind b { font-size: 15px; }
+.chal-runs { display: block; font-size: 11px; font-weight: 500; color: var(--muted); text-align: right; }
+.chal-hc-hint { color: var(--ochre, #E7A93C); }
 .chal-kind span { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
 .chal-kind.on { border-color: var(--ochre, #E0A63C); background: rgba(224,166,60,.12); }
 .chal-code-box { display: grid; gap: 14px; text-align: center; padding: 6px 0; }
