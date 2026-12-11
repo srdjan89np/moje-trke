@@ -3187,7 +3187,8 @@ function HealthZone({ onToast }) {
         return;
       }
       setNeed(false);
-      const ok = await window.__health.request();
+      let ok = false;
+      try { ok = await window.__health.request(); } catch { ok = await window.__health.check().catch(() => false); }
       if (!ok) { onToast("hcDenied"); return; }
       set({ on: true }); onToast("toastHcOn");
     } catch { onToast("hcErr"); } finally { setBusy(false); }

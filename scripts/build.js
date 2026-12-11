@@ -201,10 +201,12 @@ function androidShell(shell) {
   var AV = /Android ([0-9]+)/.exec(navigator.userAgent || "");
   if (HP && AV && Number(AV[1]) >= 9) {
     var HCP = ["READ_WORKOUTS", "READ_DISTANCE"];
+    // Android vraća {permissions: {READ_WORKOUTS: true, ...}}, iOS/tipovi listu [{READ_WORKOUTS: true}] — podrži oba.
     var granted = function (r) {
-      var list = (r && r.permissions) || [], ok = {};
-      list.forEach(function (o) { Object.keys(o || {}).forEach(function (k) { if (o[k]) ok[k] = true; }); });
-      return !!ok.READ_WORKOUTS;
+      var p = r && r.permissions;
+      if (!p) return false;
+      if (Array.isArray(p)) return p.some(function (o) { return !!(o && o.READ_WORKOUTS); });
+      return !!p.READ_WORKOUTS;
     };
     window.__health = {
       available: function () { return HP.isHealthAvailable().then(function (r) { return !!(r && r.available); }); },
