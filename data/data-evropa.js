@@ -604,4 +604,13 @@ module.exports = [
   ["spartan-kaprun-kids-2027", "Spartan Kids Zell am See-Kaprun (dečja trka)", "Kaprun", "AT", "trail", "2027-09-10", [[3,0],[1,0]]],
   ["spartan-kaprun-2027", "Spartan Zell am See-Kaprun Trifecta & Ultra Weekend (OCR)", "Kaprun", "AT", "trail", "2027-09-11", [[50,0],[21,0],[10,0],[5,0]]],
   ["spartan-misano-2027", "Spartan Misano Adriatico – finale Italian National Series (OCR)", "Mizano Adrijatiko", "IT", "trail", "2027-09-18", [[21,0],[10,0],[5,0]]],
+  // --- Ažuriranje 12.12.2026 ---
+  ["snowdonia-trail-marathon-2027", "Snowdonia Trail Marathon Eryri", "Llanberis", "GB", "trail", "2027-07-11", [[56.6,0],[43.8,0],[21.2,0]]],
+  ["20km-paris-2027", "20 km de Paris", "Pariz", "FR", "city", "2027-10-10", [[20,0]]],
+  ["bucharest-marathon-2027", "Bucharest Marathon", "Bukurešt", "RO", "city", "2027-10-10", [[42.195,0],[21.097,0]]],
+  ["poznan-marathon-2027", "Poznań Maraton", "Poznanj", "PL", "city", "2027-10-24", [[42.195,0]]],
+  ["marseille-cassis-2027", "Marseille-Cassis", "Marselj — Kasis", "FR", "city", "2027-10-31", [[20,340]]],
+  ["spartan-sparta-2027", "Spartan Trifecta World Championship Sparta (OCR)", "Sparta", "GR", "trail", "2027-11-05", [[21,0],[10,0],[5,0]]],
+  ["silverstone-half-2027", "Run Fest Silverstone – Silverstone Half Marathon", "Silverstoun", "GB", "city", "2027-11-21", [[21.097,0],[10,0],[5,0]]],
+  ["valencia-marathon-2027", "Maratón Valencia", "Valensija", "ES", "city", "2027-12-05", [[42.195,0]]],
 ];

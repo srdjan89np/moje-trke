@@ -373,4 +373,7 @@ module.exports = [
   ["bosanskokrupski-polumaraton-2027", "5. Bosanskokrupski polumaraton", "Bosanska Krupa", "BA", "city", "2027-09-11", [[21.097,0],[5,0]]],
   ["bosanskokrupski-polumaraton-decje-2027", "Bosanskokrupski polumaraton – dečje trke (dečja trka)", "Bosanska Krupa", "BA", "city", "2027-09-11", [[0.8,0],[0.4,0],[0.2,0],[0.05,0]]],
   ["podgorica-millennium-run-2027", "NLB Podgorica Millennium Run", "Podgorica", "ME", "city", "2027-11-07", [[42.195,0],[21.097,0],[10,0],[5,0]]],
+  ["mrsac-novogodisnja-2027", "57. Novogodišnja atletska trka Mrsać", "Mrsać, Kraljevo", "RS", "city", "2027-01-02", [[6.8,0],[3.4,0]]],
+  ["mrsac-novogodisnja-deca-2027", "Novogodišnja atletska trka Mrsać (dečja trka)", "Mrsać, Kraljevo", "RS", "city", "2027-01-02", [[1.7,0]]],
+  ["radmilovac-sv-trifun-2027", "Trka Svetog Trifuna – Radmilovac trail", "Beograd", "RS", "trail", "2027-02-20", [[5,106]]],
 ];

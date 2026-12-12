@@ -190,4 +190,6 @@ module.exports = [
   ["kztl-brdo-3-2027", "KZTL 2026/27 – Brdo pri Kranju (3. krog)", "Brdo pri Kranju", "SI", "trail", "2027-02-21", [[9.7,0]]],
   ["hrastnik-trail-2027", "Hrastnik Trail", "Hrastnik", "SI", "trail", "2027-04-17", [[12,0],[6,0]]],
   ["hrastkov-tek-2027", "Hrastkov tek (dečja trka, Hrastnik Trail)", "Hrastnik", "SI", "trail", "2027-04-17", [[1.3,0]]],
+  ["dedomrazovska-trka-2026", "Dedomrazovska trka (Trka Deda Mrazeva)", "Skoplje", "MK", "city", "2026-12-27", [[2,0]]],
+  ["8-ur-sv-ane-2027", "8 ur Sv. Ane (8 h)", "Ribnica", "SI", "trail", "2027-03-06", []],
 ];

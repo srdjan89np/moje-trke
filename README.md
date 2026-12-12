@@ -8,28 +8,28 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 
 ## Kalendar
 
-1436 trka iz 42 zemlje: region, susedne zemlje i veliki evropski maratoni, polumaratoni i trail trke, sezona 2026. i 2027. (poslednje ažuriranje 7.12.2026; „Predstojećih” = od tog datuma)
+1456 trka iz 42 zemlje: region, susedne zemlje i veliki evropski maratoni, polumaratoni i trail trke, sezona 2026. i 2027. (poslednje ažuriranje 12.12.2026; „Predstojećih” = od tog datuma)
 
 | Zemlja | Ukupno | Predstojećih |
 |---|---|---|
-| Hrvatska | 245 | 148 |
-| Srbija | 195 | 61 |
-| Slovenija | 156 | 106 |
+| Hrvatska | 252 | 154 |
+| Srbija | 198 | 64 |
+| Slovenija | 157 | 107 |
 | Bosna i Hercegovina | 130 | 54 |
 | Italija | 74 | 58 |
-| Velika Britanija | 70 | 64 |
-| Španija | 65 | 52 |
+| Velika Britanija | 72 | 66 |
+| Španija | 66 | 53 |
 | Nemačka | 65 | 52 |
-| Francuska | 52 | 39 |
+| Francuska | 54 | 41 |
 | Austrija | 35 | 30 |
 | Portugal | 28 | 17 |
 | Crna Gora | 26 | 8 |
-| Poljska | 24 | 15 |
+| Poljska | 25 | 16 |
 | Švajcarska | 24 | 23 |
-| Severna Makedonija | 23 | 9 |
+| Severna Makedonija | 24 | 10 |
 | Češka | 22 | 13 |
 | Holandija | 21 | 18 |
-| Grčka | 17 | 11 |
+| Grčka | 18 | 12 |
 | Danska | 16 | 12 |
 | Belgija | 15 | 12 |
 | Norveška | 14 | 10 |
@@ -37,7 +37,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Švedska | 13 | 10 |
 | Finska | 10 | 8 |
 | Irska | 10 | 8 |
-| Rumunija | 9 | 7 |
+| Rumunija | 10 | 8 |
 | Malta | 8 | 6 |
 | Mađarska | 8 | 6 |
 | Slovačka | 8 | 5 |
@@ -55,7 +55,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Lihtenštajn | 1 | 0 |
 | Ukrajina | 1 | 1 |
 
-596 trka ima link za prijavu (stanje 7.12.2026) — dugme se ne prikazuje kad trka prođe.
+613 trka ima link za prijavu (stanje 12.12.2026) — dugme se ne prikazuje kad trka prođe.
 
 ### Odakle podaci
 

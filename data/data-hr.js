@@ -267,4 +267,11 @@ module.exports = [
   ["split-tri-2027", "Split TRI – triatlon (olimpijski, supersprint)", "Split", "HR", "city", "2027-05-08", [[50.5,0],[11.875,0]]],
   ["split-tri-kids-2027", "Split TRI Kids Run (dečja trka)", "Split", "HR", "city", "2027-05-08", [[0.5,0]]],
   ["spartan-hvar-kids-2027", "Spartan Kids Hvar (dečja trka)", "Hvar", "HR", "trail", "2027-10-08", [[3,0],[1,0]]],
+  ["bozicni-caj-na-savi-2026", "22. Božićni čaj na Savi", "Slavonski Brod", "HR", "city", "2026-12-26", [[4.64,0]]],
+  ["krndija-trail-2027", "Krndija trail", "Kutjevo", "HR", "trail", "2027-02-13", [[22,1000],[12,500]]],
+  ["skraping-2027", "Škraping", "Tkon, Pašman", "HR", "trail", "2027-03-06", [[45,133],[25,0],[12,0],[6,50]]],
+  ["skraping-kids-2027", "Škraping Kids (dečja trka)", "Tkon, Pašman", "HR", "city", "2027-03-07", [[0.5,0],[0.4,0],[0.3,0],[0.2,0],[0.1,0]]],
+  ["meridiana-slavonica-2027", "Meridiana Slavonica trail", "Stara Kapela", "HR", "trail", "2027-05-15", [[21,0],[5,0]]],
+  ["duga-resa-grin-run-2027", "Duga Resa GRIN Run", "Duga Resa", "HR", "city", "2027-06-18", [[10,0],[3,0]]],
+  ["umag-run-2027", "Umag Run", "Umag", "HR", "city", "2027-10-02", [[21.097,0],[10.5,0],[5,0]]],
 ];
