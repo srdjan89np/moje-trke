@@ -650,4 +650,14 @@ module.exports = {
   "fundina-2027": "https://pghillschallenge.me/#trke",
   "gorica-2027": "https://pghillschallenge.me/#trke",
   "medun-2027": "https://pghillschallenge.me/#trke",
+  // Dopuna 13.12.2026 (maj–okt 2027)
+  "jastrebac-ttls-2027": "https://trkesrbija.rs/dogadjaji/jastrebac-2027",
+  "nebeski-visovi-2027": "https://trkesrbija.rs/dogadjaji/nebeski-visovi-2027",
+  "ozren-i-devica-2027": "https://trkesrbija.rs/dogadjaji/ozren-i-devica-2027",
+  "dani-planinara-2027": "https://trkesrbija.rs/dogadjaji/dani-planinara-2027",
+  "ironman-703-belgrade-2027": "https://trkesrbija.rs/dogadjaji/ironman-70-3-belgrade-2027",
+  "arilje-trail-2027": "https://trkesrbija.rs/dogadjaji/arilje-trail-2027",
+  "rajac-2027": "https://trkesrbija.rs/dogadjaji/rajac-2027",
+  "vujan-2027": "https://trkesrbija.rs/dogadjaji/vujan-2027",
+  "gledic-ultra-trejl-2027": "https://trkesrbija.rs/dogadjaji/gledic-ultra-trejl-2027",
 };

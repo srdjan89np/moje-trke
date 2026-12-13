@@ -239,7 +239,7 @@ module.exports = [
   ["jtc-youth-day-2027", "JTC Youth Day – dečji duatlon i juniorski super sprint triatlon (dečja trka)", "Jajce, Malo Plivsko jezero", "BA", "city", "2027-05-29", [[12.9,0],[6.2,0],[2.75,0]]],
   ["jajce-triathlon-challenge-2027", "Jajce Triathlon Challenge – triatlon (half 1.9/90/21.1, olimpijski 1.5/45/10)", "Jajce, Plivsko jezero", "BA", "city", "2027-05-30", [[113,0],[56.5,0]]],
   ["pyramid-trail-2027", "Pyramid Trail", "Visoko", "BA", "trail", "2027-05-30", [[20,950],[10,450]]],
-  ["serbia-epic-hero-vrnjacka-banja-2027", "Serbia Epic Hero #1 Vrnjačka Banja", "Vrnjačka Banja", "RS", "trail", "2027-06-11", [[6,0]]],
+  ["serbia-epic-hero-vrnjacka-banja-2027", "Serbia Epic Hero #1 Vrnjačka Banja", "Vrnjačka Banja", "RS", "trail", "2027-06-19", [[6,0]]],
   ["vidra-gradac-2027", "Gradac Vidra Trail", "Klisura reke Gradac, Valjevo", "RS", "trail", "2027-06-12", [[19,920],[10,450]]],
   ["serbia-epic-hero-mionica-2027", "Serbia Epic Hero #2 Mionica", "Mionica", "RS", "trail", "2027-06-26", [[6,0]]],
   ["sova-night-2027", "Sova Night Trail", "Divčibare", "RS", "trail", "2027-07-10", [[15,600],[10,370]]],
@@ -382,4 +382,14 @@ module.exports = [
   ["kablar-skyrace-2027", "Kablar Skyrace", "Ovčar Banja", "RS", "trail", "2027-04-03", [[24,1800]]],
   ["jagodinski-polumaraton-2027", "8. Jagodinski polumaraton", "Jagodina", "RS", "city", "2027-04-04", [[21.097,0],[10,0],[5,0]]],
   ["besnjaja-2027", "Bešnjaja (TTLS 2. kolo)", "Bešnjaja, Kragujevac", "RS", "trail", "2027-04-11", []],
+  // --- Dopuna 13.12.2026 (trkesrbija.rs, maj–okt 2027) ---
+  ["jastrebac-ttls-2027", "Jastrebac (TTLS 3. kolo)", "Jastrebac, Kruševac", "RS", "trail", "2027-05-08", []],
+  ["nebeski-visovi-2027", "Nebeski Visovi", "Jablanica, Zlatibor", "RS", "trail", "2027-05-15", [[31,2500]]],
+  ["ozren-i-devica-2027", "Ozren i Devica (TTLS)", "Sokobanja", "RS", "trail", "2027-05-29", []],
+  ["dani-planinara-2027", "Dani planinara – Troglav (TTLS 5. kolo)", "Troglav, Ušće", "RS", "trail", "2027-06-12", []],
+  ["ironman-703-belgrade-2027", "IRONMAN 70.3 Belgrade (triatlon 1.9/90/21.1)", "Ada Ciganlija, Beograd", "RS", "city", "2027-09-12", [[113,0]]],
+  ["arilje-trail-2027", "Arilje Trail", "Arilje", "RS", "trail", "2027-09-18", []],
+  ["rajac-2027", "Rajac (TTLS)", "Rajac", "RS", "trail", "2027-09-26", []],
+  ["vujan-2027", "Vujan (TTLS 7. kolo)", "Vujan, Gornji Milanovac", "RS", "trail", "2027-10-16", []],
+  ["gledic-ultra-trejl-2027", "Gledić Ultra Trejl", "Gledićke planine", "RS", "trail", "2027-10-30", [[100,0],[58,0],[22,0],[8,0]]],
 ];
