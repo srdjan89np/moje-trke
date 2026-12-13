@@ -637,4 +637,17 @@ module.exports = {
   "spartan-sparta-2027": "https://gr.spartan.com/en/races/sparta",
   "silverstone-half-2027": "https://silverstone.co.uk/events/run-fest",
   "valencia-marathon-2027": "https://www.valenciaciudaddelrunning.com/maraton/informacion-inscripciones/",
+  // Dopuna 13.12.2026
+  "hajdukovo-2027": "https://trkesrbija.rs/dogadjaji/hajdukovo-2027",
+  "rtanj-vertikal-2027": "https://trkesrbija.rs/dogadjaji/rtanj-vertikal-jugoistocni-greben-2027",
+  "kablar-skyrace-2027": "http://www.kablar.rs/",
+  "jagodinski-polumaraton-2027": "https://trkesrbija.rs/dogadjaji/8-jagodinski-polumaraton-2027",
+  "besnjaja-2027": "https://trkesrbija.rs/dogadjaji/besnjaja-2027",
+  "dajbabska-gora-2026": "https://www.avaibooksports.com/inscripcion/dajbabska-gora-hills-challenge-podgorica/",
+  "borici-vratlo-2026": "https://forms.gle/eZmZWBxKPExtSogHA",
+  "krusi-2027": "https://pghillschallenge.me/#trke",
+  "durmitor-winter-run-2027": "https://durmitorsky.run/register",
+  "fundina-2027": "https://pghillschallenge.me/#trke",
+  "gorica-2027": "https://pghillschallenge.me/#trke",
+  "medun-2027": "https://pghillschallenge.me/#trke",
 };

@@ -613,4 +613,6 @@ module.exports = [
   ["spartan-sparta-2027", "Spartan Trifecta World Championship Sparta (OCR)", "Sparta", "GR", "trail", "2027-11-05", [[21,0],[10,0],[5,0]]],
   ["silverstone-half-2027", "Run Fest Silverstone – Silverstone Half Marathon", "Silverstoun", "GB", "city", "2027-11-21", [[21.097,0],[10,0],[5,0]]],
   ["valencia-marathon-2027", "Maratón Valencia", "Valensija", "ES", "city", "2027-12-05", [[42.195,0]]],
+  // --- Dopuna 13.12.2026 (trkesrbija.rs) ---
+  ["timisoara-21k-2027", "Timișoara 21K", "Temišvar", "RO", "city", "2027-03-21", [[21.097,0],[10,0],[5,0]]],
 ];

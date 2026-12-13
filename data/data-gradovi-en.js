@@ -2,7 +2,7 @@
 // Ključ je ime iz kalendara (ili deo imena pre/posle zareza ili crte), vrednost je ime na engleskom.
 // Gradovi koji se isto pišu ne moraju da se navode.
 module.exports = {
-  "Beograd": "Belgrade", "Skoplje": "Skopje",
+  "Beograd": "Belgrade", "Skoplje": "Skopje", "Temišvar": "Timișoara",
   "Andora la Velja": "Andorra la Vella", "Rejkjavik": "Reykjavík", "Stokholm": "Stockholm", "Krf": "Corfu",
   "Jiveskile": "Jyväskylä", "Prag": "Prague", "Talin": "Tallinn", "Kišinjev": "Chișinău", "Vilnjus": "Vilnius",
   "Kopenhagen": "Copenhagen", "Dablin": "Dublin", "Antverpen": "Antwerp", "Altetting": "Altötting", "Meteori": "Meteora",

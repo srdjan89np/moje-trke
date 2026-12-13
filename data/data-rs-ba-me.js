@@ -376,4 +376,10 @@ module.exports = [
   ["mrsac-novogodisnja-2027", "57. Novogodišnja atletska trka Mrsać", "Mrsać, Kraljevo", "RS", "city", "2027-01-02", [[6.8,0],[3.4,0]]],
   ["mrsac-novogodisnja-deca-2027", "Novogodišnja atletska trka Mrsać (dečja trka)", "Mrsać, Kraljevo", "RS", "city", "2027-01-02", [[1.7,0]]],
   ["radmilovac-sv-trifun-2027", "Trka Svetog Trifuna – Radmilovac trail", "Beograd", "RS", "trail", "2027-02-20", [[5,106]]],
+  // --- Dopuna 13.12.2026 (trkesrbija.rs) ---
+  ["hajdukovo-2027", "Hajdukovo (TTLS 1. kolo)", "Hajdukovo, Subotica", "RS", "trail", "2027-03-21", []],
+  ["rtanj-vertikal-2027", "Rtanj Vertikal – Jugoistočni greben", "Rtanj", "RS", "trail", "2027-03-27", []],
+  ["kablar-skyrace-2027", "Kablar Skyrace", "Ovčar Banja", "RS", "trail", "2027-04-03", [[24,1800]]],
+  ["jagodinski-polumaraton-2027", "8. Jagodinski polumaraton", "Jagodina", "RS", "city", "2027-04-04", [[21.097,0],[10,0],[5,0]]],
+  ["besnjaja-2027", "Bešnjaja (TTLS 2. kolo)", "Bešnjaja, Kragujevac", "RS", "trail", "2027-04-11", []],
 ];
