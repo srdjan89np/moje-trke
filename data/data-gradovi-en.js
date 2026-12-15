@@ -48,4 +48,5 @@ module.exports = {
   "Stra": "Stra", "Lucern": "Lucerne", "Nica — Kan": "Nice – Cannes", "Maraton — Atina": "Marathon – Athens",
   "Monako": "Monaco", "Ešen": "Eschen", "Vaduc": "Vaduz", "Vajsvampah": "Weiswampach", "Rambruš": "Rambrouch", "Bekerih": "Beckerich", "Buršajd": "Bourscheid", "Klervo": "Clervaux", "Kekava": "Ķekava", "Aluksne": "Alūksne", "Trakaj": "Trakai",
   "Moskva": "Moscow", "Sankt Peterburg": "Saint Petersburg", "Kazanj": "Kazan", "Pereslavlj-Zaleski": "Pereslavl-Zalessky", "Nižnji Baskunčak": "Nizhny Baskunchak", "Arhiz": "Arkhyz", "Suzdalj": "Suzdal", "Gelendžik": "Gelendzhik",
+  "Njasviž": "Nesvizh", "Bastonj": "Bastogne", "Kuresare": "Kuressaare", "Sarema": "Saaremaa", "Glenmalur": "Glenmalure", "Vesu": "Võsu", "Lahema": "Lahemaa", "Aherlou": "Aherlow", "Matrahaza": "Mátraháza", "Sentendre": "Szentendre", "Ufaliz": "Houffalize", "Viklou": "Wicklow", "La Roš an Arden": "La Roche-en-Ardenne", "Kurion": "Kourion",
 };

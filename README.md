@@ -8,7 +8,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 
 ## Kalendar
 
-1517 trka iz 44 zemlje: region, susedne zemlje i veliki evropski maratoni, polumaratoni i trail trke, sezona 2026. i 2027. (poslednje ažuriranje 15.12.2026; „Predstojećih” = od tog datuma)
+1538 trka iz 45 zemalja: region, susedne zemlje i veliki evropski maratoni, polumaratoni i trail trke, sezona 2026. i 2027. (poslednje ažuriranje 15.12.2026; „Predstojećih” = od tog datuma)
 
 | Zemlja | Ukupno | Predstojećih |
 |---|---|---|
@@ -27,37 +27,38 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Poljska | 25 | 16 |
 | Švajcarska | 24 | 22 |
 | Severna Makedonija | 24 | 10 |
+| Holandija | 23 | 20 |
 | Češka | 22 | 13 |
-| Holandija | 21 | 18 |
 | Grčka | 18 | 12 |
+| Belgija | 18 | 15 |
 | Danska | 16 | 12 |
-| Belgija | 15 | 12 |
 | Norveška | 14 | 10 |
 | Rusija | 14 | 14 |
+| Irska | 14 | 12 |
 | Turska | 13 | 4 |
 | Švedska | 13 | 10 |
 | Rumunija | 11 | 9 |
 | Finska | 10 | 8 |
-| Irska | 10 | 8 |
 | Luksemburg | 10 | 10 |
-| Malta | 8 | 5 |
-| Mađarska | 8 | 6 |
+| Mađarska | 10 | 8 |
+| Malta | 9 | 6 |
+| Estonija | 9 | 7 |
 | Slovačka | 8 | 5 |
 | Litvanija | 8 | 7 |
 | Bugarska | 6 | 3 |
-| Estonija | 6 | 4 |
 | Island | 6 | 5 |
+| Kipar | 6 | 5 |
 | Letonija | 5 | 5 |
 | Lihtenštajn | 5 | 4 |
 | Andora | 4 | 1 |
-| Kipar | 4 | 3 |
+| Belorusija | 4 | 4 |
 | Moldavija | 3 | 2 |
 | Albanija | 2 | 1 |
 | Monako | 2 | 2 |
 | Gruzija | 1 | 0 |
 | Ukrajina | 1 | 1 |
 
-655 trka ima link za prijavu (stanje 15.12.2026) — dugme se ne prikazuje kad trka prođe.
+670 trka ima link za prijavu (stanje 15.12.2026) — dugme se ne prikazuje kad trka prođe.
 
 ### Odakle podaci
 
