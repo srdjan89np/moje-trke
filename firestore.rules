@@ -1,6 +1,7 @@
 rules_version = '2';
 // Moje trke: svaki korisnik čita i piše samo svoj dokument users/{uid}.
 // Izazovi prijatelja: challenges/{kod} — najviše 10 članova, svako menja samo svoj napredak.
+// src: 'all' = izazov „Sva trčanja” (računaju se i treninzi iz Health Connect-a).
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid} {
@@ -15,8 +16,9 @@ service cloud.firestore {
       allow list: if false;
       allow create: if request.auth != null
         && code.matches('^[A-Z0-9]{6}$')
-        && request.resource.data.keys().hasOnly(['v', 'kind', 'start', 'end', 'race', 'raceName', 'owner', 'members', 'created', 'p'])
+        && request.resource.data.keys().hasOnly(['v', 'kind', 'src', 'start', 'end', 'race', 'raceName', 'owner', 'members', 'created', 'p'])
         && request.resource.data.kind in ['km', 'race']
+        && (!('src' in request.resource.data) || request.resource.data.src == 'all')
         && request.resource.data.owner == request.auth.uid
         && request.resource.data.members == [request.auth.uid]
         && request.resource.data.p.keys().hasOnly([request.auth.uid]);

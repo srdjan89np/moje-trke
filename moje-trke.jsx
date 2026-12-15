@@ -181,7 +181,7 @@ const STR = {
     nextLbl: "Tvoja sledeća trka · prijavljen", daysToStart: (n) => `${srPl(n, "dan", "dana", "dana")} do starta`,
     yourPb: "tvoj rekord", details: "Detalji",
     welcomeLbl: "Dobro došao", welcomeH: "Napravi svoj trkački kalendar",
-    welcomeP: () => `1200+ trka iz više od 40 zemalja. Označi šta te zanima i dobićeš podsetnik pred start.`,
+    welcomeP: () => `1400+ trka iz više od 40 zemalja. Označi šta te zanima i dobićeš podsetnik pred start.`,
     noNextLbl: "Sledeća trka", noNextH: "Nemaš prijavu za sledeću trku",
     noNextP: "Pronađi trku i označi „Prijavljen\" — ovde ćeš videti odbrojavanje do starta.",
     findRace: "Pronađi trku", addOwn: "+ Dodaj svoju",
@@ -221,7 +221,7 @@ const STR = {
     toastFb: "Otvoren email sa porukom.",
     onbSkip: "Preskoči", onbNext: "Dalje", onbStart: "Počni", onbAgain: "Prikaži uvod ponovo",
     onb1H: "Dobro došao u Moje trke",
-    onb1P: () => `Kalendar trčanja: 1200+ trka iz više od 40 zemalja — asfalt, trail, ultra, OCR trke sa preprekama, triatlon i dečje trke. Kalendar se sam osvežava svake nedelje.`,
+    onb1P: () => `Kalendar trčanja: 1400+ trka iz više od 40 zemalja — asfalt, trail, ultra, OCR trke sa preprekama, triatlon i dečje trke. Kalendar se sam osvežava svake nedelje.`,
     onb2H: "Pronađi svoju trku",
     onb2P: "Na Početnoj vidiš šta je uskoro u tvojoj zemlji. U tabu Trke pretražuj, filtriraj po zemlji, mesecu i podlozi i sortiraj po datumu ili dužini.",
     onb3H: "Označi i ne propusti start",
@@ -406,7 +406,7 @@ const STR = {
     nextLbl: "Your next race · entered", daysToStart: (n) => `${n === 1 ? "day" : "days"} to start`,
     yourPb: "your best", details: "Details",
     welcomeLbl: "Welcome", welcomeH: "Build your race calendar",
-    welcomeP: () => `1,200+ races from over 40 countries. Mark the ones you like and get a reminder before the start.`,
+    welcomeP: () => `1,400+ races from over 40 countries. Mark the ones you like and get a reminder before the start.`,
     noNextLbl: "Next race", noNextH: "No entry for an upcoming race",
     noNextP: "Find a race and mark it Entered — the countdown to the start shows up here.",
     findRace: "Find a race", addOwn: "+ Add your own",
@@ -446,7 +446,7 @@ const STR = {
     toastFb: "Email with your message opened.",
     onbSkip: "Skip", onbNext: "Next", onbStart: "Get started", onbAgain: "Show the intro again",
     onb1H: "Welcome to Moje trke",
-    onb1P: () => `A running calendar: 1,200+ races from over 40 countries — road, trail, ultra, OCR obstacle races, triathlon and kids' races. It updates itself every week.`,
+    onb1P: () => `A running calendar: 1,400+ races from over 40 countries — road, trail, ultra, OCR obstacle races, triathlon and kids' races. It updates itself every week.`,
     onb2H: "Find your race",
     onb2P: "Home shows what's coming up in your country. In the Races tab you can search, filter by country, month and surface, and sort by date or length.",
     onb3H: "Mark it, don't miss the start",
@@ -979,6 +979,15 @@ function useFormViewport() {
       root.style.removeProperty("--form-top");
     };
   }, []);
+}
+
+// Esc (i dugme Nazad na Androidu, koje šalje Esc) zatvara prozor.
+function useEscClose(onClose) {
+  useEffect(() => {
+    const esc = (e) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [onClose]);
 }
 
 function FormSheet({ titleId, title, sub, onClose, onSubmit, footer, children, testid }) {
@@ -2156,6 +2165,7 @@ function ChallengeZone({ acct, chal, races, tracking, onSignIn, onToast, onShare
 
 function NewChallengeSheet({ chal, races, tracking, onToast, onShare, onClose }) {
   const t = useT();
+  useEscClose(onClose);
   const lang = useLang();
   const [kind, setKind] = useState("km");
   const [end, setEnd] = useState("month");
@@ -2215,7 +2225,7 @@ function NewChallengeSheet({ chal, races, tracking, onToast, onShare, onClose })
             <div className="fld fld-wide">
               <span className="lab">{t.chalUntil}</span>
               <div className="chips">
-                {["month", "d30", "year"].map((k) => (
+                {["month", "d30", "year"].filter((k, i, a) => a.findIndex((x) => chalEnd(x) === chalEnd(k)) === i).map((k) => (
                   <button key={k} type="button" className={`chip${end === k ? " chip-on" : ""}`} onClick={() => setEnd(k)}>{t.chalEnd[k]} · {chalDate(chalEnd(k), lang)}</button>
                 ))}
               </div>
@@ -2239,6 +2249,7 @@ function NewChallengeSheet({ chal, races, tracking, onToast, onShare, onClose })
 
 function JoinChallengeSheet({ chal, onToast, onClose }) {
   const t = useT();
+  useEscClose(onClose);
   const [text, setText] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
