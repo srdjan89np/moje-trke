@@ -723,6 +723,17 @@ function buildBackup(state) {
 
 const isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 
+// Link za prijavu iz uvezenih podataka: samo http(s), inače se odbacuje (nema javascript: i sl.).
+const safeReg = (u) => (typeof u === "string" && /^https?:\/\/\S+$/i.test(u) ? u : undefined);
+// Ispravka trke iz fajla/naloga: samo polja očekivanog tipa.
+function cleanEdit(v) {
+  const e = {};
+  if (typeof v.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.date)) e.date = v.date;
+  if (typeof v.city === "string" && v.city) e.city = v.city.slice(0, 80);
+  if (Array.isArray(v.distances)) e.distances = v.distances.filter((x) => isObj(x) && typeof x.km === "number" && x.km > 0 && (x.gain === undefined || typeof x.gain === "number"));
+  if (v.reg === "" || safeReg(v.reg)) e.reg = v.reg;
+  return e;
+}
 // Vraća očišćene podatke iz fajla ili null ako fajl nije rezervna kopija.
 function parseBackup(text) {
   let raw;
@@ -738,6 +749,7 @@ function parseBackup(text) {
         .filter((r) => isObj(r) && typeof r.id === "string" && typeof r.name === "string" && /^\d{4}-\d{2}-\d{2}$/.test(String(r.date)))
         .map((r) => ({
           ...r,
+          reg: safeReg(r.reg),
           city: typeof r.city === "string" && r.city ? r.city : "—",
           country: typeof r.country === "string" ? r.country : "RS",
           type: r.type === "trail" ? "trail" : "city",
@@ -747,7 +759,7 @@ function parseBackup(text) {
         }))
     : [];
   const edits = {};
-  if (isObj(d.edits)) for (const [k, v] of Object.entries(d.edits)) if (isObj(v)) edits[k] = v;
+  if (isObj(d.edits)) for (const [k, v] of Object.entries(d.edits)) if (isObj(v)) edits[k] = cleanEdit(v);
   const notified = isObj(d.notified) ? d.notified : {};
   return { data: { tracking, custom, edits, notified }, exported: typeof raw.exported === "string" ? raw.exported : "" };
 }
@@ -1322,8 +1334,8 @@ function RaceDetail({ race, entry, tracking, onSet, onLeg, onClear, onEdit, onLo
           )}
 
           <section className="det-sec det-actions">
-            {race.reg && away >= 0 && (
-              <a className="btn btn-primary reg-link det-wide" href={race.reg} target="_blank" rel="noopener noreferrer" data-testid={`prijava-${race.id}`}>
+            {safeReg(race.reg) && away >= 0 && (
+              <a className="btn btn-primary reg-link det-wide" href={safeReg(race.reg)} target="_blank" rel="noopener noreferrer" data-testid={`prijava-${race.id}`}>
                 {t.signUp}
               </a>
             )}
@@ -1980,6 +1992,28 @@ async function chalMineAll(c, races, tracking) {
   const km = runs.reduce((a, w) => a + w.km, 0) + extra.reduce((a, x) => a + x.km, 0);
   return { km: Math.round(km * 10) / 10, r: runs.length + extra.length, hc: hcAvail() && st.on ? 1 : 0 };
 }
+// Izazov sa servera: dokument pišu i drugi korisnici, pa se pre upotrebe svodi na očekivane tipove.
+const isDay = (x) => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x);
+const finNum = (x) => (typeof x === "number" && isFinite(x) && x >= 0 ? x : undefined);
+function chalClean(c) {
+  if (!isObj(c) || (c.kind !== "km" && c.kind !== "race") || !isDay(c.end) || !isDay(c.start)) return null;
+  const members = Array.isArray(c.members) ? c.members.filter((x) => typeof x === "string").slice(0, 10) : [];
+  const p = {};
+  const raw = isObj(c.p) ? c.p : {};
+  for (const id of members) {
+    const e = isObj(raw[id]) ? raw[id] : {};
+    const o = { n: typeof e.n === "string" ? e.n.slice(0, 30) : "" };
+    for (const k of ["km", "s", "r"]) { const v = finNum(e[k]); if (v !== undefined) o[k] = v; }
+    if (e.hc === 0 || e.hc === 1) o.hc = e.hc;
+    p[id] = o;
+  }
+  return {
+    v: c.v, kind: c.kind, src: c.src === "all" ? "all" : undefined, start: c.start, end: c.end,
+    race: typeof c.race === "string" ? c.race.slice(0, 100) : "",
+    raceName: typeof c.raceName === "string" ? c.raceName.slice(0, 120) : "",
+    owner: typeof c.owner === "string" ? c.owner : "", members, created: c.created, p,
+  };
+}
 function chalState(c, uid) {
   const me = (c.p && c.p[uid]) || {};
   const ids = c.members || [];
@@ -1987,7 +2021,7 @@ function chalState(c, uid) {
   const fr = oid ? (c.p && c.p[oid]) || {} : null;
   const left = daysUntil(c.end);
   // Rang lista: kilometri — više je bolje; ista trka — brže vreme, bez vremena na kraju.
-  const players = ids.map((id) => ({ id, mine: id === uid, ...((c.p && c.p[id]) || {}) }));
+  const players = ids.map((id) => ({ ...((c.p && c.p[id]) || {}), id, mine: id === uid }));
   const score = (p) => (c.kind === "race" ? (p.s > 0 ? p.s : Infinity) : -(p.km || 0));
   players.sort((a, b) => score(a) - score(b) || Number(b.mine) - Number(a.mine));
   const over = c.kind === "race" ? (players.length > 1 && players.every((p) => p.s > 0)) || left < -7 : left < 0;
@@ -2001,6 +2035,13 @@ function chalState(c, uid) {
   return { me, fr, over, win, left, players, winner };
 }
 
+// Ako jedan izazov ne može da se prikaže, sakrije se samo on — ostatak aplikacije radi.
+class ChalSafe extends React.Component {
+  constructor(p) { super(p); this.state = { bad: false }; }
+  static getDerivedStateFromError() { return { bad: true }; }
+  render() { return this.state.bad ? null : this.props.children; }
+}
+
 function useChallenges(acct, races, tracking) {
   const [list, setList] = useState([]);
   const uid = acct && acct.uid;
@@ -2008,15 +2049,16 @@ function useChallenges(acct, races, tracking) {
   const saveCodes = (a) => { try { localStorage.setItem(CHAL_KEY, JSON.stringify(a.slice(-20))); } catch {} };
   const myName = async () => {
     try { const r = await window.storage.get(NAME_KEY); if (r && r.value) return r.value.slice(0, 30); } catch {}
-    return acct && acct.name ? acct.name.split(/\s+/)[0] : (acct && acct.email ? acct.email.split("@")[0] : "");
+    // Bez imena ostaje prazno (prikazuje se „Prijatelj”) — email se nikad ne deli sa drugima.
+    return acct && acct.name ? acct.name.split(/\s+/)[0].slice(0, 30) : "";
   };
   const refresh = useCallback(async () => {
     if (!uid || !window.__cloud) { setList([]); return; }
     const out = [];
     for (const k of codes()) {
       try {
-        const c = await window.__cloud.get("challenges/" + k);
-        if (!c || !(c.members || []).includes(uid)) continue;
+        const c = chalClean(await window.__cloud.get("challenges/" + k));
+        if (!c || !c.members.includes(uid)) continue;
         const mine = c.src === "all" ? await chalMineAll(c, races, tracking) : chalMine(c, races, tracking);
         const cur = (c.p && c.p[uid]) || {};
         if (cur.km !== mine.km || cur.s !== mine.s || cur.r !== mine.r || cur.hc !== mine.hc) {
@@ -2045,7 +2087,7 @@ function useChallenges(acct, races, tracking) {
   const join = async (raw) => {
     const code = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(-6);
     if (code.length !== 6) throw new Error("bad");
-    const c = await window.__cloud.get("challenges/" + code);
+    const c = chalClean(await window.__cloud.get("challenges/" + code));
     if (!c) throw new Error("bad");
     const m = c.members || [];
     if (!m.includes(uid)) {
@@ -2152,7 +2194,7 @@ function ChallengeZone({ acct, chal, races, tracking, onSignIn, onToast, onShare
         <p className="dz-p">{t.chalP}</p>
         {chal.wins > 0 && <p className="sup-count">{t.chalWins(chal.wins)}</p>}
       </div>
-      {chal.list.length > 0 && <div className="chal-list">{chal.list.map((c) => <ChallengeCard key={c.code} c={c} uid={chal.uid} compact chal={chal} onToast={onToast} />)}</div>}
+      {chal.list.length > 0 && <div className="chal-list">{chal.list.map((c) => <ChalSafe key={c.code}><ChallengeCard c={c} uid={chal.uid} compact chal={chal} onToast={onToast} /></ChalSafe>)}</div>}
       <div className="bz-actions">
         <button type="button" className="btn btn-primary" onClick={() => setMk(true)} data-testid="chal-new">{t.chalNew}</button>
         <button type="button" className="btn btn-outline" onClick={() => setJn(true)} data-testid="chal-join">{t.chalHaveCode}</button>
@@ -2721,7 +2763,7 @@ function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOp
           </div>
           <div className="hc-btns">
             <button type="button" className="btn btn-outline" onClick={() => onOpen(next.id)}>{t.details}</button>
-            {next.reg && <a className="btn btn-primary reg-link" href={next.reg} target="_blank" rel="noopener noreferrer">{t.signUp}</a>}
+            {safeReg(next.reg) && <a className="btn btn-primary reg-link" href={safeReg(next.reg)} target="_blank" rel="noopener noreferrer">{t.signUp}</a>}
             <button type="button" className="btn btn-outline share-icon-btn" onClick={() => onShare(raceShareCard(next, tracking[next.id], t, lang))} aria-label={t.share} title={t.share} data-testid="share-next">
               <ShareIco />
             </button>
@@ -2744,7 +2786,7 @@ function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOp
       {chal && chal.list.length > 0 && (
         <section data-testid="home-chal">
           <SecHead link={t.chalAll} onLink={onChal}>{t.chalHomeH}</SecHead>
-          <div className="home-chal">{chal.list.slice(0, 2).map((c) => <ChallengeCard key={c.code} c={c} uid={chal.uid} />)}</div>
+          <div className="home-chal">{chal.list.slice(0, 2).map((c) => <ChalSafe key={c.code}><ChallengeCard c={c} uid={chal.uid} /></ChalSafe>)}</div>
         </section>
       )}
 

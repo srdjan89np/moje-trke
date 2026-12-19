@@ -2,8 +2,25 @@ rules_version = '2';
 // Moje trke: svaki korisnik čita i piše samo svoj dokument users/{uid}.
 // Izazovi prijatelja: challenges/{kod} — najviše 10 članova, svako menja samo svoj napredak.
 // src: 'all' = izazov „Sva trčanja” (računaju se i treninzi iz Health Connect-a).
+// Polja izazova se proveravaju po tipu i veličini, jer dokument čitaju i drugi članovi.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isDay(x) {
+      return x is string && x.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+    function optNum(e, k, max) {
+      return !(k in e) || (e[k] is number && e[k] >= 0 && e[k] <= max);
+    }
+    // Napredak jednog člana: ime i brojevi, ništa drugo.
+    function okEntry(e) {
+      return e is map
+        && e.keys().hasOnly(['n', 'km', 's', 'r', 'hc'])
+        && (!('n' in e) || (e.n is string && e.n.size() <= 60))
+        && optNum(e, 'km', 100000)
+        && optNum(e, 's', 10000000)
+        && optNum(e, 'r', 100000)
+        && optNum(e, 'hc', 1);
+    }
     match /users/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
@@ -19,21 +36,30 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['v', 'kind', 'src', 'start', 'end', 'race', 'raceName', 'owner', 'members', 'created', 'p'])
         && request.resource.data.kind in ['km', 'race']
         && (!('src' in request.resource.data) || request.resource.data.src == 'all')
+        && isDay(request.resource.data.start)
+        && isDay(request.resource.data.end)
+        && (!('race' in request.resource.data) || (request.resource.data.race is string && request.resource.data.race.size() <= 100))
+        && (!('raceName' in request.resource.data) || (request.resource.data.raceName is string && request.resource.data.raceName.size() <= 200))
         && request.resource.data.owner == request.auth.uid
         && request.resource.data.members == [request.auth.uid]
-        && request.resource.data.p.keys().hasOnly([request.auth.uid]);
+        && request.resource.data.p.keys().hasOnly([request.auth.uid])
+        && okEntry(request.resource.data.p[request.auth.uid]);
       allow update: if request.auth != null && (
         (request.auth.uid in resource.data.members
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['p'])
-          && request.resource.data.p.diff(resource.data.p).affectedKeys().hasOnly([request.auth.uid]))
+          && request.resource.data.p.diff(resource.data.p).affectedKeys().hasOnly([request.auth.uid])
+          && okEntry(request.resource.data.p[request.auth.uid]))
         ||
         (resource.data.members.size() < 10
           && !(request.auth.uid in resource.data.members)
           && request.resource.data.members == resource.data.members.concat([request.auth.uid])
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'p'])
-          && request.resource.data.p.diff(resource.data.p).affectedKeys().hasOnly([request.auth.uid]))
+          && request.resource.data.p.diff(resource.data.p).affectedKeys().hasOnly([request.auth.uid])
+          && okEntry(request.resource.data.p[request.auth.uid]))
       );
-      allow delete: if request.auth != null && request.auth.uid == resource.data.owner;
+      // Brisanje: samo vlasnik, i samo dok se niko drugi nije pridružio.
+      allow delete: if request.auth != null && request.auth.uid == resource.data.owner
+        && resource.data.members.size() == 1;
     }
     match /{document=**} {
       allow read, write: if false;
