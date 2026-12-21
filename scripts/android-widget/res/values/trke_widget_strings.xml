@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trke_widget_next_name">Sledeća trka</string>
+    <string name="trke_widget_next_desc">Sledeća trka, odbrojavanje i prognoza</string>
+    <string name="trke_widget_count_name">Odbrojavanje do trke</string>
+    <string name="trke_widget_count_desc">Koliko je dana do sledeće trke</string>
+    <string name="trke_widget_goal_name">Godišnji cilj</string>
+    <string name="trke_widget_goal_desc">Kilometri ove godine u odnosu na cilj</string>
+</resources>

@@ -196,6 +196,10 @@ function androidShell(shell) {
       restore: function () { return Promise.resolve(NP.restorePurchases()); }
     };
   }
+  // Widget na početnom ekranu (naš mali dodatak TrkeWidget u MainActivity): aplikacija mu šalje
+  // sledeću trku, prognozu i godišnji cilj; widget sam računa dane do starta.
+  var WG = P.TrkeWidget || (reg ? reg("TrkeWidget") : null);
+  if (WG) window.__widgetSet = function (s) { return Promise.resolve(WG.set({ data: s })).catch(function () {}); };
   // Health Connect (capacitor-health): samo čitanje trčanja — vrsta, datum, trajanje, km.
   var HP = P.HealthPlugin || (reg ? reg("HealthPlugin") : null);
   var AV = /Android ([0-9]+)/.exec(navigator.userAgent || "");

@@ -74,4 +74,7 @@ require("./android-firebase.js");
 
 // R8 (smanjivanje i maskiranje koda) za release verziju.
 require("./android-r8.js");
+
+// Widgeti na početnom ekranu (posle R8, da se njihova pravila dodaju na kraj).
+require("./android-widget.js");
 console.log("AdMob APPLICATION_ID:", id.startsWith("ca-app-pub-3940256099942544") ? "probni (Google test)" : "pravi");

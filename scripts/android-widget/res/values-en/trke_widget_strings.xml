@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trke_widget_next_name">Next race</string>
+    <string name="trke_widget_next_desc">Your next race, countdown and forecast</string>
+    <string name="trke_widget_count_name">Race countdown</string>
+    <string name="trke_widget_count_desc">Days until your next race</string>
+    <string name="trke_widget_goal_name">Yearly goal</string>
+    <string name="trke_widget_goal_desc">Kilometres this year versus your goal</string>
+</resources>

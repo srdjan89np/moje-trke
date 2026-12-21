@@ -162,6 +162,10 @@ const STR = {
     toastHcOn: "Health Connect je povezan.", toastHcOff: "Veza je prekinuta. Dozvolu možeš da ukloniš i u Health Connect-u.", hcInstall: "Instaliraj Health Connect sa Google Play-a, pa pokušaj ponovo.", hcDenied: "Dozvola nije data.", hcErr: "Health Connect trenutno ne odgovara.",
     hcImport: "Uvezi iz Health Connect", hcTake: "Uzmi", hcNoRuns: "Za taj dan nema trčanja u Health Connect-u.", hcRun: "Trčanje", hcFound: "Pronađeno trčanje", hcTimeL: "vreme", hcLegIn: "Deonica u aplikaciji:", hcLog: "Upiši rezultat", hcNot: "Nije to",
     rateH: "Sviđa ti se aplikacija?", rateP: "Ocena na Google Play-u mnogo pomaže — tako i drugi trkači pronalaze aplikaciju. Traje 10 sekundi.", rateYes: "Oceni", rateNo: "Imam predlog", rateLater: "Kasnije",
+    wxH: "Vreme na dan trke", wxUpd: "Prognoza se osvežava svakog dana · Open-Meteo", wxRain: (p) => `Kiša ${p}%`, wxWind: (w) => `Vetar ${w} km/h`,
+    wxTipHot: "Biće toplo — pij vodu i kreni lakše.", wxTipCold: "Hladno na startu — slojevi, kapa i rukavice.", wxTipRain: "Moguća kiša — kapa i suva odeća za posle trke.", wxTipWind: "Jak vetar — čuvaj snagu na otvorenim delovima.", wxTipOk: "Idealno za trčanje.",
+    goalH: (y) => `Cilj ${y}`, goalSet: "Postavi cilj", goalEmptyP: (y) => `Koliko kilometara želiš da istrčiš u ${y}?`, goalLeft: (n) => `još ${n} km`, goalAhead: (n) => `u planu si (+${n} km)`, goalBehind: (n) => `${n} km iza plana`, goalDone: "Cilj je ispunjen! 🎉",
+    goalSrc: "Trke i treninzi iz Health Connect-a", goalSrcRaces: "Računaju se upisani rezultati trka", goalSheetH: (y) => `Godišnji cilj ${y}`, goalSheetP: "Koliko kilometara želiš da istrčiš ove godine? Računaju se upisani rezultati trka, a uz Health Connect i svi treninzi.", goalKm: "Kilometara", goalSave: "Sačuvaj cilj", goalRemove: "Ukloni cilj", goalBad: "Upiši broj između 10 i 20.000.", toastGoal: "Cilj je sačuvan.", toastGoalOff: "Cilj je uklonjen.",
     achTab: "Dostignuća", profTab: "Profil", achH: "Dostignuća", achP: "Značke se otključavaju same kad upišeš rezultat.", achLv: "Nivoi",
     achN: { first: "Prvi start", k5: "Petica", k10: "Desetka", half: "Polumaratonac", full: "Maratonac", ultra: "Ultra", goat: "Planinska koza", trav: "Putnik", both: "Asfalt i trail", pb: "Novi rekord", chal: "Pobednik izazova", plan: "Planer", km: "Kilometri u sezoni", races: "Broj trka", gain: "Uspon ukupno" },
     achD: { first: "Upiši rezultat svoje prve trke.", k5: "Istrči trku od 5 km ili dužu.", k10: "Istrči trku od 10 km ili dužu.", half: "Istrči polumaraton (21,1 km).", full: "Istrči maraton (42,2 km).", ultra: "Istrči trku dužu od maratona.", goat: "Istrči trail trku sa usponom od 1000 m ili više.", trav: "Istrči trke u 3 različite zemlje.", both: "Istrči i asfaltnu i trail trku.", pb: "Obori svoj lični rekord na nekoj deonici.", chal: "Pobedi u izazovu prijatelja.", plan: "Označi 5 trka kao Prijavljen.", km: "Kilometri sa upisanih trka u ovoj godini.", races: "Sve trke sa upisanim rezultatom.", gain: "Ukupan uspon sa upisanih trka." },
@@ -387,6 +391,10 @@ const STR = {
     toastHcOn: "Health Connect connected.", toastHcOff: "Disconnected. You can also remove the permission in Health Connect.", hcInstall: "Install Health Connect from Google Play, then try again.", hcDenied: "Permission not granted.", hcErr: "Health Connect isn't responding right now.",
     hcImport: "Import from Health Connect", hcTake: "Use", hcNoRuns: "No runs in Health Connect on that day.", hcRun: "Run", hcFound: "Run found", hcTimeL: "time", hcLegIn: "Distance in the app:", hcLog: "Log result", hcNot: "Not this one",
     rateH: "Enjoying the app?", rateP: "A rating on Google Play helps a lot — it's how other runners find the app. It takes 10 seconds.", rateYes: "Rate it", rateNo: "I have a suggestion", rateLater: "Later",
+    wxH: "Race-day weather", wxUpd: "Forecast updates every day · Open-Meteo", wxRain: (p) => `Rain ${p}%`, wxWind: (w) => `Wind ${w} km/h`,
+    wxTipHot: "It'll be warm — drink and start easy.", wxTipCold: "Cold at the start — layers, hat and gloves.", wxTipRain: "Rain likely — a cap and dry clothes for after.", wxTipWind: "Strong wind — save energy on exposed parts.", wxTipOk: "Ideal running weather.",
+    goalH: (y) => `${y} goal`, goalSet: "Set a goal", goalEmptyP: (y) => `How many kilometres do you want to run in ${y}?`, goalLeft: (n) => `${n} km to go`, goalAhead: (n) => `on track (+${n} km)`, goalBehind: (n) => `${n} km behind plan`, goalDone: "Goal reached! 🎉",
+    goalSrc: "Races and training from Health Connect", goalSrcRaces: "Counts your logged race results", goalSheetH: (y) => `${y} running goal`, goalSheetP: "How many kilometres do you want to run this year? Logged race results count, and with Health Connect every training run too.", goalKm: "Kilometres", goalSave: "Save goal", goalRemove: "Remove goal", goalBad: "Enter a number from 10 to 20,000.", toastGoal: "Goal saved.", toastGoalOff: "Goal removed.",
     achTab: "Achievements", profTab: "Profile", achH: "Achievements", achP: "Badges unlock by themselves when you log a result.", achLv: "Levels",
     achN: { first: "First start", k5: "5K", k10: "10K", half: "Half marathoner", full: "Marathoner", ultra: "Ultra", goat: "Mountain goat", trav: "Traveller", both: "Road and trail", pb: "New PB", chal: "Challenge winner", plan: "Planner", km: "Season kilometres", races: "Races", gain: "Total climb" },
     achD: { first: "Log the result of your first race.", k5: "Run a race of 5 km or longer.", k10: "Run a race of 10 km or longer.", half: "Run a half marathon (21.1 km).", full: "Run a marathon (42.2 km).", ultra: "Run a race longer than a marathon.", goat: "Run a trail race with 1000 m or more of climbing.", trav: "Run races in 3 different countries.", both: "Run both a road race and a trail race.", pb: "Beat your personal best at a distance.", chal: "Win a challenge against a friend.", plan: "Mark 5 races as Entered.", km: "Kilometres from races logged this year.", races: "All races with a logged result.", gain: "Total climbing from logged races." },
@@ -1261,6 +1269,8 @@ function RaceDetail({ race, entry, tracking, onSet, onLeg, onClear, onEdit, onLo
             <RaceMeta race={race} />
             {race.unconfirmed && <p className="hint det-note">{t.uncTitle}</p>}
           </section>
+
+          <WeatherCard race={race} />
 
           <section className="det-sec">
             <h3 className="det-h">{t.legsH}</h3>
@@ -2719,7 +2729,7 @@ function SecHead({ children, link, onLink, testid }) {
   );
 }
 
-function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOpen, onFind, onAdd, onStats, countryCount, onNew, newSeen, onFeedback, onShare, chal, onChal, ach }) {
+function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOpen, onFind, onAdd, onStats, countryCount, onNew, newSeen, onFeedback, onShare, chal, onChal, ach, wx, goal, onGoal }) {
   const t = useT();
   const lang = useLang();
   const next = stats.upcoming;
@@ -2761,6 +2771,7 @@ function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOp
             {nextKm > 0 && <div><b>{fmtKmL(nextKm, lang)}</b><span>km</span></div>}
             {pb && <div><b>{fmtSecs(pb)}</b><span>{t.yourPb}</span></div>}
           </div>
+          <WeatherLine w={wx} />
           <div className="hc-btns">
             <button type="button" className="btn btn-outline" onClick={() => onOpen(next.id)}>{t.details}</button>
             {safeReg(next.reg) && <a className="btn btn-primary reg-link" href={safeReg(next.reg)} target="_blank" rel="noopener noreferrer">{t.signUp}</a>}
@@ -2780,6 +2791,8 @@ function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOp
           </div>
         </section>
       )}
+
+      {goal && <HomeGoalCard g={goal} onEdit={onGoal} />}
 
       {ach && <HomeAchCard ach={ach} onOpen={onChal} />}
 
@@ -3218,6 +3231,195 @@ function HomeAchCard({ ach, onOpen }) {
   );
 }
 
+
+/* ------------------- Vreme na dan trke (Open-Meteo, bez ključa) ------------------- */
+// Šalje se samo ime grada trke (za koordinate) i datum — ništa o korisniku.
+const WX_KEY = "trke-wx-1";
+const WX_DAYS = 7;
+function wxIcon(c) {
+  if (c === 0) return "☀️";
+  if (c === 1 || c === 2) return "🌤️";
+  if (c === 3) return "☁️";
+  if (c === 45 || c === 48) return "🌫️";
+  if (c >= 51 && c <= 57) return "🌦️";
+  if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return "🌧️";
+  if ((c >= 71 && c <= 77) || c === 85 || c === 86) return "🌨️";
+  if (c >= 95) return "⛈️";
+  return "⛅";
+}
+function wxLoad() { try { const o = JSON.parse(localStorage.getItem(WX_KEY) || "{}"); return isObj(o) ? o : {}; } catch { return {}; } }
+function wxSave(o) { try { localStorage.setItem(WX_KEY, JSON.stringify(o)); } catch {} }
+const wxNum = (a) => (Array.isArray(a) && typeof a[0] === "number" && isFinite(a[0]) ? a[0] : null);
+async function wxGeo(race) {
+  const cc = countryOf(race);
+  const parts = (x) => String(x || "").split(/[,/(]/).map((v) => v.trim()).filter((v) => v.length > 1);
+  const names = [...new Set([...parts(race.cityEn), ...parts(race.city)])];
+  for (const n of names) {
+    const u = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(n)}&count=1&format=json${/^[A-Z]{2}$/.test(cc) ? `&countryCode=${cc}` : ""}`;
+    const r = await fetch(u);
+    if (!r.ok) continue;
+    const j = await r.json();
+    const g = j && Array.isArray(j.results) && j.results[0];
+    if (g && isFinite(g.latitude) && isFinite(g.longitude)) return { lat: g.latitude, lon: g.longitude };
+  }
+  return null;
+}
+async function wxFetch(race) {
+  const st = wxLoad();
+  const geo = isObj(st.geo) ? st.geo : {};
+  const k = `${race.city}|${countryOf(race)}`;
+  let g = geo[k];
+  if (g === undefined) { g = (await wxGeo(race)) || 0; geo[k] = g; wxSave({ ...wxLoad(), geo }); }
+  if (!g) return null;
+  const u = `https://api.open-meteo.com/v1/forecast?latitude=${g.lat}&longitude=${g.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=auto&start_date=${race.date}&end_date=${race.date}`;
+  const r = await fetch(u);
+  if (!r.ok) return null;
+  const d = (await r.json() || {}).daily;
+  if (!d) return null;
+  const w = { date: race.date, c: wxNum(d.weather_code), hi: wxNum(d.temperature_2m_max), lo: wxNum(d.temperature_2m_min), p: wxNum(d.precipitation_probability_max), w: wxNum(d.wind_speed_10m_max), t: Date.now() };
+  if (w.hi === null || w.lo === null) return null;
+  const s2 = wxLoad();
+  const f = isObj(s2.f) ? s2.f : {};
+  for (const [id, x] of Object.entries(f)) if (!isObj(x) || daysUntil(x.date) < 0) delete f[id];
+  f[race.id] = w;
+  wxSave({ ...s2, f });
+  return w;
+}
+// Prognoza za trku koja je za najviše 7 dana (keš 3 sata, bez interneta ostaje poslednja).
+function useWeather(race) {
+  const on = !!race && daysUntil(race.date) >= 0 && daysUntil(race.date) <= WX_DAYS;
+  const cached = () => { const x = on ? (wxLoad().f || {})[race.id] : null; return isObj(x) && x.date === race.date ? x : null; };
+  const [w, setW] = useState(cached);
+  useEffect(() => {
+    if (!on) { setW(null); return; }
+    let alive = true;
+    const x = cached();
+    setW(x);
+    if (x && Date.now() - x.t < 3 * 36e5) return;
+    wxFetch(race).then((r) => { if (alive && r) setW(r); }).catch(() => {});
+    return () => { alive = false; };
+  }, [on, race && race.id, race && race.date, race && race.city]);
+  return on ? w : null;
+}
+function wxTip(t, w) {
+  if (w.hi >= 27) return t.wxTipHot;
+  if (w.lo <= 3) return t.wxTipCold;
+  if (w.p !== null && w.p >= 60) return t.wxTipRain;
+  if (w.w !== null && w.w >= 30) return t.wxTipWind;
+  if (w.hi >= 8 && w.hi <= 22) return t.wxTipOk;
+  return "";
+}
+const wxTemp = (w) => `${Math.round(w.hi)}° / ${Math.round(w.lo)}°`;
+const wxShort = (t, w) => [`${wxIcon(w.c)} ${wxTemp(w)}`, w.p !== null ? t.wxRain(Math.round(w.p)).toLowerCase() : "", w.w !== null ? t.wxWind(Math.round(w.w)).toLowerCase() : ""].filter(Boolean).join(" · ");
+function WeatherLine({ w }) {
+  const t = useT();
+  if (!w) return null;
+  return <div className="wx-line" data-testid="wx-line"><b>{t.wxH}</b>{wxShort(t, w)}</div>;
+}
+function WeatherCard({ race }) {
+  const t = useT();
+  const w = useWeather(race);
+  if (!w) return null;
+  const tip = wxTip(t, w);
+  return (
+    <section className="wx-card" data-testid="wx-card">
+      <p className="wx-l">{t.wxH}</p>
+      <div className="wx-row"><span className="wx-ic" aria-hidden="true">{wxIcon(w.c)}</span><span className="wx-t">{Math.round(w.hi)}° <small>/ {Math.round(w.lo)}°</small></span></div>
+      <div className="wx-chips">
+        {w.p !== null && <span>💧 {t.wxRain(Math.round(w.p))}</span>}
+        {w.w !== null && <span>💨 {t.wxWind(Math.round(w.w))}</span>}
+      </div>
+      {tip && <p className="wx-tip">{tip}</p>}
+      <p className="wx-u">{t.wxUpd}</p>
+    </section>
+  );
+}
+
+/* --------------------------- Godišnji cilj (km) --------------------------- */
+const GOAL_KEY = "trke-cilj-1";
+// Od 15. decembra cilj se postavlja za sledeću godinu.
+const goalYearNow = () => { const n = new Date(); return n.getMonth() === 11 && n.getDate() >= 15 ? n.getFullYear() + 1 : n.getFullYear(); };
+function goalLoad() {
+  try { const g = JSON.parse(localStorage.getItem(GOAL_KEY) || "null"); return isObj(g) && typeof g.km === "number" && g.km > 0 && typeof g.y === "number" ? g : null; } catch { return null; }
+}
+function useGoal(races, tracking) {
+  const [stored, setStored] = useState(goalLoad);
+  const yNow = new Date().getFullYear();
+  const goal = stored && (stored.y === yNow || stored.y === goalYearNow()) ? stored : null;
+  const [done, setDone] = useState(null);
+  useEffect(() => {
+    if (!goal) { setDone(null); return; }
+    let alive = true;
+    chalMineAll({ start: `${goal.y}-01-01`, end: `${goal.y}-12-31` }, races, tracking)
+      .then((r) => alive && setDone(r)).catch(() => alive && setDone({ km: 0, r: 0, hc: 0 }));
+    return () => { alive = false; };
+  }, [goal && goal.y, goal && goal.km, races, tracking]);
+  const setGoal = useCallback((g) => {
+    try { if (g) localStorage.setItem(GOAL_KEY, JSON.stringify(g)); else localStorage.removeItem(GOAL_KEY); } catch {}
+    setStored(g);
+  }, []);
+  return { goal, done, setGoal, year: goal ? goal.y : goalYearNow() };
+}
+const fmtInt = (n, lang) => Math.round(n).toLocaleString(lang === "sr" ? "sr-Latn-RS" : "en-GB");
+function HomeGoalCard({ g, onEdit }) {
+  const t = useT();
+  const lang = useLang();
+  if (!g.goal) {
+    return (
+      <button type="button" className="goal-card goal-empty" onClick={onEdit} data-testid="goal-set">
+        <span className="goal-l"><span>{t.goalH(g.year)}</span></span>
+        <span className="goal-n">{t.goalEmptyP(g.year)}</span>
+        <span className="goal-cta">{t.goalSet} →</span>
+      </button>
+    );
+  }
+  const km = g.done ? g.done.km : 0;
+  const y = g.goal.y;
+  const s = new Date(y, 0, 1), e = new Date(y + 1, 0, 1);
+  const frac = Math.max(0, Math.min(1, (Date.now() - s) / (e - s)));
+  const diff = km - g.goal.km * frac;
+  const line = km >= g.goal.km ? t.goalDone : `${t.goalLeft(fmtInt(g.goal.km - km, lang))} · ${diff >= 0 ? t.goalAhead(fmtInt(diff, lang)) : t.goalBehind(fmtInt(-diff, lang))}`;
+  return (
+    <button type="button" className="goal-card" onClick={onEdit} data-testid="goal-card">
+      <span className="goal-l"><span>{t.goalH(y)}</span><span aria-hidden="true">✎</span></span>
+      <span className="ach-bar"><i style={{ width: `${Math.min(100, (km / g.goal.km) * 100)}%` }} /></span>
+      <span className="goal-v">{fmtInt(km, lang)} / {fmtInt(g.goal.km, lang)} km</span>
+      <span className="goal-s">{line}</span>
+      <span className="goal-s goal-src">{g.done && g.done.hc ? t.goalSrc : t.goalSrcRaces}</span>
+    </button>
+  );
+}
+function GoalSheet({ g, onToast, onClose }) {
+  const t = useT();
+  const lang = useLang();
+  useEscClose(onClose);
+  const [v, setV] = useState(g.goal ? String(g.goal.km) : "");
+  const [err, setErr] = useState("");
+  const save = () => {
+    const n = Number(String(v).replace(/[.\s]/g, "").replace(",", "."));
+    if (!(n >= 10 && n <= 20000)) { setErr(t.goalBad); return; }
+    g.setGoal({ y: g.year, km: Math.round(n) });
+    onToast("toastGoal");
+    onClose();
+  };
+  const off = () => { g.setGoal(null); onToast("toastGoalOff"); onClose(); };
+  return (
+    <FormSheet titleId="goal-h" title={t.goalSheetH(g.year)} onClose={onClose} onSubmit={save} testid="goal-sheet"
+      footer={<>{g.goal ? <button type="button" className="btn btn-ghost mr-auto" onClick={off} data-testid="goal-off">{t.goalRemove}</button> : <button type="button" className="btn btn-outline" onClick={onClose}>{t.cancel}</button>}<button type="button" className="btn btn-primary" onClick={save} data-testid="goal-save">{t.goalSave}</button></>}>
+      <p className="help-p">{t.goalSheetP}</p>
+      <div className="fld fld-wide">
+        <label className="lab" htmlFor="goal-in">{t.goalKm}</label>
+        <input id="goal-in" className="input" inputMode="numeric" value={v} maxLength={6} placeholder="1000" onChange={(e) => { setV(e.target.value.replace(/[^\d]/g, "")); setErr(""); }} data-testid="goal-in" />
+        <div className="chips goal-chips">
+          {[300, 500, 1000, 1500, 2000].map((n) => (
+            <button key={n} type="button" className={`chip${String(n) === v ? " chip-on" : ""}`} onClick={() => { setV(String(n)); setErr(""); }}>{fmtInt(n, lang)} km</button>
+          ))}
+        </div>
+        {err && <p className="err" role="alert">{err}</p>}
+      </div>
+    </FormSheet>
+  );
+}
 
 /* --------------------------- Health Connect --------------------------- */
 // Samsung Health, Strava, Garmin… upisuju trčanja u Android Health Connect; aplikacija ih samo čita
@@ -4612,6 +4814,8 @@ export default function App() {
   }, [importing]);
 
   const chal = useChallenges(acct, races, state.tracking);
+  const goal = useGoal(races, state.tracking);
+  const [goalEdit, setGoalEdit] = useState(false);
   const achState = useAchievements(races, state.tracking, chal.wins);
   const openAch = useCallback(() => { setProfSub("ach"); setTab("profile"); try { window.scrollTo(0, 0); } catch {} }, []);
   const stats = useMemo(() => {
@@ -4629,6 +4833,23 @@ export default function App() {
       .sort((a, b) => a.date.localeCompare(b.date))[0];
     return { km: Math.round(km), gain, done, reg, upcoming };
   }, [state.tracking, races]);
+  const nextWx = useWeather(stats.upcoming);
+  // Widget na početnom ekranu telefona (Android): sledeća trka, prognoza i godišnji cilj.
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.__widgetSet) return;
+    const n = stats.upcoming;
+    const kmN = n && n.distances.length ? chosenKm(n, state.tracking[n.id]) || Math.max(...n.distances.map((x) => x.km)) : 0;
+    const gk = goal.done ? goal.done.km : 0;
+    const d = {
+      lang,
+      name: n ? n.name : "",
+      meta: n ? [lang === "en" && n.cityEn ? n.cityEn : n.city, kmN ? `${fmtKmL(kmN, lang)} km` : ""].filter(Boolean).join(" · ") : "",
+      date: n ? n.date : "",
+      wx: nextWx ? `${wxIcon(nextWx.c)} ${wxTemp(nextWx)}` : "",
+      goal: goal.goal ? { y: goal.goal.y, v: `${fmtInt(gk, lang)} / ${fmtInt(goal.goal.km, lang)} km`, pct: Math.min(100, Math.round((gk / goal.goal.km) * 100)) } : null,
+    };
+    try { window.__widgetSet(JSON.stringify(d)); } catch {}
+  }, [stats.upcoming, state.tracking, lang, nextWx, goal.goal, goal.done]);
   // Molba za ocenu: posle upisanog rezultata, kad korisnik već ima bar dva rezultata.
   const hcSug = useHealthSuggest(races, state.tracking);
   const [rateAsk, setRateAsk] = useState(false);
@@ -4921,6 +5142,9 @@ export default function App() {
             chal={chal}
             onChal={openAch}
             ach={achState.ach}
+            wx={nextWx}
+            goal={goal}
+            onGoal={() => setGoalEdit(true)}
           />
         </main>
       )}
@@ -5148,6 +5372,7 @@ export default function App() {
       {rateAsk && !achState.pop && !hcSug.pop && <RateAsk onRate={() => rateSet("done")} onIdea={() => { rateSet("later"); setShowFb(true); }} onLater={() => rateSet("later")} />}
       {achState.pop && <AchPopup item={achState.pop} ach={achState.ach} onClose={achState.closePop} onToast={setToast} />}
       {shareCard && <ShareSheet card={shareCard} onClose={closeShare} onError={() => { setShareCard(null); setToast("errShare"); }} />}
+      {goalEdit && <GoalSheet g={goal} onToast={setToast} onClose={() => setGoalEdit(false)} />}
       {toast && (
         <div className="toast" role="status" data-testid="toast">
           {Array.isArray(toast) ? t[toast[0]](toast[1]) : t[toast] || toast}
@@ -5685,6 +5910,26 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .ach-acts-1 { grid-template-columns: 1fr; }
 .ach-next { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--contour); font-size: 12.5px; color: var(--muted); text-align: left; position: relative; line-height: 1.4; }
 .ach-next b { color: var(--snow); }
+.wx-line { margin-top: 12px; padding: 9px 12px; border-radius: 10px; background: rgba(70,182,166,.10); border: 1px solid rgba(70,182,166,.35); font-size: 13.5px; color: var(--snow); }
+.wx-line b { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: #7fdacd; margin-bottom: 3px; }
+.wx-card { margin: 16px 0 4px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(70,182,166,.4); background: linear-gradient(135deg, rgba(70,182,166,.13), rgba(70,182,166,.02) 60%), var(--panel); }
+.wx-l { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #7fdacd; margin: 0; }
+.wx-row { display: flex; align-items: center; gap: 14px; margin: 8px 0; }
+.wx-ic { font-size: 40px; line-height: 1; }
+.wx-t { font-size: 32px; font-weight: 700; color: var(--snow); }
+.wx-t small { font-size: 18px; font-weight: 500; color: var(--muted); }
+.wx-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.wx-chips span { font-size: 12.5px; padding: 4px 10px; border-radius: 20px; background: rgba(255,255,255,.06); color: var(--snow); }
+.wx-tip { font-size: 13.5px; color: var(--snow); margin: 10px 0 0; }
+.wx-u { font-size: 11.5px; color: var(--muted); margin: 6px 0 0; }
+.goal-card { width: 100%; display: block; margin: 0 0 18px; padding: 14px 16px; border: 1px solid rgba(70,182,166,.45); border-radius: 14px; background: var(--panel); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.goal-l { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #7fdacd; }
+.goal-v { display: block; font-size: 21px; font-weight: 700; color: var(--ochre); margin-top: 2px; }
+.goal-s { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.goal-src { opacity: .8; }
+.goal-n { display: block; font-size: 15px; color: var(--snow); font-weight: 600; margin-top: 6px; }
+.goal-cta { display: block; font-size: 13.5px; color: var(--ochre); font-weight: 600; margin-top: 6px; }
+.goal-chips { margin-top: 10px; }
 .home-ach { width: 100%; display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center; margin: 0 0 22px; padding: 14px 16px; border: 1px solid rgba(224,166,60,.45); border-radius: 14px; color: inherit; font: inherit; text-align: left; cursor: pointer;
   background: linear-gradient(135deg, rgba(224,166,60,.12), rgba(224,166,60,.02) 60%), var(--panel); }
 .home-ach-l { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--ochre); text-transform: uppercase; }
