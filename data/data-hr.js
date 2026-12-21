@@ -274,4 +274,9 @@ module.exports = [
   ["meridiana-slavonica-2027", "Meridiana Slavonica trail", "Stara Kapela", "HR", "trail", "2027-05-15", [[21,0],[5,0]]],
   ["duga-resa-grin-run-2027", "Duga Resa GRIN Run", "Duga Resa", "HR", "city", "2027-06-18", [[10,0],[3,0]]],
   ["umag-run-2027", "Umag Run", "Umag", "HR", "city", "2027-10-02", [[21.097,0],[10.5,0],[5,0]]],
+  // --- Nedeljno ažuriranje 21.12.2026 ---
+  ["zimska-liga-kvarnera-5-kolo-2027", "Zimska liga Kvarnera Igora Maleševića – 5. kolo Automotodrom Grobnik", "Grobnik", "HR", "city", "2027-01-17", [[8,0]]],
+  ["porec-triatlon-2027", "3Poreč triatlon – sprint i supersprint (triatlon za sve)", "Poreč", "HR", "city", "2027-05-23", [[25.75,0],[10.8,0]]],
+  ["maslenica-sunset-run-2027", "Maslenica Sunset Run", "Maslenica", "HR", "city", "2027-06-20", [[9,0],[5,0]]],
+  ["maslenica-sunset-run-djecje-2027", "Maslenica Sunset Run – dječje utrke (dečja trka)", "Maslenica", "HR", "city", "2027-06-20", [[1,0],[0.5,0],[0.2,0]]],
 ];

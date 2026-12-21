@@ -192,4 +192,6 @@ module.exports = [
   ["hrastkov-tek-2027", "Hrastkov tek (dečja trka, Hrastnik Trail)", "Hrastnik", "SI", "trail", "2027-04-17", [[1.3,0]]],
   ["dedomrazovska-trka-2026", "Dedomrazovska trka (Trka Deda Mrazeva)", "Skoplje", "MK", "city", "2026-12-27", [[2,0]]],
   ["8-ur-sv-ane-2027", "8 ur Sv. Ane (8 h)", "Ribnica", "SI", "trail", "2027-03-06", []],
+  // --- Nedeljno ažuriranje 21.12.2026 ---
+  ["hajdinski-bozickov-tek-2026", "Hajdinski božičkov tek", "Hajdina", "SI", "city", "2026-12-26", [[4.36,0]]],
 ];

@@ -696,4 +696,14 @@ module.exports = {
   "trail-des-fantomes-2027": "https://www.passionforsports.eu/nl-traildesfantomes",
   "posbank-trail-2027": "https://cairnadventures.nl/trail/posbank-trail/",
   "rat-race-cyprus-100-2027": "https://ratraceadventure.com/cyprus100",
+  // --- Nedeljno ažuriranje 21.12.2026 ---
+  "zimska-liga-kvarnera-5-kolo-2027": "https://prijavim.se/calendar/checkings/6718/zimska-liga-kvarnera-igora-malesevica-2026-27---5--kolo-automotodrom-grobnik",
+  "porec-triatlon-2027": "https://protime.si/hr/dogodek/3porec-supersprint-triatlon-za-sve-i-sprint-triatlon-2027/",
+  "maslenica-sunset-run-2027": "https://www.stoperica.hr/natjecanja/66-maslenica-sunset-run-2027",
+  "maslenica-sunset-run-djecje-2027": "https://www.stoperica.hr/natjecanja/66-maslenica-sunset-run-2027",
+  "hajdinski-bozickov-tek-2026": "https://protime.si/dogodek/1-hajdinski-bozickov-tek-in-pohod-2026/",
+  "grand-prix-bern-2027": "https://gpbern.ch/",
+  "duga-resa-grin-run-2027": "https://www.utrka.com/utrke/grinrun/2027/",
+  "kajbumscak-trail-2027": "https://www.utrka.com/utrke/kajbumtrail/2027/",
+  "dragutin-tomasevic-2027": "https://runtrace.net/petrovac2027/reg",
 };

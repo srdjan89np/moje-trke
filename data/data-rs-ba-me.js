@@ -392,4 +392,8 @@ module.exports = [
   ["rajac-2027", "Rajac (TTLS)", "Rajac", "RS", "trail", "2027-09-26", []],
   ["vujan-2027", "Vujan (TTLS 7. kolo)", "Vujan, Gornji Milanovac", "RS", "trail", "2027-10-16", []],
   ["gledic-ultra-trejl-2027", "Gledić Ultra Trejl", "Gledićke planine", "RS", "trail", "2027-10-30", [[100,0],[58,0],[22,0],[8,0]]],
+  // --- Nedeljno ažuriranje 21.12.2026 ---
+  ["gorazde-5k-2027", "Trka prijateljstva Goražde 5K", "Goražde", "BA", "city", "2027-07-17", [[5,0]]],
+  ["bugojno-5k-2027", "Bugojno 5k", "Bugojno", "BA", "city", "2027-07-24", [[5,0]]],
+  ["zavidovici-5k-2027", "Zavidovići 5k", "Zavidovići", "BA", "city", "2027-08-01", [[5,0]]],
 ];

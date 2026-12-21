@@ -675,4 +675,6 @@ module.exports = [
   ["veluwse-trailrun-2027", "Veluwse TrailRun", "Ermelo", "NL", "trail", "2027-09-04", [[42,0],[30,0],[22,0],[15,0],[10,0]]],
   ["posbank-trail-2027", "Posbank Trail", "Velp", "NL", "trail", "2027-10-23", [[24,0],[15,0],[7,0]]],
   ["rat-race-cyprus-100-2027", "Rat Race Cyprus 100", "Kurion — Polis", "CY", "trail", "2027-11-02", [[160,0]]],
+  // --- Nedeljno ažuriranje 21.12.2026 ---
+  ["grand-prix-bern-2027", "Grand Prix von Bern", "Bern", "CH", "city", "2027-05-15", [[16.093,204],[4.7,0],[1.6,0]]],
 ];
