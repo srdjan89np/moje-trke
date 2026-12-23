@@ -8,11 +8,11 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 
 ## Kalendar
 
-1547 trka iz 45 zemalja: region, susedne zemlje i veliki evropski maratoni, polumaratoni i trail trke, sezona 2026. i 2027. (poslednje ažuriranje 21.12.2026; „Predstojećih” = od tog datuma)
+1620 trka iz 71 zemlje: region, susedne zemlje, veliki evropski maratoni, polumaratoni i trail trke i najveće svetske trke (Majors, UTMB World Series, IRONMAN), sezona 2026. i 2027. (poslednje ažuriranje 23.12.2026; „Predstojećih” = od tog datuma)
 
 | Zemlja | Ukupno | Predstojećih |
 |---|---|---|
-| Hrvatska | 256 | 124 |
+| Hrvatska | 256 | 123 |
 | Srbija | 212 | 75 |
 | Slovenija | 158 | 100 |
 | Bosna i Hercegovina | 133 | 55 |
@@ -29,6 +29,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Severna Makedonija | 24 | 10 |
 | Holandija | 23 | 20 |
 | Češka | 22 | 13 |
+| SAD | 21 | 21 |
 | Belgija | 18 | 15 |
 | Grčka | 18 | 12 |
 | Danska | 16 | 12 |
@@ -45,20 +46,45 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Malta | 9 | 5 |
 | Litvanija | 8 | 6 |
 | Slovačka | 8 | 5 |
+| Japan | 6 | 6 |
 | Island | 6 | 5 |
 | Kipar | 6 | 5 |
 | Bugarska | 6 | 3 |
+| Australija | 5 | 5 |
+| Kanada | 5 | 5 |
 | Letonija | 5 | 5 |
 | Lihtenštajn | 5 | 4 |
+| Južna Afrika | 4 | 4 |
 | Belorusija | 4 | 3 |
 | Andora | 4 | 1 |
+| Argentina | 3 | 3 |
+| Brazil | 3 | 3 |
+| Indija | 3 | 3 |
 | Moldavija | 3 | 2 |
+| Izrael | 2 | 2 |
+| Maroko | 2 | 2 |
 | Monako | 2 | 2 |
+| Novi Zeland | 2 | 2 |
+| Oman | 2 | 2 |
+| UAE | 2 | 2 |
 | Albanija | 2 | 1 |
+| Čile | 1 | 1 |
+| Egipat | 1 | 1 |
+| Hongkong | 1 | 1 |
+| Jordan | 1 | 1 |
+| Južna Koreja | 1 | 1 |
+| Katar | 1 | 1 |
+| Kina | 1 | 1 |
+| Kolumbija | 1 | 1 |
+| Meksiko | 1 | 1 |
+| Peru | 1 | 1 |
+| Reinion | 1 | 1 |
+| Tajvan | 1 | 1 |
+| Tanzanija | 1 | 1 |
 | Ukrajina | 1 | 1 |
 | Gruzija | 1 | 0 |
 
-679 trka ima link za prijavu (stanje 21.12.2026) — dugme se ne prikazuje kad trka prođe.
+691 trka ima link za prijavu (stanje 23.12.2026) — dugme se ne prikazuje kad trka prođe.
 
 ### Odakle podaci
 

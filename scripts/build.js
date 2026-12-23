@@ -20,7 +20,7 @@ const SEED = path.join(ROOT, "data", "seed.js");
 const BANNER_JS = path.join(ROOT, "assets", "banner.js");
 
 function loadRaces() {
-  const files = ["data-rs-ba-me.js", "data-si-mk.js", "data-hr.js", "data-me-extra.js", "data-2027.js", "data-evropa.js"];
+  const files = ["data-rs-ba-me.js", "data-si-mk.js", "data-hr.js", "data-me-extra.js", "data-2027.js", "data-evropa.js", "data-svet.js"];
   const all = files.flatMap((f) => require(path.join(ROOT, "data", f)));
   const reg = require(path.join(ROOT, "data", "data-prijave.js"));
   const zemlje = require(path.join(ROOT, "data", "data-zemlje.js"));

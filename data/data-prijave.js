@@ -706,4 +706,17 @@ module.exports = {
   "duga-resa-grin-run-2027": "https://www.utrka.com/utrke/grinrun/2027/",
   "kajbumscak-trail-2027": "https://www.utrka.com/utrke/kajbumtrail/2027/",
   "dragutin-tomasevic-2027": "https://runtrace.net/petrovac2027/reg",
+  // --- Svetske trke 23.12.2026 ---
+  "cape-town-marathon-2027": "https://capetownmarathon.com/",
+  "sydney-marathon-2027": "https://www.tcssydneymarathon.com/marathon",
+  "chicago-marathon-2027": "https://www.chicagomarathon.com/",
+  "dubai-marathon-2027": "https://www.dubaimarathon.org/",
+  "la-marathon-2027": "https://www.mccourtfoundation.org/event/los-angeles-marathon/register",
+  "two-oceans-half-2027": "https://www.twooceansmarathon.org.za/half-marathon/",
+  "two-oceans-ultra-2027": "https://www.twooceansmarathon.org.za/events/ultra-marathon/",
+  "sao-silvestre-2026": "https://www.saosilvestre.com.br/",
+  "marathon-des-sables-2027": "https://marathondessables.com/en/event/mds-legendary-2027",
+  "western-states-2027": "https://www.wser.org/",
+  "honolulu-marathon-2027": "https://www.honolulumarathon.org/",
+  "canyons-by-utmb-2027": "https://canyons.utmb.world/",
 };

@@ -49,4 +49,14 @@ module.exports = {
   "Monako": "Monaco", "Ešen": "Eschen", "Vaduc": "Vaduz", "Vajsvampah": "Weiswampach", "Rambruš": "Rambrouch", "Bekerih": "Beckerich", "Buršajd": "Bourscheid", "Klervo": "Clervaux", "Kekava": "Ķekava", "Aluksne": "Alūksne", "Trakaj": "Trakai",
   "Moskva": "Moscow", "Sankt Peterburg": "Saint Petersburg", "Kazanj": "Kazan", "Pereslavlj-Zaleski": "Pereslavl-Zalessky", "Nižnji Baskunčak": "Nizhny Baskunchak", "Arhiz": "Arkhyz", "Suzdalj": "Suzdal", "Gelendžik": "Gelendzhik",
   "Njasviž": "Nesvizh", "Bastonj": "Bastogne", "Kuresare": "Kuressaare", "Sarema": "Saaremaa", "Glenmalur": "Glenmalure", "Vesu": "Võsu", "Lahema": "Lahemaa", "Aherlou": "Aherlow", "Matrahaza": "Mátraháza", "Sentendre": "Szentendre", "Ufaliz": "Houffalize", "Viklou": "Wicklow", "La Roš an Arden": "La Roche-en-Ardenne", "Kurion": "Kourion",
+  // Svet (23.12.2026)
+  "Tokio": "Tokyo", "Kejptaun": "Cape Town", "Sidnej": "Sydney", "Čikago": "Chicago", "Njujork": "New York", "Sao Paulo": "São Paulo",
+  "Hongkong": "Hong Kong", "Mumbaj": "Mumbai", "Hjuston": "Houston", "Maskat": "Muscat", "Ras al Hajma": "Ras Al Khaimah", "Marakeš": "Marrakech",
+  "Moši": "Moshi", "Kjoto": "Kyoto", "Nju Delhi": "New Delhi", "Los Anđeles": "Los Angeles", "Nagoja": "Nagoya", "Jerusalim": "Jerusalem", "Seul": "Seoul",
+  "Kineski zid (Huangjaguan)": "Great Wall (Huangyaguan)", "Santjago": "Santiago", "Rio de Žaneiro": "Rio de Janeiro", "Otava": "Ottawa",
+  "Durban": "Durban", "Pitermaricburg": "Pietermaritzburg", "Jubetsu": "Yubetsu", "Gold Koust": "Gold Coast", "Buenos Ajres": "Buenos Aires", "Medeljin": "Medellín",
+  "Aman": "Amman", "Melburn": "Melbourne", "Tajpej": "Taipei", "Šarm el Šeik": "Sharm El Sheikh", "Puerto Valjarta": "Puerto Vallarta", "Huhuj": "Jujuy",
+  "Sahara (Varzazat)": "Sahara (Ouarzazate)", "Hirošima": "Hiroshima", "Katumba": "Katoomba", "Čatanuga": "Chattanooga", "Vislar": "Whistler",
+  "Olimpik Veli": "Olympic Valley", "Snoubird": "Snowbird", "Parati": "Paraty", "Big Ber": "Big Bear Lake", "Sen Pjer": "Saint-Pierre",
+  "Džilong": "Geelong", "Oušnsajd": "Oceanside", "Mon Tramblan": "Mont-Tremblant", "Lejk Plesid": "Lake Placid", "Sakramento": "Sacramento", "Panama Siti Bič": "Panama City Beach",
 };
