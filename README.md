@@ -8,7 +8,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 
 ## Kalendar
 
-1620 trka iz 71 zemlje: region, susedne zemlje, veliki evropski maratoni, polumaratoni i trail trke i najveće svetske trke (Majors, UTMB World Series, IRONMAN), sezona 2026. i 2027. (poslednje ažuriranje 23.12.2026; „Predstojećih” = od tog datuma)
+1628 trka iz 71 zemlje: region, susedne zemlje, veliki evropski maratoni, polumaratoni i trail trke i najveće svetske trke (Majors, UTMB World Series, IRONMAN), sezona 2026. i 2027. (poslednje ažuriranje 24.12.2026; „Predstojećih” = od tog datuma)
 
 | Zemlja | Ukupno | Predstojećih |
 |---|---|---|
@@ -16,7 +16,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Srbija | 212 | 75 |
 | Slovenija | 158 | 100 |
 | Bosna i Hercegovina | 133 | 55 |
-| Italija | 74 | 56 |
+| Italija | 75 | 57 |
 | Velika Britanija | 72 | 66 |
 | Španija | 66 | 52 |
 | Nemačka | 65 | 52 |
@@ -24,16 +24,16 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Austrija | 35 | 30 |
 | Crna Gora | 35 | 14 |
 | Portugal | 28 | 16 |
+| Poljska | 26 | 17 |
 | Švajcarska | 25 | 23 |
-| Poljska | 25 | 16 |
 | Severna Makedonija | 24 | 10 |
 | Holandija | 23 | 20 |
 | Češka | 22 | 13 |
 | SAD | 21 | 21 |
-| Belgija | 18 | 15 |
-| Grčka | 18 | 12 |
+| Belgija | 19 | 16 |
+| Grčka | 19 | 13 |
+| Rusija | 16 | 15 |
 | Danska | 16 | 12 |
-| Rusija | 14 | 13 |
 | Irska | 14 | 12 |
 | Norveška | 14 | 10 |
 | Švedska | 13 | 10 |
@@ -43,12 +43,12 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Finska | 10 | 8 |
 | Mađarska | 10 | 8 |
 | Estonija | 9 | 7 |
+| Slovačka | 9 | 6 |
 | Malta | 9 | 5 |
 | Litvanija | 8 | 6 |
-| Slovačka | 8 | 5 |
+| Kipar | 7 | 6 |
 | Japan | 6 | 6 |
 | Island | 6 | 5 |
-| Kipar | 6 | 5 |
 | Bugarska | 6 | 3 |
 | Australija | 5 | 5 |
 | Kanada | 5 | 5 |
@@ -84,7 +84,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Ukrajina | 1 | 1 |
 | Gruzija | 1 | 0 |
 
-691 trka ima link za prijavu (stanje 23.12.2026) — dugme se ne prikazuje kad trka prođe.
+695 trka ima link za prijavu (stanje 24.12.2026) — dugme se ne prikazuje kad trka prođe.
 
 ### Odakle podaci
 

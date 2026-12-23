@@ -677,4 +677,13 @@ module.exports = [
   ["rat-race-cyprus-100-2027", "Rat Race Cyprus 100", "Kurion — Polis", "CY", "trail", "2027-11-02", [[160,0]]],
   // --- Nedeljno ažuriranje 21.12.2026 ---
   ["grand-prix-bern-2027", "Grand Prix von Bern", "Bern", "CH", "city", "2027-05-15", [[16.093,204],[4.7,0],[1.6,0]]],
+  // --- Ažuriranje Evrope 24.12.2026 (AIMS kalendar 2027) ---
+  ["siberian-ice-half-2027", "Siberian Ice Half Marathon", "Omsk", "RU", "city", "2027-01-07", [[21.097,0]]],
+  ["great-half-antwerpen-2027", "WALLS Great Half Antwerpen", "Antverpen", "BE", "city", "2027-09-19", [[21.097,0]]],
+  ["vladivostok-marathon-2027", "Galaxy Vladivostok Marathon", "Vladivostok", "RU", "city", "2027-09-25", [[42.195,0],[21.097,0]]],
+  ["kosice-peace-marathon-2027", "Košice Peace Marathon (Medzinárodný maratón mieru)", "Košice", "SK", "city", "2027-10-03", [[42.195,0],[21.097,0]]],
+  ["silesia-marathon-2027", "Silesia Marathon", "Katovice", "PL", "city", "2027-10-03", [[50,0],[42.195,227],[21.097,0],[10,0],[5,0]]],
+  ["larnaka-marathon-2027", "Radisson Hotels Larnaka International Marathon", "Larnaka", "CY", "city", "2027-11-21", [[42.195,0],[21.097,0],[10,0],[5,0]]],
+  ["olympic-day-half-thessaloniki-2027", "Olympic Day Half Marathon Thessaloniki", "Solun", "GR", "city", "2027-11-21", [[21.097,0]]],
+  ["firenze-marathon-2027", "Estra Firenze Marathon", "Firenca", "IT", "city", "2027-11-28", [[42.195,87]]],
 ];

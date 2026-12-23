@@ -719,4 +719,9 @@ module.exports = {
   "western-states-2027": "https://www.wser.org/",
   "honolulu-marathon-2027": "https://www.honolulumarathon.org/",
   "canyons-by-utmb-2027": "https://canyons.utmb.world/",
+  // --- Ažuriranje Evrope 24.12.2026 ---
+  "kosice-peace-marathon-2027": "https://www.kosicemarathon.com/",
+  "silesia-marathon-2027": "https://silesiamarathon.pl/",
+  "larnaka-marathon-2027": "https://larnakamarathon.com/",
+  "firenze-marathon-2027": "https://www.firenzemarathon.it/en/home-en/",
 };

@@ -59,4 +59,5 @@ module.exports = {
   "Sahara (Varzazat)": "Sahara (Ouarzazate)", "Hirošima": "Hiroshima", "Katumba": "Katoomba", "Čatanuga": "Chattanooga", "Vislar": "Whistler",
   "Olimpik Veli": "Olympic Valley", "Snoubird": "Snowbird", "Parati": "Paraty", "Big Ber": "Big Bear Lake", "Sen Pjer": "Saint-Pierre",
   "Džilong": "Geelong", "Oušnsajd": "Oceanside", "Mon Tramblan": "Mont-Tremblant", "Lejk Plesid": "Lake Placid", "Sakramento": "Sacramento", "Panama Siti Bič": "Panama City Beach",
+  "Katovice": "Katowice",
 };
