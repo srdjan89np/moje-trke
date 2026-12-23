@@ -204,6 +204,13 @@ const STR = {
     wxTipHot: "Biće toplo — pij vodu i kreni lakše.", wxTipCold: "Hladno na startu — slojevi, kapa i rukavice.", wxTipRain: "Moguća kiša — kapa i suva odeća za posle trke.", wxTipWind: "Jak vetar — čuvaj snagu na otvorenim delovima.", wxTipOk: "Idealno za trčanje.",
     goalH: (y) => `Cilj ${y}`, goalSet: "Postavi cilj", goalEmptyP: (y) => `Koliko kilometara želiš da istrčiš u ${y}?`, goalLeft: (n) => `još ${n} km`, goalAhead: (n) => `u planu si (+${n} km)`, goalBehind: (n) => `${n} km iza plana`, goalDone: "Cilj je ispunjen! 🎉",
     goalSrc: "Trke i treninzi iz Health Connect-a", goalSrcRaces: "Računaju se upisani rezultati trka", goalSheetH: (y) => `Godišnji cilj ${y}`, goalSheetP: "Koliko kilometara želiš da istrčiš ove godine? Računaju se upisani rezultati trka, a uz Health Connect i svi treninzi.", goalKm: "Kilometara", goalSave: "Sačuvaj cilj", goalRemove: "Ukloni cilj", goalBad: "Upiši broj između 10 i 20.000.", toastGoal: "Cilj je sačuvan.", toastGoalOff: "Cilj je uklonjen.",
+    chalTeaseH: "Izazovi prijatelje", chalTeaseP: "Ko istrči više kilometara ili je brži na istoj trci? Do 10 prijatelja, napredak se osvežava sam.", chalTeaseBtn: "Prijavi se i izazovi prijatelje", chalSample: "Primer izazova",
+    chalPerks: ["Izazovi do 10 prijatelja sa rang listom", "„Sva trčanja” — računaju se i treninzi iz Health Connect-a", "Tvoje trke i rezultati čuvaju se na nalogu"], chalSignCode: "Imam kod",
+    chalPendH: "Imam kod izazova", chalPendP: "Upiši kod koji si dobio. Za izazov treba Google nalog — posle prijave te sami ubacujemo u izazov.", chalPendGo: "Prijavi se i pridruži", chalPendBad: "Kod ima 6 znakova (slova i brojevi).", toastChalPendFail: "Kod izazova nije pronađen.",
+    dAll: "Sve", d5: "5K", d10: "10K", dHalf: "Polumaraton", dMar: "Maraton", dUltra: "Ultra", distAria: "Distanca",
+    pkH: "Spisak za trku", pkItems: ["Startni broj i čip", "Patike i čarape za trku", "Majica i šorts", "Gelovi i voda", "Sat i telefon napunjeni", "Vazelin i flasteri", "Odeća za posle trke"], pkAdd: "Dodaj stavku", pkAddPh: "npr. kapa", pkDone: (a, b) => `${a} / ${b} spakovano`, pkDel: "Ukloni stavku",
+    remCheck: "Proveri spisak za trku.",
+    nfH: "Javi mi za nove trke", nfP: (c) => `Jednom nedeljno, za nove trke u zemlji: ${c}.`, nfType: "Tip", nfDist: "Distanca", nfAny: "Sve", nfTitle: (n) => n === 1 ? "Nova trka po tvojoj meri" : `${n} ${srPl(n, "nova trka", "nove trke", "novih trka")} po tvojoj meri`,
     achTab: "Dostignuća", profTab: "Profil", achH: "Dostignuća", achP: "Značke se otključavaju same kad upišeš rezultat.", achLv: "Nivoi",
     achN: { first: "Prvi start", k5: "Petica", k10: "Desetka", half: "Polumaratonac", full: "Maratonac", ultra: "Ultra", goat: "Planinska koza", trav: "Putnik", both: "Asfalt i trail", pb: "Novi rekord", chal: "Pobednik izazova", plan: "Planer", km: "Kilometri u sezoni", races: "Broj trka", gain: "Uspon ukupno" },
     achD: { first: "Upiši rezultat svoje prve trke.", k5: "Istrči trku od 5 km ili dužu.", k10: "Istrči trku od 10 km ili dužu.", half: "Istrči polumaraton (21,1 km).", full: "Istrči maraton (42,2 km).", ultra: "Istrči trku dužu od maratona.", goat: "Istrči trail trku sa usponom od 1000 m ili više.", trav: "Istrči trke u 3 različite zemlje.", both: "Istrči i asfaltnu i trail trku.", pb: "Obori svoj lični rekord na nekoj deonici.", chal: "Pobedi u izazovu prijatelja.", plan: "Označi 5 trka kao Prijavljen.", km: "Kilometri sa upisanih trka u ovoj godini.", races: "Sve trke sa upisanim rezultatom.", gain: "Ukupan uspon sa upisanih trka." },
@@ -333,8 +340,8 @@ const STR = {
     supLoading: "Učitavam reklamu…",
     supCount: (n) => `Bodovi podrške: ${n}. Hvala!`,
     toastThanks: "Hvala na podršci!",
-    chalH: "Izazovi prijatelja", chalP: "Ko istrči više kilometara ili je brži na istoj trci? Napredak se osvežava sam za oboje.",
-    chalSignP: "Prijavi se preko Google-a da bi izazvao prijatelja — napredak se tada osvežava sam za oboje.",
+    chalH: "Izazovi prijatelja", chalP: "Ko istrči više kilometara ili je brži na istoj trci? Napredak se osvežava sam za sve učesnike.",
+    chalSignP: "Prijavi se preko Google-a i izazovi do 10 prijatelja — napredak se osvežava sam za sve učesnike.",
     chalNew: "Novi izazov", chalHaveCode: "Imam kod", chalReady: "Izazov je spreman", chalCreate: "Napravi izazov", chalSend: "Pošalji",
     chalKind: "Vrsta izazova", chalKindKm: "Kilometri", chalKindKmP: "Ko istrči više kilometara do roka", chalKindRace: "Ista trka", chalKindRaceP: "Ko je brži na trci na koju ste prijavljeni",
     chalUntil: "Do kada", chalEnd: { month: "Kraj meseca", d30: "30 dana", year: "Kraj godine" }, chalWhichRace: "Trka",
@@ -433,6 +440,13 @@ const STR = {
     wxTipHot: "It'll be warm — drink and start easy.", wxTipCold: "Cold at the start — layers, hat and gloves.", wxTipRain: "Rain likely — a cap and dry clothes for after.", wxTipWind: "Strong wind — save energy on exposed parts.", wxTipOk: "Ideal running weather.",
     goalH: (y) => `${y} goal`, goalSet: "Set a goal", goalEmptyP: (y) => `How many kilometres do you want to run in ${y}?`, goalLeft: (n) => `${n} km to go`, goalAhead: (n) => `on track (+${n} km)`, goalBehind: (n) => `${n} km behind plan`, goalDone: "Goal reached! 🎉",
     goalSrc: "Races and training from Health Connect", goalSrcRaces: "Counts your logged race results", goalSheetH: (y) => `${y} running goal`, goalSheetP: "How many kilometres do you want to run this year? Logged race results count, and with Health Connect every training run too.", goalKm: "Kilometres", goalSave: "Save goal", goalRemove: "Remove goal", goalBad: "Enter a number from 10 to 20,000.", toastGoal: "Goal saved.", toastGoalOff: "Goal removed.",
+    chalTeaseH: "Challenge your friends", chalTeaseP: "Who runs more kilometres, or who's faster at the same race? Up to 10 friends, progress updates by itself.", chalTeaseBtn: "Sign in and challenge friends", chalSample: "Example challenge",
+    chalPerks: ["Challenges for up to 10 friends with a leaderboard", "“All runs” — training from Health Connect counts too", "Your races and results are saved to your account"], chalSignCode: "I have a code",
+    chalPendH: "I have a challenge code", chalPendP: "Enter the code you got. Challenges need a Google account — after you sign in we add you to the challenge.", chalPendGo: "Sign in and join", chalPendBad: "The code has 6 characters (letters and digits).", toastChalPendFail: "Challenge code not found.",
+    dAll: "All", d5: "5K", d10: "10K", dHalf: "Half", dMar: "Marathon", dUltra: "Ultra", distAria: "Distance",
+    pkH: "Race checklist", pkItems: ["Race number and chip", "Racing shoes and socks", "Top and shorts", "Gels and water", "Watch and phone charged", "Anti-chafe and plasters", "Clothes for after"], pkAdd: "Add item", pkAddPh: "e.g. cap", pkDone: (a, b) => `${a} / ${b} packed`, pkDel: "Remove item",
+    remCheck: "Check your race checklist.",
+    nfH: "Tell me about new races", nfP: (c) => `Once a week, for new races in ${c}.`, nfType: "Type", nfDist: "Distance", nfAny: "All", nfTitle: (n) => n === 1 ? "A new race for you" : `${n} new races for you`,
     achTab: "Achievements", profTab: "Profile", achH: "Achievements", achP: "Badges unlock by themselves when you log a result.", achLv: "Levels",
     achN: { first: "First start", k5: "5K", k10: "10K", half: "Half marathoner", full: "Marathoner", ultra: "Ultra", goat: "Mountain goat", trav: "Traveller", both: "Road and trail", pb: "New PB", chal: "Challenge winner", plan: "Planner", km: "Season kilometres", races: "Races", gain: "Total climb" },
     achD: { first: "Log the result of your first race.", k5: "Run a race of 5 km or longer.", k10: "Run a race of 10 km or longer.", half: "Run a half marathon (21.1 km).", full: "Run a marathon (42.2 km).", ultra: "Run a race longer than a marathon.", goat: "Run a trail race with 1000 m or more of climbing.", trav: "Run races in 3 different countries.", both: "Run both a road race and a trail race.", pb: "Beat your personal best at a distance.", chal: "Win a challenge against a friend.", plan: "Mark 5 races as Entered.", km: "Kilometres from races logged this year.", races: "All races with a logged result.", gain: "Total climbing from logged races." },
@@ -562,8 +576,8 @@ const STR = {
     supLoading: "Loading ad…",
     supCount: (n) => `Support points: ${n}. Thank you!`,
     toastThanks: "Thanks for your support!",
-    chalH: "Challenge a friend", chalP: "Who runs more kilometres, or who's faster at the same race? Progress updates by itself for both of you.",
-    chalSignP: "Sign in with Google to challenge a friend — progress then updates by itself for both of you.",
+    chalH: "Challenge a friend", chalP: "Who runs more kilometres, or who's faster at the same race? Progress updates by itself for everyone.",
+    chalSignP: "Sign in with Google and challenge up to 10 friends — progress updates by itself for everyone.",
     chalNew: "New challenge", chalHaveCode: "I have a code", chalReady: "Your challenge is ready", chalCreate: "Create challenge", chalSend: "Send",
     chalKind: "Challenge type", chalKindKm: "Kilometres", chalKindKmP: "Who runs more kilometres by the deadline", chalKindRace: "Same race", chalKindRaceP: "Who's fastest at a race you're entered in",
     chalUntil: "Until", chalEnd: { month: "End of month", d30: "30 days", year: "End of year" }, chalWhichRace: "Race",
@@ -1309,6 +1323,7 @@ function RaceDetail({ race, entry, tracking, onSet, onLeg, onClear, onEdit, onLo
           </section>
 
           <WeatherCard race={race} />
+          {status === "registered" && away >= 0 && away <= 3 && <PackList race={race} />}
 
           <section className="det-sec">
             <h3 className="det-h">{t.legsH}</h3>
@@ -1617,8 +1632,9 @@ function EditRace({ race, hasEdit, onSave, onReset, onDelete, onClose }) {
   );
 }
 
-function Bell({ items, permission, onAsk }) {
+function Bell({ items, permission, onAsk, nf, setNf, cc }) {
   const t = useT();
+  const lang = useLang();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 
@@ -1684,6 +1700,24 @@ function Bell({ items, permission, onAsk }) {
               ? nativeLN() ? t.bellNative : t.bellGranted
               : t.bellDefault}
           </p>
+          {nf && nativeLN() && permission === "granted" && /^[A-Z]{2}$/.test(String(cc)) && (
+            <div className="nf-box" data-testid="nf-box">
+              <h3 className="bell-h">{t.nfH}</h3>
+              <p className="bell-note">{t.nfP(countryName(cc, lang))}</p>
+              <div className="nf-row">
+                <label className="lab" htmlFor="nf-type">{t.nfType}</label>
+                <select id="nf-type" className="input" value={nf.type} onChange={(e) => setNf({ ...nf, type: e.target.value })} data-testid="nf-type">
+                  <option value="all">{t.nfAny}</option><option value="trail">{t.tagTrail}</option><option value="city">{t.tagCity}</option>
+                </select>
+              </div>
+              <div className="nf-row">
+                <label className="lab" htmlFor="nf-dist">{t.nfDist}</label>
+                <select id="nf-dist" className="input" value={nf.dist} onChange={(e) => setNf({ ...nf, dist: e.target.value })} data-testid="nf-dist">
+                  {DIST_KEYS.map((k) => <option key={k} value={k}>{distLbl(t, k)}</option>)}
+                </select>
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -2230,8 +2264,14 @@ function ChallengeZone({ acct, chal, races, tracking, onSignIn, onToast, onShare
         <div className="dz-text">
           <h2 className="bz-h">{t.chalH}</h2>
           <p className="dz-p">{t.chalSignP}</p>
+          <ul className="chal-perks">{t.chalPerks.map((x) => <li key={x}>{x}</li>)}</ul>
         </div>
-        <div className="bz-actions"><button type="button" className="btn btn-primary" onClick={onSignIn} data-testid="chal-signin">{t.acctSignIn}</button></div>
+        <ChalSample />
+        <div className="bz-actions">
+          <button type="button" className="btn btn-primary" onClick={onSignIn} data-testid="chal-signin">{t.acctSignIn}</button>
+          <button type="button" className="btn btn-outline" onClick={() => setJn(true)} data-testid="chal-pend">{t.chalSignCode}</button>
+        </div>
+        {jn && <PendJoinSheet onSignIn={onSignIn} onClose={() => setJn(false)} />}
       </div>
     );
   }
@@ -2767,7 +2807,7 @@ function SecHead({ children, link, onLink, testid }) {
   );
 }
 
-function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOpen, onFind, onAdd, onStats, countryCount, onNew, newSeen, onFeedback, onShare, chal, onChal, ach, wx, goal, onGoal }) {
+function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOpen, onFind, onAdd, onStats, countryCount, onNew, newSeen, onFeedback, onShare, chal, onChal, ach, wx, goal, onGoal, chalTease }) {
   const t = useT();
   const lang = useLang();
   const next = stats.upcoming;
@@ -2831,6 +2871,8 @@ function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOp
       )}
 
       {goal && <HomeGoalCard g={goal} onEdit={onGoal} />}
+
+      {chalTease && <HomeChalTease onSignIn={chalTease} />}
 
       {ach && <HomeAchCard ach={ach} onOpen={onChal} />}
 
@@ -3269,6 +3311,120 @@ function HomeAchCard({ ach, onOpen }) {
   );
 }
 
+
+/* --------------------------- Filter po distanci --------------------------- */
+const DIST_KEYS = ["all", "5", "10", "21", "42", "ultra"];
+const distLbl = (t, k) => ({ all: t.dAll, "5": t.d5, "10": t.d10, "21": t.dHalf, "42": t.dMar, ultra: t.dUltra })[k];
+const distMatch = (r, k) => {
+  if (!k || k === "all") return true;
+  const ds = (r.distances || []).map((x) => x.km);
+  if (k === "5") return ds.some((km) => km >= 4.5 && km <= 5.5);
+  if (k === "10") return ds.some((km) => km >= 9.5 && km <= 10.5);
+  if (k === "21") return ds.some((km) => km >= 20.5 && km <= 21.6);
+  if (k === "42") return ds.some((km) => km >= 41.5 && km <= 42.8);
+  return ds.some((km) => km > 42.8);
+};
+function DistChips({ value, onChange }) {
+  const t = useT();
+  return (
+    <div className="dist-chips" role="group" aria-label={t.distAria} data-testid="dist-chips">
+      {DIST_KEYS.map((k) => (
+        <button key={k} type="button" className={`chip${value === k ? " chip-on" : ""}`} aria-pressed={value === k} onClick={() => onChange(k)} data-testid={`dist-${k}`}>{distLbl(t, k)}</button>
+      ))}
+    </div>
+  );
+}
+
+/* --------------------------- Spisak za trku --------------------------- */
+// Prikazuje se za prijavljenu trku od 3 dana pre starta. Sopstvene stavke važe za sve trke,
+// čekirano se pamti po trci (samo na telefonu).
+const PACK_KEY = "trke-spisak-1";
+function packLoad() { try { const o = JSON.parse(localStorage.getItem(PACK_KEY) || "{}"); return isObj(o) ? o : {}; } catch { return {}; } }
+function PackList({ race }) {
+  const t = useT();
+  const [st, setSt] = useState(packLoad);
+  const [txt, setTxt] = useState("");
+  const extra = Array.isArray(st.extra) ? st.extra.filter((x) => typeof x === "string") : [];
+  const items = [...t.pkItems.map((x, i) => ({ k: `d${i}`, x })), ...extra.map((x) => ({ k: `e:${x}`, x, own: true }))];
+  const done = new Set(Array.isArray((st.done || {})[race.id]) ? st.done[race.id] : []);
+  const save = (n) => { setSt(n); try { localStorage.setItem(PACK_KEY, JSON.stringify(n)); } catch {} };
+  const toggle = (k) => { const d = new Set(done); d.has(k) ? d.delete(k) : d.add(k); save({ ...st, done: { ...(isObj(st.done) ? st.done : {}), [race.id]: [...d] } }); };
+  const add = () => { const v = txt.trim().slice(0, 40); if (!v || extra.includes(v)) { setTxt(""); return; } save({ ...st, extra: [...extra, v].slice(0, 20) }); setTxt(""); };
+  const del = (x) => save({ ...st, extra: extra.filter((e) => e !== x) });
+  const n = items.filter((i) => done.has(i.k)).length;
+  return (
+    <section className="pack-card" data-testid="pack-list">
+      <div className="pack-head"><p className="pack-l">{t.pkH}</p><span className="pack-n">{t.pkDone(n, items.length)}</span></div>
+      <ul className="pack-ul">
+        {items.map((i) => (
+          <li key={i.k} className={`pack-li${done.has(i.k) ? " on" : ""}`}>
+            <label><input type="checkbox" checked={done.has(i.k)} onChange={() => toggle(i.k)} /> <span>{i.x}</span></label>
+            {i.own && <button type="button" className="pack-x" onClick={() => del(i.x)} aria-label={t.pkDel}>×</button>}
+          </li>
+        ))}
+      </ul>
+      <div className="pack-add">
+        <input className="input" value={txt} maxLength={40} placeholder={t.pkAddPh} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); add(); } }} aria-label={t.pkAdd} data-testid="pack-in" />
+        <button type="button" className="btn btn-outline" onClick={add} data-testid="pack-add">{t.pkAdd}</button>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------- Izazovi kad korisnik nije prijavljen ------------------- */
+const CHAL_PEND_KEY = "trke-izazov-kod";
+function ChalSample() {
+  const t = useT();
+  const lang = useLang();
+  const rows = lang === "sr" ? [["Ti", 86], ["Jovan", 74], ["Ana", 61]] : [["You", 86], ["Oliver", 74], ["Emma", 61]];
+  return (
+    <div className="chal-sample" aria-label={t.chalSample}>
+      <p className="cs-l">{t.chalSample}</p>
+      {rows.map(([n, km], i) => (
+        <div key={n} className="cs-row"><span className="cs-n">{i + 1}. {n}</span><span className="cs-bar"><i style={{ width: `${(km / 86) * 100}%` }} /></span><b>{km} km</b></div>
+      ))}
+    </div>
+  );
+}
+function HomeChalTease({ onSignIn }) {
+  const t = useT();
+  return (
+    <section className="chal-tease" data-testid="chal-tease">
+      <p className="ct-l">{t.chalTeaseH}</p>
+      <p className="ct-p">{t.chalTeaseP}</p>
+      <ChalSample />
+      <button type="button" className="btn btn-primary ct-btn" onClick={onSignIn} data-testid="chal-tease-btn">{t.chalTeaseBtn}</button>
+    </section>
+  );
+}
+function PendJoinSheet({ onSignIn, onClose }) {
+  const t = useT();
+  useEscClose(onClose);
+  const [v, setV] = useState("");
+  const [err, setErr] = useState("");
+  const go = () => {
+    const code = String(v).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(-6);
+    if (code.length !== 6) { setErr(t.chalPendBad); return; }
+    try { localStorage.setItem(CHAL_PEND_KEY, code); } catch {}
+    onClose();
+    onSignIn();
+  };
+  return (
+    <FormSheet titleId="chal-p" title={t.chalPendH} onClose={onClose} onSubmit={go} testid="chal-pend-sheet"
+      footer={<><button type="button" className="btn btn-outline" onClick={onClose}>{t.cancel}</button><button type="button" className="btn btn-primary" onClick={go} data-testid="chal-pend-go">{t.chalPendGo}</button></>}>
+      <p className="help-p">{t.chalPendP}</p>
+      <div className="fld fld-wide">
+        <label className="lab" htmlFor="chal-pin">{t.chalEnterCode}</label>
+        <input id="chal-pin" className="input chal-in" value={v} maxLength={12} autoCapitalize="characters" placeholder="K7P3QX" onChange={(e) => { setV(e.target.value); setErr(""); }} data-testid="chal-pend-in" />
+        {err && <p className="err" role="alert">{err}</p>}
+      </div>
+    </FormSheet>
+  );
+}
+
+/* --------------------- Obaveštenje za nove trke po meri --------------------- */
+const NF_KEY = "trke-nove-po-meri-1";
+function nfLoad() { try { const o = JSON.parse(localStorage.getItem(NF_KEY) || "null"); return isObj(o) ? { type: ["all", "trail", "city"].includes(o.type) ? o.type : "all", dist: DIST_KEYS.includes(o.dist) ? o.dist : "all" } : { type: "all", dist: "all" }; } catch { return { type: "all", dist: "all" }; } }
 
 /* ------------------- Vreme na dan trke (Open-Meteo, bez ključa) ------------------- */
 // Šalje se samo ime grada trke (za koordinate) i datum — ništa o korisniku.
@@ -4410,6 +4566,9 @@ export default function App() {
   const syncBusy = useRef(false);
   const [q, setQ] = useState("");
   const [type, setType] = useState("all");
+  const [dist, setDist] = useState("all");
+  const [nfPref, setNfPrefS] = useState(nfLoad);
+  const setNfPref = useCallback((o) => { setNfPrefS(o); try { localStorage.setItem(NF_KEY, JSON.stringify(o)); } catch {} }, []);
   const [country, setCountry] = useState("all");
   const [month, setMonth] = useState("all");
   const [mine, setMine] = useState(false);
@@ -4857,6 +5016,15 @@ export default function App() {
 
   const chal = useChallenges(acct, races, state.tracking);
   const goal = useGoal(races, state.tracking);
+  // Kod izazova upisan pre prijave: posle prijave korisnik se sam pridružuje.
+  useEffect(() => {
+    if (!chal.uid) return;
+    let code = "";
+    try { code = localStorage.getItem(CHAL_PEND_KEY) || ""; } catch {}
+    if (!code) return;
+    try { localStorage.removeItem(CHAL_PEND_KEY); } catch {}
+    chal.join(code).then(() => setToast("toastChalJoined")).catch((e) => setToast(String(e && e.message) === "full" ? "chalFull" : "toastChalPendFail"));
+  }, [chal.uid]);
   const [goalEdit, setGoalEdit] = useState(false);
   const achState = useAchievements(races, state.tracking, chal.wins);
   const openAch = useCallback(() => { setProfSub("ach"); setTab("profile"); try { window.scrollTo(0, 0); } catch {} }, []);
@@ -4959,6 +5127,24 @@ export default function App() {
       .catch(() => setPermission("denied"));
   }, []);
 
+  // Prognoza za trke u naredna 3 dana (za podsetnik dan pre trke); posle preuzimanja plan se pravi iznova.
+  const [wxVer, setWxVer] = useState(0);
+  useEffect(() => {
+    if (!nativeLN() || permission !== "granted") return;
+    let alive = true;
+    const soon = races.filter((r) => ["interested", "registered"].includes(state.tracking[r.id]?.status) && daysUntil(r.date) >= 1 && daysUntil(r.date) <= 3);
+    (async () => {
+      let got = false;
+      for (const r of soon.slice(0, 5)) {
+        const x = (wxLoad().f || {})[r.id];
+        if (isObj(x) && x.date === r.date && Date.now() - x.t < 6 * 36e5) continue;
+        try { if (await wxFetch(r)) got = true; } catch {}
+      }
+      if (alive && got) setWxVer((v) => v + 1);
+    })();
+    return () => { alive = false; };
+  }, [races, state.tracking, permission]);
+
   // Android: zakaži podsetnike unapred (9:00, nedelju dana i dan pre trke) za trke
   // označene sa „Zanima me" ili „Prijavljen". Pri svakoj promeni sve se zakazuje iznova.
   const nativePlan = useMemo(() => {
@@ -4973,16 +5159,20 @@ export default function App() {
         at.setDate(at.getDate() - before);
         at.setHours(9, 0, 0, 0);
         if (at.getTime() <= now) continue;
+        // Dan pre trke: uz podsetnik ide i poslednja preuzeta prognoza i spisak za trku.
+        const w = before === 1 ? (wxLoad().f || {})[race.id] : null;
+        const wxTxt = isObj(w) && w.date === race.date && typeof w.hi === "number" ? ` · ${wxShort(t, w)}${wxTip(t, w) ? ` — ${wxTip(t, w)}` : ""}` : "";
         out.push({
           id: hash(`${race.id}|${before}`) % 2147483647,
           title: t.appTitle,
-          body: `${race.name} — ${before === 1 ? t.tomorrow : t.inAWeek}, ${race.city}${chosenKm(race, state.tracking[race.id]) ? ` · ${fmtKmL(chosenKm(race, state.tracking[race.id]), lang)} km` : ""}`,
+          body: `${race.name} — ${before === 1 ? t.tomorrow : t.inAWeek}, ${race.city}${chosenKm(race, state.tracking[race.id]) ? ` · ${fmtKmL(chosenKm(race, state.tracking[race.id]), lang)} km` : ""}${wxTxt}${before === 1 && status === "registered" ? ` ${t.remCheck}` : ""}`,
           schedule: { at, allowWhileIdle: true },
         });
       }
     }
     return out.sort((a, b) => a.schedule.at - b.schedule.at).slice(0, 60);
-  }, [races, state.tracking, permission, t]);
+  }, [races, state.tracking, permission, t, wxVer]);
+
 
   useEffect(() => {
     const ln = nativeLN();
@@ -5006,9 +5196,12 @@ export default function App() {
       let st = null;
       try { const r = await window.storage.get(NEW_RACES_KEY); st = JSON.parse(r.value); } catch {}
       const today = new Date().toISOString().slice(0, 10);
-      const mine = calendar.races.filter((r) => countryOf(r) === homeCC && r.date >= today);
+      const pref = nfPref;
+      const mine = calendar.races.filter((r) => countryOf(r) === homeCC && r.date >= today && (pref.type === "all" || r.type === pref.type) && distMatch(r, pref.dist));
+      const tailored = pref.type !== "all" || pref.dist !== "all";
       const save = (v) => { try { window.storage.set(NEW_RACES_KEY, JSON.stringify(v)).catch(() => {}); } catch {} };
-      if (!st || st.cc !== homeCC || !Array.isArray(st.known)) { save({ cc: homeCC, known: mine.map((r) => r.id), pending: null }); return; }
+      const sig = tailored ? `${homeCC}|${pref.type}|${pref.dist}` : homeCC; // bez izbora: isto kao ranije (samo zemlja)
+      if (!st || (st.sig || st.cc) !== sig || !Array.isArray(st.known)) { save({ cc: homeCC, sig, known: mine.map((r) => r.id), pending: null }); return; }
       const known = new Set(st.known);
       const fresh = mine.filter((r) => !known.has(r.id));
       if (!fresh.length || !alive) return;
@@ -5021,15 +5214,15 @@ export default function App() {
       try {
         await ln.schedule({ notifications: [{
           id: NEW_RACES_ID,
-          title: t.newRacesTitle(names.length, countryName(homeCC, lang)),
+          title: tailored ? t.nfTitle(names.length) : t.newRacesTitle(names.length, countryName(homeCC, lang)),
           body: names.slice(0, 3).join(", ") + (names.length > 3 ? t.newRacesMore(names.length - 3) : ""),
           schedule: { at, allowWhileIdle: true },
         }] });
-        save({ cc: homeCC, known: [...known, ...fresh.map((r) => r.id)], pending: { at: at.getTime(), ids } });
+        save({ cc: homeCC, sig, known: [...known, ...fresh.map((r) => r.id)], pending: { at: at.getTime(), ids } });
       } catch {}
     })();
     return () => { alive = false; };
-  }, [calendar, homeCC, permission, lang, t]);
+  }, [calendar, homeCC, permission, lang, t, nfPref]);
 
   // Fire at most one system notification per race per day, and only while the app is open.
   useEffect(() => {
@@ -5055,7 +5248,7 @@ export default function App() {
   }, [permission, reminders, state.notified, t]);
 
   const filtersOn =
-    q.trim() !== "" || type !== "all" || country !== "all" || month !== "all" || mine || interested || showPast || sort !== "date";
+    q.trim() !== "" || type !== "all" || dist !== "all" || country !== "all" || month !== "all" || mine || interested || showPast || sort !== "date";
 
   const chipCount =
     (type !== "all" ? 1 : 0) + (country !== "all" ? 1 : 0) + (month !== "all" ? 1 : 0) +
@@ -5064,6 +5257,7 @@ export default function App() {
   const resetFilters = useCallback(() => {
     setQ("");
     setType("all");
+    setDist("all");
     setCountry("all");
     setMonth("all");
     setMine(false);
@@ -5088,6 +5282,7 @@ export default function App() {
     const out = races.filter((r) => {
       if (hidePast(r)) return false;
       if (type !== "all" && r.type !== type) return false;
+      if (!distMatch(r, dist)) return false;
       if (country !== "all" && countryOf(r) !== country) return false;
       if (month !== "all" && r.date.slice(0, 7) !== month) return false;
       if (mine && !state.tracking[r.id]) return false;
@@ -5103,12 +5298,12 @@ export default function App() {
       out.sort((a, b) => countryShort(countryOf(a), lang).localeCompare(countryShort(countryOf(b), lang), loc));
     }
     return out;
-  }, [races, q, type, country, month, mine, interested, hidePast, state.tracking, sort, lang]);
+  }, [races, q, type, dist, country, month, mine, interested, hidePast, state.tracking, sort, lang]);
 
   // Prvo 50 trka, ostale tek na „Učitaj još” — lista se brže otvara na telefonu.
   const PAGE = 100;
   const [limit, setLimit] = useState(PAGE);
-  useEffect(() => { setLimit(PAGE); }, [q, type, country, month, mine, interested, sort]);
+  useEffect(() => { setLimit(PAGE); }, [q, type, dist, country, month, mine, interested, sort]);
 
   // Po datumu: grupe po mesecima; po zemlji: grupe po zemljama; po dužini: jedna lista.
   const grouped = useMemo(() => {
@@ -5153,7 +5348,7 @@ export default function App() {
         >
           {t.langOther}
         </button>
-        <Bell items={reminders} permission={permission} onAsk={askPermission} />
+        <Bell items={reminders} permission={permission} onAsk={askPermission} nf={nfPref} setNf={setNfPref} cc={homeCC} />
       </header>
 
       {storageOff && (
@@ -5187,6 +5382,7 @@ export default function App() {
             wx={nextWx}
             goal={goal}
             onGoal={() => setGoalEdit(true)}
+            chalTease={cloudAvailable() && !acct ? signIn : null}
           />
         </main>
       )}
@@ -5227,6 +5423,7 @@ export default function App() {
                 </button>
               )}
             </div>
+            <DistChips value={dist} onChange={setDist} />
           </div>
 
           <main className="main">
@@ -5952,6 +6149,36 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .ach-acts-1 { grid-template-columns: 1fr; }
 .ach-next { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--contour); font-size: 12.5px; color: var(--muted); text-align: left; position: relative; line-height: 1.4; }
 .ach-next b { color: var(--snow); }
+.dist-chips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: none; }
+.dist-chips::-webkit-scrollbar { display: none; }
+.dist-chips .chip { flex: none; }
+.pack-card { margin: 16px 0 4px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(224,166,60,.5); background: var(--panel); }
+.pack-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.pack-l { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ochre); margin: 0; }
+.pack-n { font-size: 12px; color: var(--muted); }
+.pack-ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.pack-li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; }
+.pack-li label { display: flex; align-items: center; gap: 10px; color: var(--snow); font-size: 14.5px; cursor: pointer; }
+.pack-li input { width: 18px; height: 18px; accent-color: var(--teal); }
+.pack-li.on span { color: var(--muted); text-decoration: line-through; }
+.pack-x { background: none; border: 0; color: var(--muted); font-size: 20px; line-height: 1; padding: 0 6px; cursor: pointer; }
+.pack-add { display: flex; gap: 8px; margin-top: 10px; }
+.pack-add .input { flex: 1; min-width: 0; }
+.chal-tease { margin: 0 0 18px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(70,182,166,.45); background: linear-gradient(135deg, rgba(70,182,166,.12), rgba(70,182,166,.02) 60%), var(--panel); }
+.ct-l { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #7fdacd; margin: 0; }
+.ct-p { font-size: 14px; color: var(--snow); margin: 6px 0 0; }
+.ct-btn { width: 100%; margin-top: 12px; }
+.chal-sample { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,.18); border: 1px dashed var(--contour); }
+.cs-l { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.cs-row { display: grid; grid-template-columns: 78px 1fr auto; align-items: center; gap: 8px; font-size: 13px; color: var(--snow); padding: 3px 0; }
+.cs-row b { color: var(--ochre); font-size: 13px; }
+.cs-bar { height: 6px; border-radius: 6px; background: var(--contour); overflow: hidden; }
+.cs-bar i { display: block; height: 100%; background: linear-gradient(90deg, #46B6A6, var(--ochre)); }
+.chal-perks { list-style: none; margin: 8px 0 0; padding: 0; color: var(--snow); font-size: 13.5px; }
+.chal-perks li { margin: 4px 0; padding-left: 20px; position: relative; }
+.chal-perks li::before { content: "✓"; position: absolute; left: 0; color: #7fdacd; font-weight: 700; }
+.nf-box { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--contour); }
+.nf-row { display: grid; grid-template-columns: 80px 1fr; align-items: center; gap: 8px; margin-top: 8px; }
 .wx-line { margin-top: 12px; padding: 9px 12px; border-radius: 10px; background: rgba(70,182,166,.10); border: 1px solid rgba(70,182,166,.35); font-size: 13.5px; color: var(--snow); }
 .wx-line b { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: #7fdacd; margin-bottom: 3px; }
 .wx-card { margin: 16px 0 4px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(70,182,166,.4); background: linear-gradient(135deg, rgba(70,182,166,.13), rgba(70,182,166,.02) 60%), var(--panel); }
