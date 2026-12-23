@@ -54,10 +54,48 @@ const COUNTRIES = {
 
 // Long names crowd the card badge and the filter chips.
 const SHORT_NAMES = { BA: "BiH", MK: "S. Makedonija", GB: "V. Britanija" };
+// Nazivi zemalja iz kalendara (races.json / data/seed.js → "countries"). Zemlja koja nije u
+// COUNTRIES dobija naziv odatle, pa nova zemlja u kalendaru ne traži novu verziju aplikacije.
+// Poslednja rezerva je Intl.DisplayNames, pa tek onda sam kod.
+let CAL_COUNTRIES = {};
+const cleanCountries = (m) => {
+  const out = {};
+  if (!m || typeof m !== "object" || Array.isArray(m)) return out;
+  for (const [cc, v] of Object.entries(m)) {
+    if (!/^[A-Z]{2}$/.test(cc) || !v || typeof v !== "object") continue;
+    const e = {};
+    for (const k of ["sr", "en", "srShort", "enShort"]) if (typeof v[k] === "string" && v[k] && v[k].length <= 60) e[k] = v[k];
+    if (e.sr || e.en) out[cc] = e;
+  }
+  return out;
+};
+const setCalCountries = (m) => { CAL_COUNTRIES = { ...CAL_COUNTRIES, ...cleanCountries(m) }; };
+const INTL_NAMES = {};
+const intlName = (c, lang) => {
+  const key = lang + ":" + c;
+  if (!(key in INTL_NAMES)) {
+    let n = "";
+    try {
+      if (/^[A-Z]{2}$/.test(c) && typeof Intl !== "undefined" && Intl.DisplayNames) {
+        n = new Intl.DisplayNames([lang === "en" ? "en" : "sr-Latn"], { type: "region" }).of(c) || "";
+        if (n === c) n = "";
+      }
+    } catch {}
+    INTL_NAMES[key] = n;
+  }
+  return INTL_NAMES[key];
+};
 const countryName = (c, lang = "sr") =>
-  (lang === "en" ? COUNTRY_EN[c] : COUNTRIES[c]) || COUNTRIES[c] || c;
+  (lang === "en"
+    ? COUNTRY_EN[c] || CAL_COUNTRIES[c]?.en || intlName(c, "en")
+    : COUNTRIES[c] || CAL_COUNTRIES[c]?.sr || intlName(c, "sr")) ||
+  COUNTRIES[c] || CAL_COUNTRIES[c]?.sr || CAL_COUNTRIES[c]?.en || c;
 const countryShort = (c, lang = "sr") =>
-  (lang === "en" ? SHORT_EN[c] || COUNTRY_EN[c] : SHORT_NAMES[c] || COUNTRIES[c]) || countryName(c, lang);
+  (lang === "en"
+    ? SHORT_EN[c] || COUNTRY_EN[c] || CAL_COUNTRIES[c]?.enShort
+    : SHORT_NAMES[c] || COUNTRIES[c] || CAL_COUNTRIES[c]?.srShort) || countryName(c, lang);
+// Sve poznate zemlje (ugrađene + iz kalendara) — za izbor zemlje pri ručnom dodavanju trke.
+const allCountryCodes = () => [...new Set([...Object.keys(COUNTRIES), ...Object.keys(CAL_COUNTRIES)])];
 
 const REGIONS = {
   BG: { label: "Beograd", c: "RS" },
@@ -92,7 +130,7 @@ function cleanRemote(data) {
       Array.isArray(r.distances) && r.distances.every((d) => d && d.km > 0 && d.gain >= 0) &&
       (r.reg === undefined || /^https?:\/\/\S+$/.test(r.reg))
   );
-  return races.length >= 50 ? { generated: data.generated, races } : null;
+  return races.length >= 50 ? { generated: data.generated, races, countries: cleanCountries(data.countries) } : null;
 }
 /* ------------------------------- jezik -------------------------------
    Nazivi trka i mesta se ne prevode — to su vlastita imena.
@@ -263,7 +301,7 @@ const STR = {
     surface: "Podloga", surfaceTrail: "Trail", surfaceCity: "Asfalt",
     legs: "Deonice", addLeg: "+ Dodaj deonicu", km: "km", gainM: "uspon m",
     cancel: "Otkaži", submitAdd: "Dodaj trku",
-    region: "Region", restOfEurope: "Ostatak Evrope",
+    region: "Region", restOfEurope: "Ostale zemlje",
     editTitle: "Ispravi podatke", saveEdit: "Sačuvaj ispravku", restore: "Vrati original",
     deleteRace: "Obriši ovu trku",
     deleteAsk: (n) => `Obrisati „${n}" zauvek?`,
@@ -492,7 +530,7 @@ const STR = {
     surface: "Surface", surfaceTrail: "Trail", surfaceCity: "Road",
     legs: "Distances", addLeg: "+ Add distance", km: "km", gainM: "climb m",
     cancel: "Cancel", submitAdd: "Add race",
-    region: "Region", restOfEurope: "Rest of Europe",
+    region: "Region", restOfEurope: "Other countries",
     editTitle: "Edit details", saveEdit: "Save changes", restore: "Restore original",
     deleteRace: "Delete this race",
     deleteAsk: (n) => `Delete "${n}" for good?`,
@@ -2638,7 +2676,7 @@ function AddRace({ onAdd, onClose }) {
               ))}
             </optgroup>
             <optgroup label={t.restOfEurope}>
-              {Object.keys(COUNTRIES)
+              {allCountryCodes()
                 .filter((k) => !["RS", "BA", "ME", "HR", "MK", "SI"].includes(k))
                 .map((k) => [k, countryName(k, lang)])
                 .sort((a, b) => a[1].localeCompare(b[1], lang))
@@ -4471,7 +4509,10 @@ export default function App() {
     });
   }, []);
 
-  const [calendar, setCalendar] = useState({ generated: SEED_GENERATED, races: SEED_RACES });
+  const [calendar, setCalendar] = useState(() => {
+    if (typeof SEED_COUNTRIES !== "undefined") setCalCountries(SEED_COUNTRIES);
+    return { generated: SEED_GENERATED, races: SEED_RACES };
+  });
   // Android: AdMob (EU) traži dugme za promenu saglasnosti; shell postavlja window.__adPrivacy.
   const [adPrivacy, setAdPrivacy] = useState(() => typeof window !== "undefined" && !!window.__adPrivacy);
   useEffect(() => {
@@ -4486,6 +4527,7 @@ export default function App() {
     const take = (cal) => {
       if (!alive || !cal || cal.generated <= best) return false;
       best = cal.generated;
+      setCalCountries(cal.countries);
       setCalendar(cal);
       return true;
     };

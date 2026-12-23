@@ -23,6 +23,7 @@ function loadRaces() {
   const files = ["data-rs-ba-me.js", "data-si-mk.js", "data-hr.js", "data-me-extra.js", "data-2027.js", "data-evropa.js"];
   const all = files.flatMap((f) => require(path.join(ROOT, "data", f)));
   const reg = require(path.join(ROOT, "data", "data-prijave.js"));
+  const zemlje = require(path.join(ROOT, "data", "data-zemlje.js"));
 
   const ids = all.map((r) => r[0]);
   const dup = ids.filter((x, i) => ids.indexOf(x) !== i);
@@ -32,6 +33,7 @@ function loadRaces() {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`${id}: loš datum ${date}`);
     if (!["trail", "city"].includes(type)) throw new Error(`${id}: loš tip ${type}`);
     if (!name || !city || !country) throw new Error(`${id}: nedostaje polje`);
+    if (!zemlje[country]) throw new Error(`${id}: zemlja ${country} nije u data/data-zemlje.js`);
     for (const [km, gain] of dists) {
       if (!(km > 0)) throw new Error(`${id}: loša dužina ${km}`);
       if (!(gain >= 0)) throw new Error(`${id}: loš uspon ${gain}`);
@@ -45,11 +47,19 @@ function loadRaces() {
   }
 
   all.sort((a, b) => a[5].localeCompare(b[5]) || a[1].localeCompare(b[1]));
-  return { all, reg };
+  for (const [cc, v] of Object.entries(zemlje)) {
+    if (!/^[A-Z]{2}$/.test(cc) || !Array.isArray(v) || v.length < 2 || !v.every((x) => typeof x === "string" && x))
+      throw new Error(`data-zemlje.js: loš unos ${cc}`);
+  }
+  return { all, reg, zemlje };
 }
 
 function writeSeed() {
-  const { all, reg } = loadRaces();
+  const { all, reg, zemlje } = loadRaces();
+  // Nazivi zemalja iz kalendara: { RS: { sr, en, srShort?, enShort? } } — nova zemlja bez nove verzije aplikacije.
+  const countries = {};
+  for (const [cc, [sr, en, srShort, enShort]] of Object.entries(zemlje))
+    countries[cc] = { sr, en, ...(srShort ? { srShort } : {}), ...(enShort ? { enShort } : {}) };
   // Engleska imena gradova (data/data-gradovi-en.js): ceo naziv ili delovi oko „, " i crta.
   const EN = require(path.join(ROOT, "data", "data-gradovi-en.js"));
   const cityEn = (c) => EN[c] || c.split(/(, | — | – | - )/).map((p) => EN[p] || p).join("");
@@ -63,11 +73,11 @@ function writeSeed() {
   const generated = new Date().toISOString().slice(0, 19) + "Z";
 
   // Ugrađeni kalendar ide u poseban fajl, pa nedeljna dopuna trka ne menja kod aplikacije.
-  fs.writeFileSync(SEED, `// Ugrađeni kalendar trka. Generiše \`node scripts/build.js seed\` iz data/*.js — ne menjaj ručno.\nconst SEED_GENERATED = "${generated}";\nconst SEED_RACES = [\n${lines.join("\n")}\n];\n`);
+  fs.writeFileSync(SEED, `// Ugrađeni kalendar trka. Generiše \`node scripts/build.js seed\` iz data/*.js — ne menjaj ručno.\nconst SEED_GENERATED = "${generated}";\nconst SEED_COUNTRIES = ${JSON.stringify(countries)};\nconst SEED_RACES = [\n${lines.join("\n")}\n];\n`);
 
   // Javni kalendar koji aplikacija povlači sa GitHub-a (bez nove instalacije).
   const body = races.map((r) => "  " + JSON.stringify(r)).join(",\n");
-  fs.writeFileSync(path.join(ROOT, "races.json"), `{"generated": "${generated}", "count": ${races.length}, "races": [\n${body}\n]}\n`);
+  fs.writeFileSync(path.join(ROOT, "races.json"), `{"generated": "${generated}", "count": ${races.length}, "countries": ${JSON.stringify(countries)}, "races": [\n${body}\n]}\n`);
 
   console.log(`seed: ${lines.length} trka, ${Object.keys(reg).length} sa linkom za prijavu`);
 }

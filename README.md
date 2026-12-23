@@ -125,7 +125,7 @@ Nema sinhronizacije između uređaja. Brisanje podataka pregledača briše i sez
 
 ## Build
 
-Kalendar živi u `data/` kao obične JS liste, odvojeno od koda. `scripts/build.js` ih validira, upisuje u `data/seed.js` (`SEED_RACES`, ugrađeni kalendar) i sklapa samostalan HTML u `dist/` — ispred koda iz `moje-trke.jsx` ubacuje `assets/banner.js` (slika zaglavlja) i `data/seed.js`. Nedeljna dopuna trka zato ne menja `moje-trke.jsx`.
+Kalendar živi u `data/` kao obične JS liste, odvojeno od koda. `scripts/build.js` ih validira, upisuje u `data/seed.js` (`SEED_RACES`, ugrađeni kalendar) i sklapa samostalan HTML u `dist/` — ispred koda iz `moje-trke.jsx` ubacuje `assets/banner.js` (slika zaglavlja) i `data/seed.js`. Nedeljna dopuna trka zato ne menja `moje-trke.jsx`. Nazivi zemalja su u `data/data-zemlje.js` (srpski i engleski) i idu u `races.json` (`countries`), pa i nova zemlja stiže bez nove verzije aplikacije; ako je nema ni tamo, aplikacija uzima naziv iz `Intl.DisplayNames`.
 
 ```bash
 node scripts/build.js seed   # samo regeneriši kalendar
