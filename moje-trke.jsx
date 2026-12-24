@@ -207,7 +207,7 @@ const STR = {
     chalTeaseH: "Izazovi prijatelje", chalTeaseP: "Ko istrči više kilometara ili je brži na istoj trci? Do 10 prijatelja, napredak se osvežava sam.", chalTeaseBtn: "Prijavi se i izazovi prijatelje", chalSample: "Primer izazova",
     chalPerks: ["Izazovi do 10 prijatelja sa rang listom", "„Sva trčanja” — računaju se i treninzi iz Health Connect-a", "Tvoje trke i rezultati čuvaju se na nalogu"], chalSignCode: "Imam kod",
     chalPendH: "Imam kod izazova", chalPendP: "Upiši kod koji si dobio. Za izazov treba Google nalog — posle prijave te sami ubacujemo u izazov.", chalPendGo: "Prijavi se i pridruži", chalPendBad: "Kod ima 6 znakova (slova i brojevi).", toastChalPendFail: "Kod izazova nije pronađen.",
-    dAll: "Sve", d5: "5K", d10: "10K", dHalf: "Polumaraton", dMar: "Maraton", dUltra: "Ultra", distAria: "Distanca",
+    dAll: "Sve", d5: "5K", d10: "10K", dHalf: "Polumaraton", dMar: "Maraton", dUltra: "Ultra", fDist: "Distanca",
     pkH: "Spisak za trku", pkItems: ["Startni broj i čip", "Patike i čarape za trku", "Majica i šorts", "Gelovi i voda", "Sat i telefon napunjeni", "Vazelin i flasteri", "Odeća za posle trke"], pkAdd: "Dodaj stavku", pkAddPh: "npr. kapa", pkDone: (a, b) => `${a} / ${b} spakovano`, pkDel: "Ukloni stavku",
     remCheck: "Proveri spisak za trku.",
     nfH: "Javi mi za nove trke", nfP: (c) => `Jednom nedeljno, za nove trke u zemlji: ${c}.`, nfType: "Tip", nfDist: "Distanca", nfAny: "Sve", nfTitle: (n) => n === 1 ? "Nova trka po tvojoj meri" : `${n} ${srPl(n, "nova trka", "nove trke", "novih trka")} po tvojoj meri`,
@@ -449,7 +449,7 @@ const STR = {
     chalTeaseH: "Challenge your friends", chalTeaseP: "Who runs more kilometres, or who's faster at the same race? Up to 10 friends, progress updates by itself.", chalTeaseBtn: "Sign in and challenge friends", chalSample: "Example challenge",
     chalPerks: ["Challenges for up to 10 friends with a leaderboard", "“All runs” — training from Health Connect counts too", "Your races and results are saved to your account"], chalSignCode: "I have a code",
     chalPendH: "I have a challenge code", chalPendP: "Enter the code you got. Challenges need a Google account — after you sign in we add you to the challenge.", chalPendGo: "Sign in and join", chalPendBad: "The code has 6 characters (letters and digits).", toastChalPendFail: "Challenge code not found.",
-    dAll: "All", d5: "5K", d10: "10K", dHalf: "Half", dMar: "Marathon", dUltra: "Ultra", distAria: "Distance",
+    dAll: "All", d5: "5K", d10: "10K", dHalf: "Half", dMar: "Marathon", dUltra: "Ultra", fDist: "Distance",
     pkH: "Race checklist", pkItems: ["Race number and chip", "Racing shoes and socks", "Top and shorts", "Gels and water", "Watch and phone charged", "Anti-chafe and plasters", "Clothes for after"], pkAdd: "Add item", pkAddPh: "e.g. cap", pkDone: (a, b) => `${a} / ${b} packed`, pkDel: "Remove item",
     remCheck: "Check your race checklist.",
     nfH: "Tell me about new races", nfP: (c) => `Once a week, for new races in ${c}.`, nfType: "Type", nfDist: "Distance", nfAny: "All", nfTitle: (n) => n === 1 ? "A new race for you" : `${n} new races for you`,
@@ -3350,6 +3350,22 @@ function RaceMap({ races, tracking, homeCC, onOpen }) {
   const box = useRef(null);
   const [size, setSize] = useState({ w: 360, h: 460 });
   const [v, setV] = useState(null);
+  const layer = useRef(null);
+  const live = useRef(null); // pogled tokom pokreta (bez ponovnog crtanja mape), upisuje se na kraju
+  const commitT = useRef(0);
+  const showLive = (n) => {
+    const o = vr.current; if (!o || !layer.current) return;
+    live.current = n;
+    const sc = n.z / o.z, tx = (o.cx - n.cx) * n.z, ty = (o.cy - n.cy) * n.z;
+    layer.current.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`;
+  };
+  const commit = () => {
+    clearTimeout(commitT.current);
+    const n = live.current; live.current = null;
+    if (n) setV(n);
+  };
+  // posle novog crtanja skini privremeni pomak
+  useEffect(() => { if (layer.current && !live.current) layer.current.style.transform = ""; }, [v]);
   const [pick, setPick] = useState(null);
   const vr = useRef(v); vr.current = v;
   const geo = useMemo(() => races.filter(hasGeo).map((r) => ({ r, x: mercX(r.geo[1]), y: mercY(r.geo[0]) })), [races]);
@@ -3371,16 +3387,16 @@ function RaceMap({ races, tracking, homeCC, onOpen }) {
   // Prvi prikaz: tvoja zemlja (ako ima trka), inače sve trke iz liste — dok korisnik ne pomeri mapu.
   const touched = useRef(false);
   useEffect(() => { if (!touched.current) fitAll(true); }, [geo.length, size.w, size.h, homeCC]); // eslint-disable-line react-hooks/exhaustive-deps
-  const zoomAt = useCallback((f, sx, sy) => {
+  const zoomAt = useCallback((f, sx, sy, soft) => {
     touched.current = true;
-    setV((o) => {
-      if (!o) return o;
-      const z = Math.max(MAP_ZMIN, Math.min(MAP_ZMAX, o.z * f));
-      const px = sx === undefined ? size.w / 2 : sx, py = sy === undefined ? size.h / 2 : sy;
-      const wx = o.cx + (px - size.w / 2) / o.z, wy = o.cy + (py - size.h / 2) / o.z;
-      return { z, cx: wx - (px - size.w / 2) / z, cy: wy - (py - size.h / 2) / z };
-    });
-  }, [size.w, size.h]);
+    const o = live.current || vr.current; if (!o) return;
+    const z = Math.max(MAP_ZMIN, Math.min(MAP_ZMAX, o.z * f));
+    const px = sx === undefined ? size.w / 2 : sx, py = sy === undefined ? size.h / 2 : sy;
+    const wx = o.cx + (px - size.w / 2) / o.z, wy = o.cy + (py - size.h / 2) / o.z;
+    const n = { z, cx: wx - (px - size.w / 2) / z, cy: wy - (py - size.h / 2) / z };
+    if (soft) { showLive(n); clearTimeout(commitT.current); commitT.current = setTimeout(commit, 180); }
+    else { live.current = null; setV(n); }
+  }, [size.w, size.h]); // eslint-disable-line react-hooks/exhaustive-deps
   // Prevlačenje jednim prstom, uvećanje sa dva (ili točkićem miša).
   const ptrs = useRef(new Map());
   const gest = useRef(null);
@@ -3390,7 +3406,7 @@ function RaceMap({ races, tracking, homeCC, onOpen }) {
     if (e.target.closest && e.target.closest(".map-ui")) return;
     ptrs.current.set(e.pointerId, local(e));
     const pts = [...ptrs.current.values()];
-    const o = vr.current;
+    const o = live.current || vr.current;
     touched.current = true;
     if (pts.length === 1) { moved.current = false; gest.current = { k: 1, p: pts[0], v: o }; }
     else if (pts.length === 2) { moved.current = true; for (const id of ptrs.current.keys()) { try { box.current.setPointerCapture(id); } catch {} } const [a, b] = pts; gest.current = { k: 2, d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], v: o }; }
@@ -3402,23 +3418,23 @@ function RaceMap({ races, tracking, homeCC, onOpen }) {
     if (g.k === 1 && pts.length === 1) {
       const dx = pts[0][0] - g.p[0], dy = pts[0][1] - g.p[1];
       if (!moved.current && Math.abs(dx) + Math.abs(dy) > 6) { moved.current = true; try { box.current.setPointerCapture(e.pointerId); } catch {} }
-      if (moved.current) setV({ ...g.v, cx: g.v.cx - dx / g.v.z, cy: g.v.cy - dy / g.v.z });
+      if (moved.current) showLive({ ...g.v, cx: g.v.cx - dx / g.v.z, cy: g.v.cy - dy / g.v.z });
     } else if (g.k === 2 && pts.length >= 2) {
       const [a, b] = pts; const d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
       const z = Math.max(MAP_ZMIN, Math.min(MAP_ZMAX, g.v.z * (d / g.d)));
       const wx = g.v.cx + (g.m[0] - size.w / 2) / g.v.z, wy = g.v.cy + (g.m[1] - size.h / 2) / g.v.z;
-      setV({ z, cx: wx - (m[0] - size.w / 2) / z, cy: wy - (m[1] - size.h / 2) / z });
+      showLive({ z, cx: wx - (m[0] - size.w / 2) / z, cy: wy - (m[1] - size.h / 2) / z });
     }
   };
   const onUp = (e) => {
     ptrs.current.delete(e.pointerId);
     const pts = [...ptrs.current.values()];
-    if (pts.length === 1) gest.current = { k: 1, p: pts[0], v: vr.current };
-    else if (!pts.length) gest.current = null;
+    if (pts.length === 1) gest.current = { k: 1, p: pts[0], v: live.current || vr.current };
+    else if (!pts.length) { gest.current = null; commit(); }
   };
   useEffect(() => {
     const el = box.current; if (!el) return;
-    const wh = (e) => { e.preventDefault(); const [x, y] = local(e); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, x, y); };
+    const wh = (e) => { e.preventDefault(); const [x, y] = local(e); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, x, y, true); };
     el.addEventListener("wheel", wh, { passive: false });
     return () => el.removeEventListener("wheel", wh);
   }, [zoomAt]);
@@ -3456,14 +3472,16 @@ function RaceMap({ races, tracking, homeCC, onOpen }) {
     if (c.n > 1 && c.spread > 2 && v.z < MAP_ZMAX) { setPick(null); setV({ cx: c.wx, cy: c.wy, z: Math.min(MAP_ZMAX, v.z * 2.6) }); return; }
     setPick(c.items.map((g) => g.r).sort((a, b) => a.date.localeCompare(b.date)));
   };
+  const lo = !v || v.z < 2.5; // svet i kontinenti: gruba mapa (brže crtanje)
   const vb = v ? `${(v.cx - size.w / 2 / v.z) * MAP_Q} ${(v.cy - size.h / 2 / v.z) * MAP_Q} ${(size.w / v.z) * MAP_Q} ${(size.h / v.z) * MAP_Q}` : "0 0 1 1";
   const fmtD = (d) => { const x = parseDate(d); return `${x.getDate()}. ${MONTHS[lang][x.getMonth()].slice(0, 3).toLowerCase()}`; };
   return (
     <div className="map-wrap" data-testid="race-map">
       <div className="map-box" ref={box} role="application" aria-label={t.mapAria} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+        <div className="map-layer" ref={layer}>
         <svg className="map-svg" width={size.w} height={size.h} viewBox={vb} preserveAspectRatio="none" aria-hidden="true">
-          <path d={MAP_LAND} className="map-land" />
-          <path d={MAP_BORDERS} className="map-border" />
+          <path d={lo ? MAP_LAND_LO : MAP_LAND} className="map-land" strokeWidth={v ? (1.1 * MAP_Q) / v.z : 1} />
+          <path d={lo ? MAP_BORDERS_LO : MAP_BORDERS} className="map-border" strokeWidth={v ? (0.8 * MAP_Q) / v.z : 1} />
         </svg>
         {clusters.map((c) => (
           <button key={c.k} type="button" className={`map-pin${c.n > 1 ? " map-many" : ""}${c.mine ? " map-mine" : ""}`}
@@ -3475,6 +3493,7 @@ function RaceMap({ races, tracking, homeCC, onOpen }) {
         {v && v.z > 9 && clusters.filter((c) => c.city).map((c) => (
           <span key={"l" + c.k} className="map-lbl" style={{ left: c.sx, top: c.sy + (c.n > 1 ? Math.min(54, 30 + Math.log2(c.n) * 5) / 2 : 11) + 4 }}>{c.city.split(",")[0]}</span>
         ))}
+        </div>
         <div className="map-ui">
           <button type="button" className="map-btn" onClick={() => zoomAt(1.6)} aria-label={t.mapZoomIn} data-testid="map-in">+</button>
           <button type="button" className="map-btn" onClick={() => zoomAt(1 / 1.6)} aria-label={t.mapZoomOut} data-testid="map-out">−</button>
@@ -3635,7 +3654,7 @@ const distMatch = (r, k) => {
 function DistChips({ value, onChange }) {
   const t = useT();
   return (
-    <div className="dist-chips" role="group" aria-label={t.distAria} data-testid="dist-chips">
+    <div className="dist-chips" role="group" aria-label={t.fDist} data-testid="dist-chips">
       {DIST_KEYS.map((k) => (
         <button key={k} type="button" className={`chip${value === k ? " chip-on" : ""}`} aria-pressed={value === k} onClick={() => onChange(k)} data-testid={`dist-${k}`}>{distLbl(t, k)}</button>
       ))}
@@ -4826,6 +4845,11 @@ function FilterSheet({ f, count, countryChips, monthOptions, onReset, onClose })
           </div>
 
           <div className="fld">
+            <span className="lab">{t.fDist}</span>
+            <DistChips value={f.dist} onChange={f.setDist} />
+          </div>
+
+          <div className="fld">
             <span className="lab">{t.showLbl}</span>
             <div className="toggles">
               {[[f.mine, f.setMine, t.mine, "f-mine"], [f.interested, f.setInterested, t.interested, "f-interested"], [f.showPast, f.setShowPast, t.past, "f-past"]].map(([on, set, label, id]) => (
@@ -5590,7 +5614,7 @@ export default function App() {
     q.trim() !== "" || type !== "all" || dist !== "all" || country !== "all" || month !== "all" || mine || interested || showPast || sort !== "date";
 
   const chipCount =
-    (type !== "all" ? 1 : 0) + (country !== "all" ? 1 : 0) + (month !== "all" ? 1 : 0) +
+    (type !== "all" ? 1 : 0) + (dist !== "all" ? 1 : 0) + (country !== "all" ? 1 : 0) + (month !== "all" ? 1 : 0) +
     (mine ? 1 : 0) + (interested ? 1 : 0) + (showPast ? 1 : 0) + (sort !== "date" ? 1 : 0);
 
   const resetFilters = useCallback(() => {
@@ -5762,7 +5786,7 @@ export default function App() {
                 </button>
               )}
             </div>
-            <div className="tb-row2"><ViewToggle value={view} onChange={setView} /><DistChips value={dist} onChange={setDist} /></div>
+            <div className="tb-row2"><ViewToggle value={view} onChange={setView} /></div>
           </div>
 
           <main className="main">
@@ -5924,7 +5948,7 @@ export default function App() {
       )}
       {showFilters && (
         <FilterSheet
-          f={{ country, setCountry, month, setMonth, type, setType, mine, setMine, interested, setInterested, showPast, setShowPast, sort, setSort }}
+          f={{ country, setCountry, month, setMonth, type, setType, dist, setDist, mine, setMine, interested, setInterested, showPast, setShowPast, sort, setSort }}
           count={visible.length}
           countryChips={countryChips}
           monthOptions={monthOptions}
@@ -6499,8 +6523,9 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .map-wrap { margin: 4px 0 12px; }
 .map-box { position: relative; height: min(62vh, 560px); min-height: 340px; border-radius: 16px; overflow: hidden; background: #0f1821; border: 1px solid var(--contour); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
 .map-svg { position: absolute; inset: 0; display: block; }
-.map-land { fill: #1d2b39; stroke: #33495e; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-.map-border { fill: none; stroke: #3d566d; stroke-width: 0.8; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.map-layer { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
+.map-land { fill: #1d2b39; stroke: #33495e; }
+.map-border { fill: none; stroke: #3d566d; }
 .map-pin { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid #0f1821; background: var(--teal); color: #08201c; font: 800 13px/1 var(--mono, monospace); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 0 0 5px rgba(70,182,166,.22); }
 .map-pin.map-many { font-size: 14px; }
 .map-pin.map-mine { background: var(--ochre); color: #1d1405; box-shadow: 0 0 0 5px rgba(224,166,60,.25); }
@@ -6542,7 +6567,8 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .plan-tip { font-size: 13.5px; color: var(--snow); margin: 10px 0 0; }
 .plan-lv { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
 .plan-foot { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
-.dist-chips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: none; }
+.dist-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 0; }
+.sheet-body .dist-chips .chip { padding: 9px 14px; font-size: 14px; }
 .dist-chips::-webkit-scrollbar { display: none; }
 .dist-chips .chip { flex: none; }
 .pack-card { margin: 16px 0 4px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(224,166,60,.5); background: var(--panel); }
