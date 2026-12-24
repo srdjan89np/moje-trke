@@ -4230,8 +4230,6 @@ function WhatsNew({ onGuide, onStats, onFeedback, onChal, onMap, onPlan, onClose
       ico: <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5z" /><path d="M9 4v13.5M15 6.5V20" /></g> },
     { h: t.newPlanH, p: t.newPlanP, btn: t.newPlanBtn, go: onPlan, id: "new-plan",
       ico: <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"><path d="M4 20V14M9 20V10M14 20V12M19 20V6" /><path d="M3 20h18" /></g> },
-    { h: t.newShareChalH, p: t.newShareChalP, btn: t.newShareChalBtn, go: onChal, id: "new-chal-img",
-      ico: <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M7 15l3-3 3 3 2-2 3 3" /><circle cx="9" cy="9" r="1.6" /></g> },
     { h: t.newAchH, p: t.newAchP, btn: t.newAchBtn, go: onChal, id: "new-ach",
       ico: <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="9" r="6" /><path d="M8.5 14l-1.5 7 5-2.5 5 2.5-1.5-7M12 6.5v5M10 8.5h4" /></g> },
     { h: t.newChalH, p: t.newChalP, btn: t.newChalBtn, go: onChal, id: "new-chal",
@@ -6516,6 +6514,25 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .ach-acts-1 { grid-template-columns: 1fr; }
 .ach-next { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--contour); font-size: 12.5px; color: var(--muted); text-align: left; position: relative; line-height: 1.4; }
 .ach-next b { color: var(--snow); }
+.hc-btns .btn { white-space: nowrap; min-width: 0; }
+@media (max-width: 360px) {
+  .hc-btns { gap: 8px; }
+  .hc-btns .btn { padding-left: 10px; padding-right: 10px; font-size: 14.5px; }
+  .ach-grid { gap: 16px 4px; }
+  .ach-med { width: 56px; height: 56px; }
+  .ach-med b { font-size: 19px; }
+  .ach-n { font-size: 10.5px; letter-spacing: -.1px; }
+  .plan-card .plan-lv .chip { padding: 8px 10px; font-size: 13px; }
+  .plan-card .plan-lv { gap: 6px; }
+  .plan-card.plan-card { padding: 16px 14px; }
+  .plan-card .plan-bars { gap: 3px; }
+  .plan-card .plan-nums b { font-size: 25px; }
+  .pack-card.pack-card { padding: 14px 13px; }
+  .pack-add .btn { padding-left: 12px; padding-right: 12px; }
+  .map-wrap .map-box { min-height: 300px; }
+  .cs-row { grid-template-columns: 64px 1fr auto; }
+  .nf-row { grid-template-columns: 70px 1fr; }
+}
 .tb-row2 { display: flex; align-items: center; gap: 8px; }
 .tb-row2 .dist-chips { flex: 1; min-width: 0; }
 .view-tg { display: flex; gap: 6px; padding: 8px 0 2px; flex: none; }
@@ -6542,13 +6559,13 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .map-row-d { font-family: var(--mono); font-size: 12px; color: var(--ochre); width: 58px; flex: none; }
 .map-row-n { flex: 1; min-width: 0; font-weight: 700; font-size: 14.5px; }
 .map-row-n small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
-.plan-card { margin: 16px 0 4px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(70,182,166,.45); background: var(--panel); }
+.plan-card { margin: 18px 0 6px; padding: 18px 18px; border-radius: 14px; border: 1px solid rgba(70,182,166,.45); background: var(--panel); }
 .plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .plan-l { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ochre); margin: 0; }
 .plan-l2 { color: #7fdacd; }
 .plan-n { font-size: 12px; color: var(--muted); }
-.plan-sub { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
-.plan-bars { display: flex; align-items: flex-end; gap: 4px; height: 120px; margin-top: 14px; }
+.plan-sub { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; line-height: 1.45; }
+.plan-bars { display: flex; align-items: flex-end; gap: 5px; height: 120px; margin-top: 22px; }
 .plan-col { flex: 1; position: relative; height: 100%; }
 .plan-p, .plan-a { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 4px; }
 .plan-p { border: 1px dashed #4a6378; }
@@ -6556,17 +6573,18 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .plan-race .plan-p { border: 1px solid var(--ochre); background: rgba(224,166,60,.18); }
 .plan-a { background: var(--ochre); }
 .plan-a.ok { background: var(--teal); }
-.plan-ax { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 6px; }
-.plan-now { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--contour); }
-.plan-nums { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; }
+.plan-ax { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 10px; }
+.plan-now { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--contour); }
+.plan-nums { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; }
 .plan-nums b { font-size: 28px; font-weight: 800; color: var(--snow); }
 .plan-nums small { font-size: 15px; color: var(--muted); font-weight: 600; }
 .plan-left { color: #7fdacd; font-weight: 700; font-size: 14px; }
-.plan-prog { height: 8px; background: var(--contour); border-radius: 8px; margin-top: 8px; overflow: hidden; }
+.plan-prog { height: 8px; background: var(--contour); border-radius: 8px; margin-top: 12px; overflow: hidden; }
 .plan-prog i { display: block; height: 100%; background: linear-gradient(90deg, #46B6A6, var(--ochre)); }
-.plan-tip { font-size: 13.5px; color: var(--snow); margin: 10px 0 0; }
-.plan-lv { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
-.plan-foot { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.plan-tip { font-size: 13.5px; color: var(--snow); margin: 14px 0 0; line-height: 1.45; }
+.plan-lv { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--contour); display: flex; flex-wrap: wrap; gap: 8px; }
+.plan-lv .chip { padding: 9px 14px; font-size: 13.5px; }
+.plan-foot { font-size: 12px; color: var(--muted); margin: 12px 0 0; line-height: 1.45; }
 .dist-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 0; }
 .sheet-body .dist-chips .chip { padding: 9px 14px; font-size: 14px; }
 .dist-chips::-webkit-scrollbar { display: none; }
