@@ -211,6 +211,12 @@ const STR = {
     pkH: "Spisak za trku", pkItems: ["Startni broj i čip", "Patike i čarape za trku", "Majica i šorts", "Gelovi i voda", "Sat i telefon napunjeni", "Vazelin i flasteri", "Odeća za posle trke"], pkAdd: "Dodaj stavku", pkAddPh: "npr. kapa", pkDone: (a, b) => `${a} / ${b} spakovano`, pkDel: "Ukloni stavku",
     remCheck: "Proveri spisak za trku.",
     nfH: "Javi mi za nove trke", nfP: (c) => `Jednom nedeljno, za nove trke u zemlji: ${c}.`, nfType: "Tip", nfDist: "Distanca", nfAny: "Sve", nfTitle: (n) => n === 1 ? "Nova trka po tvojoj meri" : `${n} ${srPl(n, "nova trka", "nove trke", "novih trka")} po tvojoj meri`,
+    vList: "Lista", vMap: "Mapa", mapAria: "Mapa trka", mapZoomIn: "Uvećaj", mapZoomOut: "Umanji", mapHome: "Prikaži sve trke na mapi", mapHint: "Dodirni krug da uvećaš ili vidiš trke.", mapNoGeo: (n) => `${n} ${srPl(n, "trka nije", "trke nisu", "trka nije")} na mapi (nepoznato mesto).`, mapArea: (n) => `${n} ${srPl(n, "trka", "trke", "trka")} na ovom mestu`, mapClose: "Zatvori spisak", mapEmpty: "Nema trka za ove filtere.",
+    plH: "Plan do trke", plWeeks: (n) => n === 1 ? "još 1 nedelja" : `još ${n} ${srPl(n, "nedelja", "nedelje", "nedelja")}`, plSrc: "Nedeljni kilometri: plan (okvir) i pretrčano iz Health Connect-a", plSrcNo: "Okvirni nedeljni kilometri do trke", plNow: "Ova nedelja", plLeft: (k) => `još ${k} km`, plDone: "Nedeljni plan je ispunjen", plLong: (k) => `Najduže trčanje ove nedelje: oko ${k} km`, plRaceWk: "Nedelja trke — lagano, odmor pred start.", plLevel: "Nivo plana", plLv: { beg: "Početni", mid: "Srednji", adv: "Napredni" }, plNoHc: "Poveži Health Connect u Profilu i pretrčani kilometri se upisuju sami.", plNote: "Okvirni plan — prilagodi ga sebi; nije savet trenera.", plStart: "sada", plRace: (d) => `trka ${d}`, plTaper: "smanjenje pred trku",
+    chalShareBtn: "Podeli kao sliku", chalShareQ: "Ko istrči više kilometara?", chalShareRaceQ: "Ko je brži na trci?", chalShareText: "Izazov u aplikaciji Moje trke", chalShareLeft: (n) => n === 0 ? "poslednji dan" : `još ${n} ${srPl(n, "dan", "dana", "dana")}`,
+    newMapH: "Mapa trka", newMapP: "U Trkama izaberi „Mapa” i vidi gde su trke — od Srbije do Tokija. Filteri važe i na mapi.", newMapBtn: "Otvori mapu",
+    newPlanH: "Plan do trke", newPlanP: "Za trku na koju si prijavljen: okvirni nedeljni kilometri do starta, a sa Health Connect-om i koliko si pretrčao.", newPlanBtn: "Pronađi trku",
+    newShareChalH: "Izazov kao slika", newShareChalP: "Rang lista izazova kao slika za Instagram, Facebook ili WhatsApp — Profil › Dostignuća › Izazovi.", newShareChalBtn: "Moji izazovi",
     achTab: "Dostignuća", profTab: "Profil", achH: "Dostignuća", achP: "Značke se otključavaju same kad upišeš rezultat.", achLv: "Nivoi",
     achN: { first: "Prvi start", k5: "Petica", k10: "Desetka", half: "Polumaratonac", full: "Maratonac", ultra: "Ultra", goat: "Planinska koza", trav: "Putnik", both: "Asfalt i trail", pb: "Novi rekord", chal: "Pobednik izazova", plan: "Planer", km: "Kilometri u sezoni", races: "Broj trka", gain: "Uspon ukupno" },
     achD: { first: "Upiši rezultat svoje prve trke.", k5: "Istrči trku od 5 km ili dužu.", k10: "Istrči trku od 10 km ili dužu.", half: "Istrči polumaraton (21,1 km).", full: "Istrči maraton (42,2 km).", ultra: "Istrči trku dužu od maratona.", goat: "Istrči trail trku sa usponom od 1000 m ili više.", trav: "Istrči trke u 3 različite zemlje.", both: "Istrči i asfaltnu i trail trku.", pb: "Obori svoj lični rekord na nekoj deonici.", chal: "Pobedi u izazovu prijatelja.", plan: "Označi 5 trka kao Prijavljen.", km: "Kilometri sa upisanih trka u ovoj godini.", races: "Sve trke sa upisanim rezultatom.", gain: "Ukupan uspon sa upisanih trka." },
@@ -240,7 +246,7 @@ const STR = {
     kmByMonth: "Kilometri po mesecima", kmByYear: "Kilometri po godinama",
     prsH: "Lični rekordi", finishedH: (n) => `Istrčane trke (${n})`,
     statsEmpty: "Kad upišeš rezultat trke, ovde vidiš kilometre, uspon, lične rekorde i istoriju trka.",
-    newH: "Šta je novo", newSub: "Dostignuća i grupni izazovi", newBadge: "Novo",
+    newH: "Šta je novo", newSub: "Mapa trka i plan do trke", newBadge: "Novo",
     newAchH: "Dostignuća", newAchP: "Značke za prvu trku, polumaraton, maraton, trke u više zemalja i nivoi za kilometre i uspon. Otključavaju se same kad upišeš rezultat — Profil › Dostignuća.", newAchBtn: "Pogledaj dostignuća",
     newChalH: "Grupni izazovi", newChalP: "Izazovi celu ekipu — do 10 prijatelja u jednom izazovu, sa rang listom: ko istrči više kilometara do roka ili je najbrži na istoj trci. Napredak se osvežava sam za sve.", newChalBtn: "Napravi izazov",
     newGuideH: "Uputstvo", newGuideP: "Kratak uvod kroz aplikaciju: kako da pronađeš trku, označiš je i upišeš rezultat.", newGuideBtn: "Otvori uputstvo",
@@ -447,6 +453,12 @@ const STR = {
     pkH: "Race checklist", pkItems: ["Race number and chip", "Racing shoes and socks", "Top and shorts", "Gels and water", "Watch and phone charged", "Anti-chafe and plasters", "Clothes for after"], pkAdd: "Add item", pkAddPh: "e.g. cap", pkDone: (a, b) => `${a} / ${b} packed`, pkDel: "Remove item",
     remCheck: "Check your race checklist.",
     nfH: "Tell me about new races", nfP: (c) => `Once a week, for new races in ${c}.`, nfType: "Type", nfDist: "Distance", nfAny: "All", nfTitle: (n) => n === 1 ? "A new race for you" : `${n} new races for you`,
+    vList: "List", vMap: "Map", mapAria: "Race map", mapZoomIn: "Zoom in", mapZoomOut: "Zoom out", mapHome: "Show all races on the map", mapHint: "Tap a circle to zoom in or see the races.", mapNoGeo: (n) => `${n} ${n === 1 ? "race is" : "races are"} not on the map (unknown place).`, mapArea: (n) => `${n} ${n === 1 ? "race" : "races"} here`, mapClose: "Close list", mapEmpty: "No races for these filters.",
+    plH: "Plan to race day", plWeeks: (n) => n === 1 ? "1 week to go" : `${n} weeks to go`, plSrc: "Weekly kilometres: plan (outline) and run from Health Connect", plSrcNo: "Rough weekly kilometres to race day", plNow: "This week", plLeft: (k) => `${k} km to go`, plDone: "Weekly plan done", plLong: (k) => `Longest run this week: about ${k} km`, plRaceWk: "Race week — keep it easy and rest before the start.", plLevel: "Plan level", plLv: { beg: "Beginner", mid: "Intermediate", adv: "Advanced" }, plNoHc: "Connect Health Connect in Profile and your kilometres fill in by themselves.", plNote: "A rough plan — adjust it to you; not coaching advice.", plStart: "now", plRace: (d) => `race ${d}`, plTaper: "taper",
+    chalShareBtn: "Share as image", chalShareQ: "Who runs more kilometres?", chalShareRaceQ: "Who's faster at the race?", chalShareText: "A challenge in Moje trke", chalShareLeft: (n) => n === 0 ? "last day" : `${n} ${n === 1 ? "day" : "days"} left`,
+    newMapH: "Race map", newMapP: "In Races choose “Map” and see where the races are — from London to Tokyo. Filters work on the map too.", newMapBtn: "Open the map",
+    newPlanH: "Plan to race day", newPlanP: "For a race you're registered for: rough weekly kilometres to the start and, with Health Connect, how much you've run.", newPlanBtn: "Find a race",
+    newShareChalH: "Challenge as an image", newShareChalP: "Your challenge leaderboard as an image for Instagram, Facebook or WhatsApp — Profile › Achievements › Challenges.", newShareChalBtn: "My challenges",
     achTab: "Achievements", profTab: "Profile", achH: "Achievements", achP: "Badges unlock by themselves when you log a result.", achLv: "Levels",
     achN: { first: "First start", k5: "5K", k10: "10K", half: "Half marathoner", full: "Marathoner", ultra: "Ultra", goat: "Mountain goat", trav: "Traveller", both: "Road and trail", pb: "New PB", chal: "Challenge winner", plan: "Planner", km: "Season kilometres", races: "Races", gain: "Total climb" },
     achD: { first: "Log the result of your first race.", k5: "Run a race of 5 km or longer.", k10: "Run a race of 10 km or longer.", half: "Run a half marathon (21.1 km).", full: "Run a marathon (42.2 km).", ultra: "Run a race longer than a marathon.", goat: "Run a trail race with 1000 m or more of climbing.", trav: "Run races in 3 different countries.", both: "Run both a road race and a trail race.", pb: "Beat your personal best at a distance.", chal: "Win a challenge against a friend.", plan: "Mark 5 races as Entered.", km: "Kilometres from races logged this year.", races: "All races with a logged result.", gain: "Total climbing from logged races." },
@@ -476,7 +488,7 @@ const STR = {
     kmByMonth: "Kilometres by month", kmByYear: "Kilometres by year",
     prsH: "Personal bests", finishedH: (n) => `Finished races (${n})`,
     statsEmpty: "Log a race result and you'll see your kilometres, climbing, personal bests and race history here.",
-    newH: "What's new", newSub: "Achievements and group challenges", newBadge: "New",
+    newH: "What's new", newSub: "Race map and plan to race day", newBadge: "New",
     newAchH: "Achievements", newAchP: "Badges for your first race, half marathon, marathon, races in several countries, plus levels for kilometres and climbing. They unlock by themselves when you log a result — Profile › Achievements.", newAchBtn: "See achievements",
     newChalH: "Group challenges", newChalP: "Challenge your whole crew — up to 10 friends in one challenge, with a leaderboard: who runs the most kilometres by a deadline, or who's fastest at the same race. Progress updates by itself for everyone.", newChalBtn: "Create a challenge",
     newGuideH: "Guide", newGuideP: "A short tour of the app: how to find a race, mark it and log your result.", newGuideBtn: "Open the guide",
@@ -1324,6 +1336,7 @@ function RaceDetail({ race, entry, tracking, onSet, onLeg, onClear, onEdit, onLo
 
           <WeatherCard race={race} />
           {status === "registered" && away >= 0 && away <= 3 && <PackList race={race} />}
+          {status === "registered" && away >= 4 && away <= 182 && <TrainPlan race={race} entry={entry} />}
 
           <section className="det-sec">
             <h3 className="det-h">{t.legsH}</h3>
@@ -2192,7 +2205,7 @@ function useChallenges(acct, races, tracking) {
   return { list, uid, create, join, refresh, remove, wins };
 }
 
-function ChallengeCard({ c, uid, compact, chal, onToast }) {
+function ChallengeCard({ c, uid, compact, chal, onToast, onShare }) {
   const t = useT();
   const [sure, setSure] = useState(false);
   const lang = useLang();
@@ -2237,6 +2250,9 @@ function ChallengeCard({ c, uid, compact, chal, onToast }) {
       {all && compact && !over && (players.find((p) => p.mine) || {}).hc !== 1 && <p className="chal-crew chal-hc-hint" data-testid="chal-hc-hint">{t.chalHcHint}</p>}
       {compact && onToast && (
         <div className="chal-acts">
+          {onShare && fr && (
+            <button type="button" className="btn btn-outline btn-sm" onClick={() => onShare(chalShareCard(c, uid, t, lang))} data-testid="chal-share">{t.chalShareBtn}</button>
+          )}
           {!over && players.length < CHAL_MAX && (
             <button type="button" className="btn btn-outline btn-sm" onClick={async () => onToast((await copyCode(c.code)) ? "toastChalCopied" : "errShare")} data-testid="chal-copy">{t.chalCopy}</button>
           )}
@@ -2282,7 +2298,7 @@ function ChallengeZone({ acct, chal, races, tracking, onSignIn, onToast, onShare
         <p className="dz-p">{t.chalP}</p>
         {chal.wins > 0 && <p className="sup-count">{t.chalWins(chal.wins)}</p>}
       </div>
-      {chal.list.length > 0 && <div className="chal-list">{chal.list.map((c) => <ChalSafe key={c.code}><ChallengeCard c={c} uid={chal.uid} compact chal={chal} onToast={onToast} /></ChalSafe>)}</div>}
+      {chal.list.length > 0 && <div className="chal-list">{chal.list.map((c) => <ChalSafe key={c.code}><ChallengeCard c={c} uid={chal.uid} compact chal={chal} onToast={onToast} onShare={onShare} /></ChalSafe>)}</div>}
       <div className="bz-actions">
         <button type="button" className="btn btn-primary" onClick={() => setMk(true)} data-testid="chal-new">{t.chalNew}</button>
         <button type="button" className="btn btn-outline" onClick={() => setJn(true)} data-testid="chal-join">{t.chalHaveCode}</button>
@@ -3312,6 +3328,298 @@ function HomeAchCard({ ach, onOpen }) {
 }
 
 
+/* ------------------------------- Mapa trka ------------------------------- */
+// Sopstvena mapa bez servera sa pločicama: obrisi kopna iz data/mapa.js (Mercator) i krugovi
+// sa brojem trka. Trke su grupisane po mreži od ~56 px na ekranu, pa se pri uvećanju razdvajaju.
+const VIEW_KEY = "trke-prikaz-1";
+const mercX = (lon) => ((lon + 180) / 360) * MAP_S;
+const mercY = (lat) => { const l = Math.max(-80, Math.min(84, lat)); return ((1 - Math.log(Math.tan(Math.PI / 4 + (l * Math.PI) / 360)) / Math.PI) / 2) * MAP_S; };
+const hasGeo = (r) => Array.isArray(r.geo) && r.geo.length === 2 && isFinite(r.geo[0]) && isFinite(r.geo[1]) && Math.abs(r.geo[0]) <= 90 && Math.abs(r.geo[1]) <= 180;
+const MAP_ZMIN = 0.25, MAP_ZMAX = 220;
+function mapFit(pts, w, h) {
+  if (!pts.length) return { cx: mercX(15), cy: mercY(48), z: Math.max(MAP_ZMIN, w / 90) };
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const [x, y] of pts) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const pad = 1.25, dw = Math.max(x1 - x0, 1.2), dh = Math.max(y1 - y0, 1.2);
+  const z = Math.max(MAP_ZMIN, Math.min(MAP_ZMAX / 4, Math.min(w / (dw * pad), h / (dh * pad))));
+  return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, z };
+}
+function RaceMap({ races, tracking, homeCC, onOpen }) {
+  const t = useT();
+  const lang = useLang();
+  const box = useRef(null);
+  const [size, setSize] = useState({ w: 360, h: 460 });
+  const [v, setV] = useState(null);
+  const [pick, setPick] = useState(null);
+  const vr = useRef(v); vr.current = v;
+  const geo = useMemo(() => races.filter(hasGeo).map((r) => ({ r, x: mercX(r.geo[1]), y: mercY(r.geo[0]) })), [races]);
+  const noGeo = races.length - geo.length;
+  useEffect(() => { setPick(null); }, [geo]);
+  useEffect(() => {
+    const el = box.current; if (!el) return;
+    const upd = () => setSize({ w: el.clientWidth || 360, h: el.clientHeight || 460 });
+    upd();
+    let ro = null;
+    if (typeof ResizeObserver !== "undefined") { ro = new ResizeObserver(upd); ro.observe(el); } else window.addEventListener("resize", upd);
+    return () => { if (ro) ro.disconnect(); else window.removeEventListener("resize", upd); };
+  }, []);
+  const fitAll = useCallback((pref) => {
+    const home = pref ? geo.filter((g) => countryOf(g.r) === homeCC) : [];
+    const src = home.length >= 3 ? home : geo;
+    setV(mapFit(src.map((g) => [g.x, g.y]), size.w, size.h)); setPick(null);
+  }, [geo, homeCC, size.w, size.h]);
+  // Prvi prikaz: tvoja zemlja (ako ima trka), inače sve trke iz liste — dok korisnik ne pomeri mapu.
+  const touched = useRef(false);
+  useEffect(() => { if (!touched.current) fitAll(true); }, [geo.length, size.w, size.h, homeCC]); // eslint-disable-line react-hooks/exhaustive-deps
+  const zoomAt = useCallback((f, sx, sy) => {
+    touched.current = true;
+    setV((o) => {
+      if (!o) return o;
+      const z = Math.max(MAP_ZMIN, Math.min(MAP_ZMAX, o.z * f));
+      const px = sx === undefined ? size.w / 2 : sx, py = sy === undefined ? size.h / 2 : sy;
+      const wx = o.cx + (px - size.w / 2) / o.z, wy = o.cy + (py - size.h / 2) / o.z;
+      return { z, cx: wx - (px - size.w / 2) / z, cy: wy - (py - size.h / 2) / z };
+    });
+  }, [size.w, size.h]);
+  // Prevlačenje jednim prstom, uvećanje sa dva (ili točkićem miša).
+  const ptrs = useRef(new Map());
+  const gest = useRef(null);
+  const moved = useRef(false);
+  const local = (e) => { const b = box.current.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  const onDown = (e) => {
+    if (e.target.closest && e.target.closest(".map-ui")) return;
+    ptrs.current.set(e.pointerId, local(e));
+    const pts = [...ptrs.current.values()];
+    const o = vr.current;
+    touched.current = true;
+    if (pts.length === 1) { moved.current = false; gest.current = { k: 1, p: pts[0], v: o }; }
+    else if (pts.length === 2) { moved.current = true; for (const id of ptrs.current.keys()) { try { box.current.setPointerCapture(id); } catch {} } const [a, b] = pts; gest.current = { k: 2, d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], v: o }; }
+  };
+  const onMove = (e) => {
+    if (!ptrs.current.has(e.pointerId) || !gest.current) return;
+    ptrs.current.set(e.pointerId, local(e));
+    const g = gest.current, pts = [...ptrs.current.values()];
+    if (g.k === 1 && pts.length === 1) {
+      const dx = pts[0][0] - g.p[0], dy = pts[0][1] - g.p[1];
+      if (!moved.current && Math.abs(dx) + Math.abs(dy) > 6) { moved.current = true; try { box.current.setPointerCapture(e.pointerId); } catch {} }
+      if (moved.current) setV({ ...g.v, cx: g.v.cx - dx / g.v.z, cy: g.v.cy - dy / g.v.z });
+    } else if (g.k === 2 && pts.length >= 2) {
+      const [a, b] = pts; const d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const z = Math.max(MAP_ZMIN, Math.min(MAP_ZMAX, g.v.z * (d / g.d)));
+      const wx = g.v.cx + (g.m[0] - size.w / 2) / g.v.z, wy = g.v.cy + (g.m[1] - size.h / 2) / g.v.z;
+      setV({ z, cx: wx - (m[0] - size.w / 2) / z, cy: wy - (m[1] - size.h / 2) / z });
+    }
+  };
+  const onUp = (e) => {
+    ptrs.current.delete(e.pointerId);
+    const pts = [...ptrs.current.values()];
+    if (pts.length === 1) gest.current = { k: 1, p: pts[0], v: vr.current };
+    else if (!pts.length) gest.current = null;
+  };
+  useEffect(() => {
+    const el = box.current; if (!el) return;
+    const wh = (e) => { e.preventDefault(); const [x, y] = local(e); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, x, y); };
+    el.addEventListener("wheel", wh, { passive: false });
+    return () => el.removeEventListener("wheel", wh);
+  }, [zoomAt]);
+  // Grupisanje po mreži na ekranu.
+  const clusters = useMemo(() => {
+    if (!v) return [];
+    const C = 56, out = new Map();
+    for (const g of geo) {
+      const sx = (g.x - v.cx) * v.z + size.w / 2, sy = (g.y - v.cy) * v.z + size.h / 2;
+      if (sx < -C || sy < -C || sx > size.w + C || sy > size.h + C) continue;
+      const k = Math.floor(sx / C) + ":" + Math.floor(sy / C);
+      let c = out.get(k); if (!c) { c = { k, sx: 0, sy: 0, wx: 0, wy: 0, items: [] }; out.set(k, c); }
+      c.sx += sx; c.sy += sy; c.wx += g.x; c.wy += g.y; c.items.push(g);
+    }
+    // Susedni krugovi koji bi se preklopili spajaju se u jedan (veći prvo).
+    const rad = (n) => (n > 1 ? Math.min(54, 30 + Math.log2(n) * 5) / 2 : 11);
+    const kept = [];
+    for (const c of [...out.values()].sort((a, b) => b.items.length - a.items.length)) {
+      const n = c.items.length, x = c.sx / n, y = c.sy / n;
+      const hit = kept.find((k) => Math.hypot(k.x - x, k.y - y) < (rad(k.c.items.length) + rad(n)) * 0.95);
+      if (hit) { hit.c.sx += c.sx; hit.c.sy += c.sy; hit.c.wx += c.wx; hit.c.wy += c.wy; hit.c.items.push(...c.items); const m = hit.c.items.length; hit.x = hit.c.sx / m; hit.y = hit.c.sy / m; }
+      else kept.push({ c, x, y });
+    }
+    return kept.map(({ c }) => {
+      const n = c.items.length;
+      const xs = c.items.map((g) => g.x), ys = c.items.map((g) => g.y);
+      const spread = (Math.max(...xs) - Math.min(...xs) + Math.max(...ys) - Math.min(...ys)) * v.z;
+      const city = c.items.every((g) => g.r.city === c.items[0].r.city) ? c.items[0].r.city : null;
+      return { ...c, sx: c.sx / n, sy: c.sy / n, wx: c.wx / n, wy: c.wy / n, n, spread, city, mine: c.items.some((g) => tracking[g.r.id]) };
+    });
+  }, [geo, v, size.w, size.h, tracking]);
+  const tapCluster = (c) => {
+    if (moved.current) return;
+    touched.current = true;
+    if (c.n > 1 && c.spread > 2 && v.z < MAP_ZMAX) { setPick(null); setV({ cx: c.wx, cy: c.wy, z: Math.min(MAP_ZMAX, v.z * 2.6) }); return; }
+    setPick(c.items.map((g) => g.r).sort((a, b) => a.date.localeCompare(b.date)));
+  };
+  const vb = v ? `${(v.cx - size.w / 2 / v.z) * MAP_Q} ${(v.cy - size.h / 2 / v.z) * MAP_Q} ${(size.w / v.z) * MAP_Q} ${(size.h / v.z) * MAP_Q}` : "0 0 1 1";
+  const fmtD = (d) => { const x = parseDate(d); return `${x.getDate()}. ${MONTHS[lang][x.getMonth()].slice(0, 3).toLowerCase()}`; };
+  return (
+    <div className="map-wrap" data-testid="race-map">
+      <div className="map-box" ref={box} role="application" aria-label={t.mapAria} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+        <svg className="map-svg" width={size.w} height={size.h} viewBox={vb} preserveAspectRatio="none" aria-hidden="true">
+          <path d={MAP_LAND} className="map-land" />
+          <path d={MAP_BORDERS} className="map-border" />
+        </svg>
+        {clusters.map((c) => (
+          <button key={c.k} type="button" className={`map-pin${c.n > 1 ? " map-many" : ""}${c.mine ? " map-mine" : ""}`}
+            style={{ left: c.sx, top: c.sy, width: c.n > 1 ? Math.min(54, 30 + Math.log2(c.n) * 5) : 22, height: c.n > 1 ? Math.min(54, 30 + Math.log2(c.n) * 5) : 22 }}
+            onClick={() => tapCluster(c)} aria-label={c.n > 1 ? t.mapArea(c.n) : c.items[0].r.name} data-testid="map-pin">
+            {c.n > 1 ? c.n : ""}
+          </button>
+        ))}
+        {v && v.z > 9 && clusters.filter((c) => c.city).map((c) => (
+          <span key={"l" + c.k} className="map-lbl" style={{ left: c.sx, top: c.sy + (c.n > 1 ? Math.min(54, 30 + Math.log2(c.n) * 5) / 2 : 11) + 4 }}>{c.city.split(",")[0]}</span>
+        ))}
+        <div className="map-ui">
+          <button type="button" className="map-btn" onClick={() => zoomAt(1.6)} aria-label={t.mapZoomIn} data-testid="map-in">+</button>
+          <button type="button" className="map-btn" onClick={() => zoomAt(1 / 1.6)} aria-label={t.mapZoomOut} data-testid="map-out">−</button>
+          <button type="button" className="map-btn" onClick={() => { touched.current = true; fitAll(false); }} aria-label={t.mapHome} title={t.mapHome} data-testid="map-home">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
+          </button>
+        </div>
+        {!geo.length && <div className="map-empty">{t.mapEmpty}</div>}
+      {pick && (
+        <div className="map-list map-ui" data-testid="map-list" onPointerDown={(e) => e.stopPropagation()}>
+          <div className="map-list-h"><span className="mono-l">{t.mapArea(pick.length)}</span><button type="button" className="icon-btn" onClick={() => setPick(null)} aria-label={t.mapClose}>×</button></div>
+          {pick.slice(0, 40).map((r) => (
+            <button key={r.id} type="button" className="map-row" onClick={() => onOpen(r.id)} data-testid={`map-row-${r.id}`}>
+              <span className="map-row-d">{fmtD(r.date)}</span>
+              <span className="map-row-n">{r.name}<small>{flagOf(countryOf(r))} {r.city}</small></span>
+              <span aria-hidden="true">›</span>
+            </button>
+          ))}
+        </div>
+      )}
+      </div>
+      <p className="map-hint">{t.mapHint}{noGeo > 0 ? " " + t.mapNoGeo(noGeo) : ""}</p>
+    </div>
+  );
+}
+function ViewToggle({ value, onChange }) {
+  const t = useT();
+  return (
+    <div className="view-tg" role="group" data-testid="view-toggle">
+      <button type="button" className={`chip${value === "list" ? " chip-on" : ""}`} aria-pressed={value === "list"} onClick={() => onChange("list")} data-testid="view-list">☰ {t.vList}</button>
+      <button type="button" className={`chip${value === "map" ? " chip-on" : ""}`} aria-pressed={value === "map"} onClick={() => onChange("map")} data-testid="view-map">◉ {t.vMap}</button>
+    </div>
+  );
+}
+
+/* ------------------------------ Plan do trke ------------------------------ */
+// Okvirni nedeljni kilometri do prijavljene trke: postepeno povećanje (svaka 4. nedelja lakša),
+// vrhunac 3 nedelje pre trke, pa smanjenje. Pretrčano se čita iz Health Connect-a (samo na telefonu).
+const PLAN_KEY = "trke-plan-1";
+const planPeak = (km, lv) => {
+  const row = km <= 6 ? [18, 28, 40] : km <= 12 ? [25, 38, 52] : km <= 25 ? [32, 48, 65] : km <= 45 ? [45, 62, 85] : [55, 75, 100];
+  return row[{ beg: 0, mid: 1, adv: 2 }[lv] ?? 1];
+};
+const weekStart = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+function buildPlan(race, km, lv, base) {
+  const race0 = parseDate(race.date);
+  const w0 = weekStart(new Date()), wr = weekStart(race0);
+  const n = Math.max(1, Math.min(18, Math.round((wr - w0) / (7 * 864e5)) + 1)); // nedelje od ove do nedelje trke
+  const peak = planPeak(km, lv);
+  const start = Math.max(peak * 0.4, Math.min(base > 0 ? base : peak * 0.55, peak * 0.85));
+  const weeks = [];
+  for (let i = 0; i < n; i++) {
+    const toRace = n - 1 - i; // 0 = nedelja trke
+    let v;
+    if (toRace === 0) v = peak * 0.35;
+    else if (toRace === 1) v = peak * 0.6;
+    else if (toRace === 2) v = peak * 0.8;
+    else {
+      const build = Math.max(1, n - 3), j = i; // nedelje gradnje 0..build-1, vrhunac na kraju
+      v = start + (peak - start) * (build === 1 ? 1 : j / (build - 1));
+      if (build > 4 && j > 0 && j % 4 === 3 && j < build - 1) v *= 0.8; // lakša nedelja
+    }
+    const d = new Date(w0); d.setDate(d.getDate() + 7 * i);
+    weeks.push({ start: isoOf(d), plan: Math.round(v), taper: toRace > 0 && toRace <= 2, race: toRace === 0 });
+  }
+  return weeks;
+}
+function TrainPlan({ race, entry }) {
+  const t = useT();
+  const lang = useLang();
+  const km = chosenKm(race, entry) || maxKm(race);
+  const [lv, setLv] = useState(() => { try { const o = JSON.parse(localStorage.getItem(PLAN_KEY) || "{}"); return ["beg", "mid", "adv"].includes(o[race.id]) ? o[race.id] : "mid"; } catch { return "mid"; } });
+  const pickLv = (x) => { setLv(x); try { const o = JSON.parse(localStorage.getItem(PLAN_KEY) || "{}"); localStorage.setItem(PLAN_KEY, JSON.stringify({ ...(isObj(o) ? o : {}), [race.id]: x })); } catch {} };
+  const hc = hcAvail() && hcLoad().on;
+  const [runs, setRuns] = useState(null);
+  useEffect(() => {
+    if (!hc) return;
+    let alive = true;
+    const from = addDays(isoOf(weekStart(new Date())), -28);
+    hcRuns(from, addDays(isoOf(new Date()), 1)).then((r) => alive && setRuns(r)).catch(() => alive && setRuns([]));
+    return () => { alive = false; };
+  }, [hc, race.id]);
+  const wkKm = (startDay) => { if (!runs) return null; const e = addDays(startDay, 7); return Math.round(runs.filter((w) => { const d = isoOf(new Date(w.start)); return d >= startDay && d < e; }).reduce((a, w) => a + w.km, 0) * 10) / 10; };
+  const ws = isoOf(weekStart(new Date()));
+  const base = runs ? [1, 2, 3, 4].map((i) => wkKm(addDays(ws, -7 * i))).reduce((a, x) => a + x, 0) / 4 : 0;
+  const weeks = useMemo(() => buildPlan(race, km, lv, base), [race.date, km, lv, Math.round(base)]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!(km >= 3) || !weeks.length) return null;
+  const now = weeks[0], done = wkKm(now.start);
+  const max = Math.max(...weeks.map((w) => w.plan), done || 0, 1);
+  const longRun = Math.max(3, Math.round(Math.min(now.plan * 0.35, km >= 42 ? 32 : km * 1.1)));
+  const left = done === null ? null : Math.max(0, Math.round((now.plan - done) * 10) / 10);
+  const loc = lang === "sr" ? "sr-Latn-RS" : "en-GB";
+  const d = parseDate(race.date);
+  return (
+    <section className="plan-card" data-testid="train-plan">
+      <div className="plan-head"><p className="plan-l">{t.plH}</p><span className="plan-n">{t.plWeeks(weeks.length)}</span></div>
+      <p className="plan-sub">{hc ? t.plSrc : t.plSrcNo}</p>
+      <div className="plan-bars" aria-hidden="true">
+        {weeks.map((w, i) => (
+          <div key={w.start} className={`plan-col${w.race ? " plan-race" : w.taper ? " plan-tap" : ""}`}>
+            <i className="plan-p" style={{ height: `${(w.plan / max) * 100}%` }} />
+            {i === 0 && done !== null && done > 0 && <i className={`plan-a${done >= w.plan ? " ok" : ""}`} style={{ height: `${Math.min(100, (done / max) * 100)}%` }} />}
+          </div>
+        ))}
+      </div>
+      <div className="plan-ax"><span>{t.plStart}</span><span>{t.plRace(`${d.getDate()}.${d.getMonth() + 1}.`)}</span></div>
+      <div className="plan-now">
+        <p className="plan-l plan-l2">{t.plNow}</p>
+        <div className="plan-nums">
+          <b>{done === null ? now.plan : done.toLocaleString(loc)}<small>{done === null ? " km" : ` / ${now.plan} km`}</small></b>
+          {left !== null && <span className="plan-left">{left > 0 ? t.plLeft(left.toLocaleString(loc)) : t.plDone}</span>}
+        </div>
+        {done !== null && <div className="plan-prog"><i style={{ width: `${Math.min(100, (done / Math.max(1, now.plan)) * 100)}%` }} /></div>}
+        <p className="plan-tip">{now.race ? t.plRaceWk : t.plLong(longRun)}</p>
+      </div>
+      <div className="plan-lv" role="group" aria-label={t.plLevel}>
+        {["beg", "mid", "adv"].map((x) => <button key={x} type="button" className={`chip${lv === x ? " chip-on" : ""}`} aria-pressed={lv === x} onClick={() => pickLv(x)} data-testid={`plan-${x}`}>{t.plLv[x]}</button>)}
+      </div>
+      {!hc && <p className="plan-foot">{t.plNoHc}</p>}
+      <p className="plan-foot">{t.plNote}</p>
+    </section>
+  );
+}
+
+/* --------------------------- Izazov kao slika --------------------------- */
+function chalShareCard(c, uid, t, lang) {
+  const { over, win, left, players, winner } = chalState(c, uid);
+  const loc = lang === "sr" ? "sr-Latn-RS" : "en-GB";
+  // Na slici koju vide drugi: pravo ime umesto „Ti”.
+  const nameOf = (p) => p.n || (p.mine ? t.cmpYou : t.cmpFriend);
+  const all = c.kind === "km" && c.src === "all";
+  const max = Math.max(1, ...players.map((p) => p.km || 0));
+  const rows = players.slice(0, 8).map((p, i) => ({
+    rank: i + 1, name: nameOf(p), mine: p.mine,
+    val: c.kind === "race" ? (p.s > 0 ? fmtSecs(p.s) : "—") : `${(p.km || 0).toLocaleString(loc)} km`,
+    frac: c.kind === "km" ? (p.km || 0) / max : null,
+  }));
+  const status = over ? (win === 1 ? t.chalWon : win === 2 && winner ? t.chalLost(nameOf(winner)) : t.chalTie) : c.kind === "race" ? t.inDays(Math.max(0, daysUntil(c.end))) : t.chalShareLeft(Math.max(0, left));
+  return {
+    kind: "chal", file: `moje-trke-izazov-${c.code}.png`, text: t.chalShareText,
+    title: c.kind === "race" ? t.chalRaceLbl(c.raceName) : all ? t.chalAllLbl(chalDate(c.end, lang)) : t.chalKmLbl(chalDate(c.end, lang)),
+    q: c.kind === "race" ? t.chalShareRaceQ : t.chalShareQ, status, rows,
+  };
+}
+
 /* --------------------------- Filter po distanci --------------------------- */
 const DIST_KEYS = ["all", "5", "10", "21", "42", "ultra"];
 const distLbl = (t, k) => ({ all: t.dAll, "5": t.d5, "10": t.d10, "21": t.dHalf, "42": t.dMar, ultra: t.dUltra })[k];
@@ -3880,9 +4188,9 @@ function TabBar({ tab, setTab }) {
 
 /* --------------------------- šta je novo --------------------------- */
 
-const NEW_KEY = "trke-novo-4";
+const NEW_KEY = "trke-novo-5";
 
-function WhatsNew({ onGuide, onStats, onFeedback, onChal, onClose }) {
+function WhatsNew({ onGuide, onStats, onFeedback, onChal, onMap, onPlan, onClose }) {
   const t = useT();
   const ref = useRef(null);
   useEffect(() => {
@@ -3899,6 +4207,12 @@ function WhatsNew({ onGuide, onStats, onFeedback, onChal, onClose }) {
   }, [onClose]);
 
   const items = [
+    { h: t.newMapH, p: t.newMapP, btn: t.newMapBtn, go: onMap, id: "new-map",
+      ico: <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5z" /><path d="M9 4v13.5M15 6.5V20" /></g> },
+    { h: t.newPlanH, p: t.newPlanP, btn: t.newPlanBtn, go: onPlan, id: "new-plan",
+      ico: <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"><path d="M4 20V14M9 20V10M14 20V12M19 20V6" /><path d="M3 20h18" /></g> },
+    { h: t.newShareChalH, p: t.newShareChalP, btn: t.newShareChalBtn, go: onChal, id: "new-chal-img",
+      ico: <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M7 15l3-3 3 3 2-2 3 3" /><circle cx="9" cy="9" r="1.6" /></g> },
     { h: t.newAchH, p: t.newAchP, btn: t.newAchBtn, go: onChal, id: "new-ach",
       ico: <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="9" r="6" /><path d="M8.5 14l-1.5 7 5-2.5 5 2.5-1.5-7M12 6.5v5M10 8.5h4" /></g> },
     { h: t.newChalH, p: t.newChalP, btn: t.newChalBtn, go: onChal, id: "new-chal",
@@ -3978,7 +4292,30 @@ async function makeShareImage(card, t) {
   let y = 335;
   const label = (txt, col) => { font(700, 34, MONO); g.fillStyle = col || C.ochre; g.letterSpacing = "4px"; g.fillText(txt.toUpperCase(), X, y); g.letterSpacing = "0px"; };
 
-  if (card.kind === "year") {
+  if (card.kind === "chal") {
+    label(card.title); y += 30;
+    let qs = 96; for (;;) { font(800, qs, DISP); if (g.measureText(card.q.toUpperCase()).width <= MW || qs <= 56) break; qs -= 4; }
+    const ql = wrap(card.q.toUpperCase(), MW, 2); g.fillStyle = C.snow; ql.forEach((ln) => { y += qs; g.fillText(ln, X, y); });
+    y += 56; font(600, 36, BODY); g.fillStyle = C.teal; g.fillText(card.status, X, y); y += 46;
+    const n = card.rows.length, rh = Math.min(104, Math.floor((H - 210 - y) / Math.max(1, n)));
+    const medal = [C.ochre, "#C9D3DC", "#C98A4B"];
+    card.rows.forEach((r, i) => {
+      const ry = y + i * rh;
+      rrect(X, ry, MW, rh - 14, 20); g.fillStyle = r.mine ? "rgba(224,166,60,0.12)" : C.panel; g.fill();
+      if (r.mine) { g.strokeStyle = C.ochre; g.lineWidth = 3; g.stroke(); }
+      const cyy = ry + (rh - 14) / 2;
+      g.beginPath(); g.arc(X + 46, cyy, 26, 0, Math.PI * 2); g.fillStyle = i < 3 ? medal[i] : C.contour; g.fill();
+      font(800, 32, DISP); g.fillStyle = i < 3 ? C.slate : C.snow; const rs = String(r.rank); g.fillText(rs, X + 46 - g.measureText(rs).width / 2, cyy + 11);
+      font(700, 40, BODY); g.fillStyle = C.snow; let nm = r.name; const vw = (font(800, 46, DISP), g.measureText(r.val).width);
+      font(700, 40, BODY); while (g.measureText(nm).width > MW - vw - 150 && nm.length > 3) nm = nm.slice(0, -2).trimEnd() + "…";
+      g.fillText(nm, X + 92, cyy + (r.frac === null ? 14 : 2));
+      font(800, 46, DISP); g.fillStyle = i === 0 ? C.ochre : C.snow; g.fillText(r.val, X + MW - 26 - vw, cyy + 16);
+      if (r.frac !== null) {
+        const bx = X + 92, bw = MW - vw - 150; rrect(bx, cyy + 16, bw, 10, 5); g.fillStyle = "rgba(255,255,255,0.08)"; g.fill();
+        if (r.frac > 0) { rrect(bx, cyy + 16, Math.max(10, bw * r.frac), 10, 5); g.fillStyle = i === 0 ? C.ochre : C.teal; g.fill(); }
+      }
+    });
+  } else if (card.kind === "year") {
     font(800, 96, DISP); g.fillStyle = C.snow; g.fillText(card.title.toUpperCase(), X, y + 70);
     y += 90;
     font(800, 220, DISP); g.fillStyle = C.ochre; const km = String(card.km);
@@ -4567,6 +4904,8 @@ export default function App() {
   const [q, setQ] = useState("");
   const [type, setType] = useState("all");
   const [dist, setDist] = useState("all");
+  const [view, setViewS] = useState(() => { try { return localStorage.getItem(VIEW_KEY) === "map" ? "map" : "list"; } catch { return "list"; } });
+  const setView = useCallback((x) => { setViewS(x); try { localStorage.setItem(VIEW_KEY, x); } catch {} }, []);
   const [nfPref, setNfPrefS] = useState(nfLoad);
   const setNfPref = useCallback((o) => { setNfPrefS(o); try { localStorage.setItem(NF_KEY, JSON.stringify(o)); } catch {} }, []);
   const [country, setCountry] = useState("all");
@@ -5423,7 +5762,7 @@ export default function App() {
                 </button>
               )}
             </div>
-            <DistChips value={dist} onChange={setDist} />
+            <div className="tb-row2"><ViewToggle value={view} onChange={setView} /><DistChips value={dist} onChange={setDist} /></div>
           </div>
 
           <main className="main">
@@ -5431,6 +5770,8 @@ export default function App() {
               <div className="skeletons">
                 {[0, 1, 2, 3].map((i) => <div key={i} className="skel" />)}
               </div>
+            ) : view === "map" ? (
+              <RaceMap races={visible} tracking={state.tracking} homeCC={homeCC} onOpen={setDetailId} />
             ) : grouped.length === 0 ? (
               <div className="empty" data-testid="empty">
                 <h2>{t.noResults}</h2>
@@ -5454,7 +5795,7 @@ export default function App() {
                 </section>
               ))
             )}
-            {!loading && hiddenCount > 0 && (
+            {!loading && view !== "map" && hiddenCount > 0 && (
               <div className="more" data-testid="more">
                 <button type="button" className="btn btn-primary more-btn" onClick={() => setLimit(Infinity)} data-testid="load-more">
                   {t.loadMore}
@@ -5539,6 +5880,8 @@ export default function App() {
           onGuide={() => { setShowNew(false); setOnb(true); }}
           onStats={() => { setShowNew(false); goTab("stats"); }}
           onFeedback={() => { setShowNew(false); setShowFb(true); }}
+          onMap={() => { setShowNew(false); setView("map"); goTab("races"); }}
+          onPlan={() => { setShowNew(false); goTab("races"); }}
           onChal={() => { setShowNew(false); openAch(); setTimeout(() => { const z = document.querySelector('[data-testid="chal-zone"]'); if (z) z.scrollIntoView({ block: "start", behavior: "smooth" }); }, 350); }}
           onClose={closeNew}
         />
@@ -6149,6 +6492,56 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .ach-acts-1 { grid-template-columns: 1fr; }
 .ach-next { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--contour); font-size: 12.5px; color: var(--muted); text-align: left; position: relative; line-height: 1.4; }
 .ach-next b { color: var(--snow); }
+.tb-row2 { display: flex; align-items: center; gap: 8px; }
+.tb-row2 .dist-chips { flex: 1; min-width: 0; }
+.view-tg { display: flex; gap: 6px; padding: 8px 0 2px; flex: none; }
+.view-tg .chip { flex: none; }
+.map-wrap { margin: 4px 0 12px; }
+.map-box { position: relative; height: min(62vh, 560px); min-height: 340px; border-radius: 16px; overflow: hidden; background: #0f1821; border: 1px solid var(--contour); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.map-svg { position: absolute; inset: 0; display: block; }
+.map-land { fill: #1d2b39; stroke: #33495e; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.map-border { fill: none; stroke: #3d566d; stroke-width: 0.8; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.map-pin { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid #0f1821; background: var(--teal); color: #08201c; font: 800 13px/1 var(--mono, monospace); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 0 0 5px rgba(70,182,166,.22); }
+.map-pin.map-many { font-size: 14px; }
+.map-pin.map-mine { background: var(--ochre); color: #1d1405; box-shadow: 0 0 0 5px rgba(224,166,60,.25); }
+.map-lbl { position: absolute; transform: translateX(-50%); font-size: 11.5px; font-weight: 600; color: #c9d6e2; text-shadow: 0 1px 3px #000, 0 0 6px #0f1821; white-space: nowrap; pointer-events: none; }
+.map-ui:not(.map-list) { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.map-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--contour); background: rgba(22,32,43,.92); color: var(--snow); font: 700 22px/1 inherit; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.map-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; pointer-events: none; }
+.map-hint { font-size: 12.5px; color: var(--muted); margin: 8px 2px 0; }
+.map-list { position: absolute; left: 8px; right: 8px; bottom: 8px; border: 1px solid var(--contour); border-radius: 14px; background: rgba(30,43,56,.97); padding: 8px 12px 6px; max-height: 48%; overflow-y: auto; touch-action: pan-y; cursor: default; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.map-list-h { display: flex; justify-content: space-between; align-items: center; }
+.map-list-h .mono-l { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ochre); }
+.map-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--contour); padding: 10px 2px; color: var(--snow); cursor: pointer; font: inherit; }
+.map-row:first-of-type { border-top: 0; }
+.map-row-d { font-family: var(--mono); font-size: 12px; color: var(--ochre); width: 58px; flex: none; }
+.map-row-n { flex: 1; min-width: 0; font-weight: 700; font-size: 14.5px; }
+.map-row-n small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.plan-card { margin: 16px 0 4px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(70,182,166,.45); background: var(--panel); }
+.plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.plan-l { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ochre); margin: 0; }
+.plan-l2 { color: #7fdacd; }
+.plan-n { font-size: 12px; color: var(--muted); }
+.plan-sub { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
+.plan-bars { display: flex; align-items: flex-end; gap: 4px; height: 120px; margin-top: 14px; }
+.plan-col { flex: 1; position: relative; height: 100%; }
+.plan-p, .plan-a { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 4px; }
+.plan-p { border: 1px dashed #4a6378; }
+.plan-tap .plan-p { border-color: #3a5a55; }
+.plan-race .plan-p { border: 1px solid var(--ochre); background: rgba(224,166,60,.18); }
+.plan-a { background: var(--ochre); }
+.plan-a.ok { background: var(--teal); }
+.plan-ax { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 6px; }
+.plan-now { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--contour); }
+.plan-nums { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; }
+.plan-nums b { font-size: 28px; font-weight: 800; color: var(--snow); }
+.plan-nums small { font-size: 15px; color: var(--muted); font-weight: 600; }
+.plan-left { color: #7fdacd; font-weight: 700; font-size: 14px; }
+.plan-prog { height: 8px; background: var(--contour); border-radius: 8px; margin-top: 8px; overflow: hidden; }
+.plan-prog i { display: block; height: 100%; background: linear-gradient(90deg, #46B6A6, var(--ochre)); }
+.plan-tip { font-size: 13.5px; color: var(--snow); margin: 10px 0 0; }
+.plan-lv { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.plan-foot { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
 .dist-chips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: none; }
 .dist-chips::-webkit-scrollbar { display: none; }
 .dist-chips .chip { flex: none; }

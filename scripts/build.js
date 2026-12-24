@@ -18,6 +18,7 @@ const SRC = path.join(ROOT, "moje-trke.jsx");
 const DIST = path.join(ROOT, "dist");
 const SEED = path.join(ROOT, "data", "seed.js");
 const BANNER_JS = path.join(ROOT, "assets", "banner.js");
+const MAPA_JS = path.join(ROOT, "data", "mapa.js");
 
 function loadRaces() {
   const files = ["data-rs-ba-me.js", "data-si-mk.js", "data-hr.js", "data-me-extra.js", "data-2027.js", "data-evropa.js", "data-svet.js"];
@@ -63,11 +64,16 @@ function writeSeed() {
   // Engleska imena gradova (data/data-gradovi-en.js): ceo naziv ili delovi oko „, " i crta.
   const EN = require(path.join(ROOT, "data", "data-gradovi-en.js"));
   const cityEn = (c) => EN[c] || c.split(/(, | — | – | - )/).map((p) => EN[p] || p).join("");
+  // Koordinate za mapu trka (data/data-koordinate.js); trka bez koordinata se ne vidi na mapi.
+  const GEO = require(path.join(ROOT, "data", "data-koordinate.js"));
   const races = all.map(([id, name, city, country, type, date, dists]) => ({
     id, name, city, ...(cityEn(city) !== city ? { cityEn: cityEn(city) } : {}), country, type, date,
     distances: dists.map(([km, gain]) => ({ km, gain })),
     ...(reg[id] ? { reg: reg[id] } : {}),
+    ...(GEO[`${city}|${country}`] ? { geo: GEO[`${city}|${country}`] } : {}),
   }));
+  const noGeo = [...new Set(races.filter((r) => !r.geo).map((r) => `${r.city}|${r.country}`))];
+  if (noGeo.length) console.log(`mapa: ${noGeo.length} mesta bez koordinata (data/data-koordinate.js): ${noGeo.join("; ")}`);
   const lines = races.map((r) => "  " + JSON.stringify(r) + ",");
   // Oznaka verzije kalendara: aplikacija sa interneta uzima races.json samo ako je noviji.
   const generated = new Date().toISOString().slice(0, 19) + "Z";
@@ -94,7 +100,7 @@ function buildHtml(target) {
   // pa import zamenjujemo globalnim React-om i dodajemo poziv za render.
   let s = fs.readFileSync(SRC, "utf8");
   // Ispred koda aplikacije: slika zaglavlja (assets/banner.js) i ugrađeni kalendar (data/seed.js).
-  const pre = fs.readFileSync(BANNER_JS, "utf8") + "\n" + fs.readFileSync(SEED, "utf8") + "\n";
+  const pre = fs.readFileSync(BANNER_JS, "utf8") + "\n" + fs.readFileSync(SEED, "utf8") + "\n" + fs.readFileSync(MAPA_JS, "utf8") + "\n";
   s = s.replace(/\r\n/g, "\n").replace(/^import React[^\n]*\n/, () => "const { useState, useEffect, useMemo, useCallback, useContext, useRef } = React;\n" + pre);
   s = s.replace("export default function App()", "function App()");
   s += `
