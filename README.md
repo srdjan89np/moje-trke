@@ -8,7 +8,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 
 ## Kalendar
 
-1634 trka iz 71 zemlje: region, susedne zemlje, veliki evropski maratoni, polumaratoni i trail trke i najveće svetske trke (Majors, UTMB World Series, IRONMAN), sezona 2026. i 2027. (poslednje ažuriranje 25.12.2026; „Predstojećih” = od tog datuma)
+1635 trka iz 71 zemlje: region, susedne zemlje, veliki evropski maratoni, polumaratoni i trail trke i najveće svetske trke (Majors, UTMB World Series, IRONMAN), sezona 2026. i 2027. (poslednje ažuriranje 25.12.2026; „Predstojećih” = od tog datuma)
 
 | Zemlja | Ukupno | Predstojećih |
 |---|---|---|
@@ -21,7 +21,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Španija | 66 | 52 |
 | Nemačka | 65 | 52 |
 | Francuska | 54 | 40 |
-| Austrija | 35 | 30 |
+| Austrija | 36 | 31 |
 | Crna Gora | 35 | 14 |
 | Portugal | 28 | 16 |
 | Poljska | 26 | 17 |
@@ -84,7 +84,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Ukrajina | 1 | 1 |
 | Gruzija | 1 | 0 |
 
-784 trka ima link za prijavu (stanje 25.12.2026) — dugme se ne prikazuje kad trka prođe.
+786 trka ima link za prijavu (stanje 25.12.2026) — dugme se ne prikazuje kad trka prođe.
 
 ### Odakle podaci
 

@@ -225,7 +225,7 @@ module.exports = [
   ["napoli-half-2027", "Napoli City Half Marathon", "Napulj", "IT", "city", "2027-02-21", [[21.097,0]]],
   ["terni-marathon-2027", "Maratona di San Valentino", "Terni", "IT", "city", "2027-02-21", [[42.195,0]]],
   ["padova-marathon-2027", "Padova Marathon", "Padova", "IT", "city", "2027-04-18", [[42.195,0]]],
-  ["moonlight-half-2027", "Moonlight Half Marathon", "Mestre, Venecija", "IT", "city", "2027-05-22", [[21.097,0]]],
+  ["moonlight-half-2027", "Jesolo Moonlight Half Marathon", "Jesolo", "IT", "city", "2027-05-22", [[21.097,0],[10,0]]],
   // Nemačka
   ["altotting-half-2026", "Halbmarathon Altötting", "Altetting", "DE", "city", "2026-09-20", [[21.097,0]]],
   ["berlin-marathon-2026", "BMW Berlin-Marathon", "Berlin", "DE", "city", "2026-09-27", [[42.195,0]]],
@@ -686,4 +686,6 @@ module.exports = [
   ["larnaka-marathon-2027", "Radisson Hotels Larnaka International Marathon", "Larnaka", "CY", "city", "2027-11-21", [[42.195,0],[21.097,0],[10,0],[5,0]]],
   ["olympic-day-half-thessaloniki-2027", "Olympic Day Half Marathon Thessaloniki", "Solun", "GR", "city", "2027-11-21", [[21.097,0]]],
   ["firenze-marathon-2027", "Estra Firenze Marathon", "Firenca", "IT", "city", "2027-11-28", [[42.195,87]]],
+  // --- 25.12.2026 (potvrdio korisnik) ---
+  ["austrian-womens-run-2027", "ASICS Austrian Women's Run (Österreichischer Frauenlauf, ženska trka)", "Beč", "AT", "city", "2027-06-06", [[10,0],[5,0]]],
 ];

@@ -1041,4 +1041,5 @@ module.exports = {
   "Gospić|HR": [44.55, 15.37],
   "Sali, Dugi otok|HR": [43.94, 15.17],
   "Gače|SI": [45.72, 15.03],
+  "Jesolo|IT": [45.50, 12.64],
 };
