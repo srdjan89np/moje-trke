@@ -808,4 +808,10 @@ module.exports = {
   "olympic-day-half-thessaloniki-2027": "https://olympicdayrun.gr",
   "verona-marathon-2027": "https://www.veronarunmarathon.it/?lang=en",
   "helsinki-city-running-2027": "https://www.helsinkicityrun.fi/en",
+  // --- Ažuriranje 25.12.2026 ---
+  "visocica-sky-snow-2027": "https://www.traceysport.com/eventCalendar/eventDetails/3214-visocica-sky-snow-2027",
+  "dugi-otok-trail-2027": "https://protime.si/dogodek/dugi-otok-trail-2027/",
+  "dugi-otok-trail-djecja-2027": "https://protime.si/dogodek/dugi-otok-trail-2027/",
+  "b2run-rijeka-2027": "https://www.utrka.com/utrke/b2brijeka/2027/",
+  "trcimo-za-srpsku-2027": "https://app.gb3timing.com/trcimo_za_srpsku_2027/reg",
 };

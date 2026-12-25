@@ -279,4 +279,9 @@ module.exports = [
   ["porec-triatlon-2027", "3Poreč triatlon – sprint i supersprint (triatlon za sve)", "Poreč", "HR", "city", "2027-05-23", [[25.75,0],[10.8,0]]],
   ["maslenica-sunset-run-2027", "Maslenica Sunset Run", "Maslenica", "HR", "city", "2027-06-20", [[9,0],[5,0]]],
   ["maslenica-sunset-run-djecje-2027", "Maslenica Sunset Run – dječje utrke (dečja trka)", "Maslenica", "HR", "city", "2027-06-20", [[1,0],[0.5,0],[0.2,0]]],
+  // --- Ažuriranje 25.12.2026 ---
+  ["visocica-sky-snow-2027", "Visočica Sky Snow", "Gospić", "HR", "trail", "2027-02-13", [[11,1100]]],
+  ["dugi-otok-trail-2027", "Dugi otok Trail", "Sali, Dugi otok", "HR", "trail", "2027-03-13", [[38,0],[25,0],[19,0],[11,0]]],
+  ["dugi-otok-trail-djecja-2027", "Dugi otok Trail – Saljska dječja milja (dečja trka)", "Sali, Dugi otok", "HR", "city", "2027-03-13", []],
+  ["b2run-rijeka-2027", "B2Run Rijeka", "Rijeka", "HR", "city", "2027-05-20", [[5,0]]],
 ];

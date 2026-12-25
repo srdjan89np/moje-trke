@@ -1037,5 +1037,8 @@ module.exports = {
   "Njujork|US": [40.71, -74.01],
   "Honolulu|US": [21.31, -157.86],
   "Šarm el Šeik|EG": [27.92, 34.33],
-  "Kurion — Polis|CY": [35.03, 32.42]
+  "Kurion — Polis|CY": [35.03, 32.42],
+  "Gospić|HR": [44.55, 15.37],
+  "Sali, Dugi otok|HR": [43.94, 15.17],
+  "Gače|SI": [45.72, 15.03],
 };

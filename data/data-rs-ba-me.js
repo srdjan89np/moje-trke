@@ -396,4 +396,7 @@ module.exports = [
   ["gorazde-5k-2027", "Trka prijateljstva Goražde 5K", "Goražde", "BA", "city", "2027-07-17", [[5,0]]],
   ["bugojno-5k-2027", "Bugojno 5k", "Bugojno", "BA", "city", "2027-07-24", [[5,0]]],
   ["zavidovici-5k-2027", "Zavidovići 5k", "Zavidovići", "BA", "city", "2027-08-01", [[5,0]]],
+  // --- Ažuriranje 25.12.2026 ---
+  ["trcimo-za-srpsku-2027", "Trčimo za Srpsku", "Banjaluka", "BA", "city", "2027-01-10", [[5,0]]],
+  ["trcimo-za-srpsku-decja-2027", "Trčimo za Srpsku – dečje trke", "Banjaluka", "BA", "city", "2027-01-10", [[0.5,0],[0.2,0]]],
 ];
