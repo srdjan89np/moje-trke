@@ -60,4 +60,5 @@ module.exports = {
   "Olimpik Veli": "Olympic Valley", "Snoubird": "Snowbird", "Parati": "Paraty", "Big Ber": "Big Bear Lake", "Sen Pjer": "Saint-Pierre",
   "Džilong": "Geelong", "Oušnsajd": "Oceanside", "Mon Tramblan": "Mont-Tremblant", "Lejk Plesid": "Lake Placid", "Sakramento": "Sacramento", "Panama Siti Bič": "Panama City Beach",
   "Katovice": "Katowice",
+  "Estergom": "Esztergom", "Tarnov": "Tarnów", "Karkason": "Carcassonne", "Enkamp": "Encamp", "Kulmbah": "Kulmbach", "Morzin": "Morzine", "Komarno": "Komárno", "Slejn": "Slane", "Sombatelj": "Szombathely", "Klaistov": "Klaistow", "Zandvort": "Zandvoort", "Žablin": "Jablines", "Natli": "Nutley", "Sen Rafael": "Saint-Raphaël", "Pomaz": "Pomáz", "Santa Susana": "Santa Susanna", "Ščećin": "Szczecin", "Šenajhe kod Cosena": "Schöneiche bei Zossen", "Kitaj": "Kühtai", "Nirburg": "Nürburg", "Valča": "Valča",
 };

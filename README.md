@@ -8,7 +8,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 
 ## Kalendar
 
-1636 trka iz 71 zemlje: region, susedne zemlje, veliki evropski maratoni, polumaratoni i trail trke i najveće svetske trke (Majors, UTMB World Series, IRONMAN), sezona 2026. i 2027. (poslednje ažuriranje 25.12.2026; „Predstojećih” = od tog datuma)
+1704 trke iz 71 zemlje: region, susedne zemlje, veliki evropski maratoni, polumaratoni i trail trke i najveće svetske trke (Majors, UTMB World Series, IRONMAN), sezona 2026. i 2027. (poslednje ažuriranje 25.12.2026; „Predstojećih” = od tog datuma)
 
 | Zemlja | Ukupno | Predstojećih |
 |---|---|---|
@@ -16,34 +16,34 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Srbija | 212 | 75 |
 | Slovenija | 159 | 101 |
 | Bosna i Hercegovina | 135 | 57 |
+| Velika Britanija | 85 | 79 |
 | Italija | 75 | 57 |
-| Velika Britanija | 72 | 66 |
-| Španija | 66 | 52 |
-| Nemačka | 65 | 52 |
-| Francuska | 54 | 40 |
-| Austrija | 36 | 31 |
+| Nemačka | 74 | 61 |
+| Španija | 70 | 56 |
+| Francuska | 63 | 49 |
+| Austrija | 37 | 32 |
 | Crna Gora | 35 | 14 |
+| Poljska | 31 | 22 |
+| Švajcarska | 30 | 28 |
 | Portugal | 28 | 16 |
-| Poljska | 26 | 17 |
-| Švajcarska | 25 | 23 |
+| Češka | 26 | 17 |
+| Holandija | 25 | 22 |
 | Severna Makedonija | 24 | 10 |
-| Holandija | 23 | 20 |
-| Češka | 22 | 13 |
 | SAD | 21 | 21 |
 | Belgija | 19 | 16 |
 | Grčka | 19 | 13 |
 | Rusija | 16 | 15 |
+| Mađarska | 16 | 14 |
 | Danska | 16 | 12 |
-| Irska | 14 | 12 |
+| Irska | 15 | 13 |
+| Slovačka | 15 | 12 |
 | Norveška | 14 | 10 |
 | Švedska | 13 | 10 |
 | Turska | 13 | 4 |
+| Finska | 11 | 9 |
 | Rumunija | 11 | 9 |
 | Luksemburg | 10 | 9 |
-| Finska | 10 | 8 |
-| Mađarska | 10 | 8 |
-| Estonija | 9 | 7 |
-| Slovačka | 9 | 6 |
+| Estonija | 10 | 8 |
 | Malta | 9 | 5 |
 | Litvanija | 8 | 6 |
 | Kipar | 7 | 6 |
@@ -54,9 +54,9 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Kanada | 5 | 5 |
 | Letonija | 5 | 5 |
 | Lihtenštajn | 5 | 4 |
+| Andora | 5 | 2 |
 | Južna Afrika | 4 | 4 |
 | Belorusija | 4 | 3 |
-| Andora | 4 | 1 |
 | Argentina | 3 | 3 |
 | Brazil | 3 | 3 |
 | Indija | 3 | 3 |
@@ -84,7 +84,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Ukrajina | 1 | 1 |
 | Gruzija | 1 | 0 |
 
-787 trka ima link za prijavu (stanje 25.12.2026) — dugme se ne prikazuje kad trka prođe.
+846 trka ima link za prijavu (stanje 25.12.2026) — dugme se ne prikazuje kad trka prođe.
 
 ### Odakle podaci
 
