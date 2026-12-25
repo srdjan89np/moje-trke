@@ -84,7 +84,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Ukrajina | 1 | 1 |
 | Gruzija | 1 | 0 |
 
-783 trka ima link za prijavu (stanje 25.12.2026) — dugme se ne prikazuje kad trka prođe.
+784 trka ima link za prijavu (stanje 25.12.2026) — dugme se ne prikazuje kad trka prođe.
 
 ### Odakle podaci
 

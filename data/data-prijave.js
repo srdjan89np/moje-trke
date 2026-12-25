@@ -814,4 +814,5 @@ module.exports = {
   "dugi-otok-trail-djecja-2027": "https://protime.si/dogodek/dugi-otok-trail-2027/",
   "b2run-rijeka-2027": "https://www.utrka.com/utrke/b2brijeka/2027/",
   "trcimo-za-srpsku-2027": "https://app.gb3timing.com/trcimo_za_srpsku_2027/reg",
+  "stavanger-2027": "https://stavangermarathon.no/en/",
 };
