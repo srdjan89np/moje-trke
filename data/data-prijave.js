@@ -817,4 +817,5 @@ module.exports = {
   "stavanger-2027": "https://stavangermarathon.no/en/",
   "austrian-womens-run-2027": "https://www.oesterreichischer-frauenlauf.at/en/",
   "moonlight-half-2027": "https://www.moonlighthalfmarathon.it/en/",
+  "spartan-kope-kids-2027": "https://si.spartan.com/en/races/kope",
 };

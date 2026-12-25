@@ -80,7 +80,8 @@ module.exports = [
   ["k24-ultra-trail-2027", "K24 Ultra Trail", "Črna na Koroškem", "SI", "trail", "2027-08-06", [[100,0],[50,0],[24,0],[10,0]]],
   // Vraćeno iz izmena od 21.10.2026 (OCR, triatlon/duatlon, trke na vreme, ženske i dečje trke).
   ["markoton-backyard-2027", "Markoton Backyard Ultra", "Bukovci", "SI", "city", "2027-03-19", [[6.7,0]]],
-  ["spartan-kope-2027", "Spartan Trifecta Kope (OCR)", "Kope, Pohorje", "SI", "trail", "2027-05-22", [[21,0],[10,0],[5,0]]],
+  ["spartan-kope-2027", "Spartan Trifecta Kope (OCR)", "Kope, Pohorje", "SI", "trail", "2027-05-21", [[21,0],[10,0],[5,0]]],
+  ["spartan-kope-kids-2027", "Spartan Kids Kope (dečja trka)", "Kope, Pohorje", "SI", "trail", "2027-05-22", [[3,0],[1,0]]],
   ["sri-chinmoy-skopje-24h-2027", "Sri Chinmoy 24-12-6 Hour Race (6h / 12h / 24h)", "Skoplje", "MK", "city", "2027-05-29", []],
   ["tek-obcine-menges-2026", "11. Tek Občine Mengeš", "Mengeš", "SI", "city", "2026-11-14", [[10,0],[5,0]]],
   ["kros-duatlon-ljubljana-2026", "Kros duatlon Ljubljana (kros duatlon)", "Ljubljana", "SI", "trail", "2026-12-19", []],
