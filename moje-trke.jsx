@@ -339,7 +339,7 @@ const STR = {
     toastSaved: (t) => `Rezultat sačuvan: ${t}`,
     toastAdded: "Trka dodata u kalendar.", toastFixed: "Podaci ispravljeni.",
     toastRestored: "Vraćeni originalni podaci.", toastDeleted: "Trka obrisana.",
-    toastCleared: "Uklonjeno iz tvoje sezone.", toastWiped: "Sve obrisano.",
+    toastCleared: "Uklonjeno iz tvoje sezone.", undo: "Vrati", toastWiped: "Sve obrisano.",
     supTitle: "Podrži autora",
     supBody: "Moje trke su besplatne i bez pretplate. Ako ti aplikacija pomaže, pogledaj kratku reklamu — nema ograničenja, možeš koliko god puta želiš.",
     supBtn: "Pogledaj reklamu",
@@ -581,7 +581,7 @@ const STR = {
     toastSaved: (t) => `Result saved: ${t}`,
     toastAdded: "Race added to the calendar.", toastFixed: "Details updated.",
     toastRestored: "Original details restored.", toastDeleted: "Race deleted.",
-    toastCleared: "Removed from your season.", toastWiped: "Everything erased.",
+    toastCleared: "Removed from your season.", undo: "Undo", toastWiped: "Everything erased.",
     supTitle: "Support the author",
     supBody: "Moje trke is free with no subscription. If the app helps you, watch a short ad — there's no limit, watch as many as you like.",
     supBtn: "Watch an ad",
@@ -1335,8 +1335,19 @@ function RaceDetail({ race, entry, tracking, onSet, onLeg, onClear, onEdit, onLo
           </section>
 
           <WeatherCard race={race} />
-          {status === "registered" && away >= 0 && away <= 3 && <PackList race={race} />}
-          {status === "registered" && away >= 4 && away <= 182 && <TrainPlan race={race} entry={entry} />}
+          <section className="det-sec">
+            <h3 className="det-h">{t.yourStatus}</h3>
+            <div className="seg" role="group" aria-label={t.status}>
+              {["interested", "registered", "done"].map((st) => (
+                <button key={st} type="button" className="seg-btn" aria-pressed={status === st}
+                  onClick={() => onSet(race.id, st)}
+                  data-testid={`${st === "interested" ? "int" : st === "registered" ? "reg" : "done"}-${race.id}`}>
+                  {t[STATUS_KEY[st]]}
+                </button>
+              ))}
+            </div>
+            <p className="hint det-hint">{t.statusHint}</p>
+          </section>
 
           <section className="det-sec">
             <h3 className="det-h">{t.legsH}</h3>
@@ -1368,19 +1379,8 @@ function RaceDetail({ race, entry, tracking, onSet, onLeg, onClear, onEdit, onLo
             )}
           </section>
 
-          <section className="det-sec">
-            <h3 className="det-h">{t.yourStatus}</h3>
-            <div className="seg" role="group" aria-label={t.status}>
-              {["interested", "registered", "done"].map((st) => (
-                <button key={st} type="button" className="seg-btn" aria-pressed={status === st}
-                  onClick={() => onSet(race.id, st)}
-                  data-testid={`${st === "interested" ? "int" : st === "registered" ? "reg" : "done"}-${race.id}`}>
-                  {t[STATUS_KEY[st]]}
-                </button>
-              ))}
-            </div>
-            <p className="hint det-hint">{t.statusHint}</p>
-          </section>
+          {status === "registered" && away >= 0 && away <= 3 && <PackList race={race} />}
+          {status === "registered" && away >= 4 && away <= 182 && <TrainPlan race={race} entry={entry} />}
 
           {(done || res) && (
             <section className="det-sec">
@@ -3252,11 +3252,50 @@ function AchZone({ ach, onToast }) {
   const [open, setOpen] = useState(null);
   const b = open && open.kind === "b" ? ach.items.find((x) => x.id === open.id) : null;
   const x = open && open.kind === "t" ? ach.tiers.find((y) => y.id === open.id) : null;
+  const gridRef = useRef(null);
+  // Na uskim ekranima (ili uz veća slova u podešavanjima telefona) jedna reč ne sme da se prelomi u dva reda:
+  // svim nazivima se zajedno smanji slovo tek toliko da najduža reč stane u svoju ćeliju.
+  useEffect(() => {
+    const g = gridRef.current;
+    if (!g || typeof ResizeObserver === "undefined") return undefined;
+    let raf = 0;
+    const fit = () => {
+      const ns = [...g.querySelectorAll(".ach-n")];
+      if (!ns.length) return;
+      ns.forEach((n) => { n.style.fontSize = ""; });
+      const base = parseFloat(getComputedStyle(ns[0]).fontSize) || 12.5;
+      const probe = document.createElement("span");
+      probe.className = "ach-n";
+      probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;left:-9999px;top:0";
+      g.appendChild(probe);
+      let k = 1;
+      for (const n of ns) {
+        const cell = n.parentElement.clientWidth;
+        if (!cell) continue;
+        probe.style.fontWeight = getComputedStyle(n).fontWeight;
+        for (const w of n.textContent.split(/\s+/)) {
+          if (!w) continue;
+          probe.textContent = w;
+          const pw = probe.getBoundingClientRect().width;
+          if (pw > cell) k = Math.min(k, (cell - 1) / pw);
+        }
+      }
+      probe.remove();
+      if (k < 1) {
+        const fs = Math.max(8, Math.floor(base * k * 10) / 10);
+        ns.forEach((n) => { n.style.fontSize = fs + "px"; });
+      }
+    };
+    const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });
+    ro.observe(g);
+    fit();
+    return () => { ro.disconnect(); cancelAnimationFrame(raf); };
+  }, [lang]);
   return (
     <div className="backup-zone ach-zone" data-testid="ach-zone">
       <div className="ach-head"><h2 className="bz-h">{t.achH}</h2><span className="ach-count" data-testid="ach-count">{ach.count} / {ach.total}</span></div>
       <p className="ach-sub">{t.achP}</p>
-      <div className="ach-grid">
+      <div className="ach-grid" ref={gridRef}>
         {ach.items.map((it) => (
           <button key={it.id} type="button" className={`ach${it.ok ? "" : " off"}`} onClick={() => setOpen({ kind: "b", id: it.id })} data-testid={`ach-${it.id}`}>
             <AchMed v={it.med} cls={it.ok ? (it.gold ? "gold" : "teal") : "lock"} />
@@ -3523,8 +3562,14 @@ function ViewToggle({ value, onChange }) {
   const t = useT();
   return (
     <div className="view-tg" role="group" data-testid="view-toggle">
-      <button type="button" className={`chip${value === "list" ? " chip-on" : ""}`} aria-pressed={value === "list"} onClick={() => onChange("list")} data-testid="view-list">☰ {t.vList}</button>
-      <button type="button" className={`chip${value === "map" ? " chip-on" : ""}`} aria-pressed={value === "map"} onClick={() => onChange("map")} data-testid="view-map">◉ {t.vMap}</button>
+      <button type="button" className={`vt-btn${value === "list" ? " on" : ""}`} aria-pressed={value === "list"} onClick={() => onChange("list")} data-testid="view-list">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
+        {t.vList}
+      </button>
+      <button type="button" className={`vt-btn${value === "map" ? " on" : ""}`} aria-pressed={value === "map"} onClick={() => onChange("map")} data-testid="view-map">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4zM9 4v13.5M15 6.5V20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg>
+        {t.vMap}
+      </button>
     </div>
   );
 }
@@ -4999,7 +5044,7 @@ export default function App() {
 
   useEffect(() => {
     if (!toast) return;
-    const timer = setTimeout(() => setToast(""), 2600);
+    const timer = setTimeout(() => setToast(""), toast && toast.undo ? 6000 : 2600);
     return () => clearTimeout(timer);
   }, [toast]);
 
@@ -5105,12 +5150,18 @@ export default function App() {
   }, []);
 
   const clearRace = useCallback((id) => {
+    // Poništavanje briše i upisano vreme, pa nudi „Vrati" nekoliko sekundi.
+    let prev;
     setState((s) => {
+      prev = s.tracking[id];
       const next = { ...s.tracking };
       delete next[id];
       return { ...s, tracking: next };
     });
-    setToast("toastCleared");
+    setToast({ k: "toastCleared", undo: () => {
+      if (prev) setState((s) => ({ ...s, tracking: { ...s.tracking, [id]: prev } }));
+      setToast("");
+    } });
   }, []);
 
   const saveResult = useCallback((id, result) => {
@@ -5978,8 +6029,8 @@ export default function App() {
       {shareCard && <ShareSheet card={shareCard} onClose={closeShare} onError={() => { setShareCard(null); setToast("errShare"); }} />}
       {goalEdit && <GoalSheet g={goal} onToast={setToast} onClose={() => setGoalEdit(false)} />}
       {toast && (
-        <div className="toast" role="status" data-testid="toast">
-          {Array.isArray(toast) ? t[toast[0]](toast[1]) : t[toast] || toast}
+        <div className={`toast${toast.undo ? " toast-act" : ""}`} role="status" data-testid="toast">
+          {toast.undo ? <><span>{t[toast.k]}</span><button type="button" className="toast-btn" onClick={toast.undo} data-testid="toast-undo">{t.undo}</button></> : Array.isArray(toast) ? t[toast[0]](toast[1]) : t[toast] || toast}
         </div>
       )}
     </div>
@@ -6473,7 +6524,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .ach-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .ach-count { font-family: var(--mono); font-size: 12px; color: var(--ochre); letter-spacing: .06em; }
 .ach-sub { font-size: 13.5px; color: var(--muted); margin: 6px 0 16px; line-height: 1.45; }
-.ach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 8px; }
+.ach-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 8px; }
 .ach { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
 .ach-med { width: 66px; height: 66px; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; flex: none; color: var(--snow);
   background: radial-gradient(circle at 35% 30%, #2a3d50, #16212c 70%); box-shadow: inset 0 0 0 3px var(--ring, #46B6A6), 0 6px 14px rgba(0,0,0,.35); }
@@ -6484,7 +6535,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .ach-med.big { width: 112px; height: 112px; margin: 18px auto 14px; }
 .ach-med.big b { font-size: 38px; } .ach-med.big svg { width: 52px; height: 52px; }
 .ach-med.big.lock { opacity: .8; }
-.ach-n { font-size: 12.5px; color: var(--snow); line-height: 1.2; font-weight: 600; }
+.ach-n { font-size: 12.5px; color: var(--snow); line-height: 1.2; font-weight: 600; max-width: 100%; overflow-wrap: normal; word-break: keep-all; hyphens: none; }
 .ach.off .ach-n { color: var(--muted); font-weight: 500; }
 .ach-p { width: 62px; height: 4px; border-radius: 4px; background: var(--contour); overflow: hidden; }
 .ach-p i { display: block; height: 100%; background: #5C7A92; }
@@ -7033,4 +7084,32 @@ select.input option { font-style: normal; color: initial; }
 .share-img { width: 100%; max-width: 360px; max-height: 52dvh; object-fit: contain; border-radius: 14px; border: 1px solid var(--contour); box-shadow: 0 14px 40px rgba(0,0,0,.45); }
 .share-wait { width: 100%; max-width: 360px; aspect-ratio: 4 / 5; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #B7C9D6; background: linear-gradient(90deg, var(--panel), var(--panel-2), var(--panel)); background-size: 200% 100%; animation: sweep 1.3s linear infinite; }
 .share-sheet .hint { text-align: center; }
+/* ---- UX: veće površine za dodir, čitljivija sitna slova, kontrast, vidljiv dodir ---- */
+.view-tg { display: flex; gap: 0; padding: 8px 0 2px; flex: 1; max-width: 320px; background: none; }
+.vt-btn { flex: 1; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 14.5px/1 var(--sans, inherit); color: #B5C4D1; background: var(--panel); border: 1px solid var(--contour); cursor: pointer; transition: background-color .12s ease, color .12s ease; }
+.vt-btn:first-child { border-radius: 12px 0 0 12px; } .vt-btn:last-child { border-radius: 0 12px 12px 0; border-left: 0; }
+.vt-btn.on { background: var(--ochre); border-color: var(--ochre); color: #1B1405; }
+.vt-btn:focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
+.lang-btn { position: relative; }
+.lang-btn::after { content: ""; position: absolute; inset: -8px -4px; }
+.cc-pick { min-height: 40px; padding-top: 0; padding-bottom: 0; }
+.cc-pick select { inset: -4px 0; height: auto; }
+.dist-chips .chip, .plan-lv .chip, .plan-card .plan-lv .chip { min-height: 44px; }
+.help-btn { position: relative; }
+.help-btn::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+.map-pin::after { content: ""; position: absolute; inset: -11px; border-radius: 50%; }
+.map-pin.map-many::after { inset: -6px; }
+.tag { font-size: 12px; }
+.tag-city { color: #6FD3C4; }
+.btn-danger { background: #C23350; border-color: #C23350; color: #FFFFFF; }
+.btn-danger:hover { background: #D03C5A; }
+.app button:not(:disabled):active, .app a.btn:active, .app [role=button]:active { filter: brightness(.86); transition: filter .08s ease; }
+.toast.toast-act { display: flex; align-items: center; gap: 14px; padding: 6px 6px 6px 18px; pointer-events: auto; }
+.toast-btn { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--ochre); color: #1B1405; font: 700 14px/1 inherit; cursor: pointer; flex: none; }
+.cd-yr { font-size: 11px; }
+.cd-mon, .stat-lab, .lab, .bell-days, .month-n, .plan-l, .pack-l, .ct-l, .wx-l, .goal-l, .home-ach-l, .ach-sec, .chal-lbl, .map-list-h .mono-l, .cs-l, .wx-line b, .hc-stats span, .hc-count span, .rr-date span, .det-res-grid dt, .chal-runs { font-size: 11.5px; }
+.ach-pt, .hms-hint { font-size: 11px; }
+@media (max-width: 360px) { .app .ach-n { font-size: 11.5px; letter-spacing: 0; } }
+.app [data-testid=f-reset-inline] { min-height: 40px; }
+
 `;
