@@ -2823,7 +2823,7 @@ function SecHead({ children, link, onLink, testid }) {
   );
 }
 
-function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOpen, onFind, onAdd, onStats, countryCount, onNew, newSeen, onFeedback, onShare, chal, onChal, ach, wx, goal, onGoal, chalTease }) {
+function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOpen, onFind, onAdd, onStats, countryCount, onNew, newSeen, onFeedback, onShare, chal, onChal, onChalAll, ach, wx, goal, onGoal, chalTease }) {
   const t = useT();
   const lang = useLang();
   const next = stats.upcoming;
@@ -2894,7 +2894,7 @@ function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOp
 
       {chal && chal.list.length > 0 && (
         <section data-testid="home-chal">
-          <SecHead link={t.chalAll} onLink={onChal}>{t.chalHomeH}</SecHead>
+          <SecHead link={t.chalAll} onLink={onChalAll || onChal}>{t.chalHomeH}</SecHead>
           <div className="home-chal">{chal.list.slice(0, 2).map((c) => <ChalSafe key={c.code}><ChallengeCard c={c} uid={chal.uid} /></ChalSafe>)}</div>
         </section>
       )}
@@ -5440,6 +5440,17 @@ export default function App() {
   const [goalEdit, setGoalEdit] = useState(false);
   const achState = useAchievements(races, state.tracking, chal.wins);
   const openAch = useCallback(() => { setProfSub("ach"); setTab("profile"); try { window.scrollTo(0, 0); } catch {} }, []);
+  // „Svi izazovi" vodi pravo na karticu Izazovi prijatelja (Profil › Dostignuća), bez skrolovanja ručno.
+  const openChal = useCallback(() => {
+    setProfSub("ach"); setTab("profile");
+    let n = 0;
+    const go = () => {
+      const z = document.querySelector('[data-testid="chal-zone"]');
+      if (z) { const y = z.getBoundingClientRect().top + window.scrollY - 12; try { window.scrollTo({ top: Math.max(0, y), behavior: "auto" }); } catch { window.scrollTo(0, y); } }
+      else if (n++ < 20) requestAnimationFrame(go);
+    };
+    requestAnimationFrame(go);
+  }, []);
   const stats = useMemo(() => {
     let km = 0, gain = 0, done = 0, reg = 0;
     for (const [id, e] of Object.entries(state.tracking)) {
@@ -5790,6 +5801,7 @@ export default function App() {
             onShare={setShareCard}
             chal={chal}
             onChal={openAch}
+            onChalAll={openChal}
             ach={achState.ach}
             wx={nextWx}
             goal={goal}
@@ -5955,7 +5967,7 @@ export default function App() {
           onFeedback={() => { setShowNew(false); setShowFb(true); }}
           onMap={() => { setShowNew(false); setView("map"); goTab("races"); }}
           onPlan={() => { setShowNew(false); goTab("races"); }}
-          onChal={() => { setShowNew(false); openAch(); setTimeout(() => { const z = document.querySelector('[data-testid="chal-zone"]'); if (z) z.scrollIntoView({ block: "start", behavior: "smooth" }); }, 350); }}
+          onChal={() => { setShowNew(false); openChal(); }}
           onClose={closeNew}
         />
       )}
@@ -7090,7 +7102,6 @@ select.input option { font-style: normal; color: initial; }
 .vt-btn:first-child { border-radius: 12px 0 0 12px; } .vt-btn:last-child { border-radius: 0 12px 12px 0; border-left: 0; }
 .vt-btn.on { background: var(--ochre); border-color: var(--ochre); color: #1B1405; }
 .vt-btn:focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
-.lang-btn { position: relative; }
 .lang-btn::after { content: ""; position: absolute; inset: -8px -4px; }
 .cc-pick { min-height: 40px; padding-top: 0; padding-bottom: 0; }
 .cc-pick select { inset: -4px 0; height: auto; }
@@ -7111,5 +7122,28 @@ select.input option { font-style: normal; color: initial; }
 .ach-pt, .hms-hint { font-size: 11px; }
 @media (max-width: 360px) { .app .ach-n { font-size: 11.5px; letter-spacing: 0; } }
 .app [data-testid=f-reset-inline] { min-height: 40px; }
+.tb-row2 { max-width: 1080px; margin: 0 auto; padding: 0 18px 10px; }
+.tb-row2 .view-tg { flex: 1; max-width: none; padding: 0; }
+@media (max-width: 620px) { .tb-row2 { padding: 0 14px 10px; } }
+.pill-interested { background: rgba(122,162,255,.14); color: #9DBBFF; border-color: rgba(122,162,255,.45); }
+.ach-zone .ach-sub { margin: 8px 0 26px; line-height: 1.45; }
+.ach-zone .ach-grid { gap: 28px 8px; }
+.ach-zone .ach { gap: 10px; }
+.ach-zone .ach-p { margin-top: 2px; }
+.ach-zone .ach-sec { margin: 38px 0 14px; }
+.ach-zone .ach-tier { margin-bottom: 14px; padding: 14px; }
+@media (max-width: 360px) { .ach-zone .ach-grid { gap: 24px 4px; } }
+/* ---- ujednačeni razmaci ---- */
+.app .tab-pane > * { margin-top: 0; margin-bottom: 0; }
+.tab-pane .backup-zone, .tab-pane .danger-zone { margin: 0 0 16px; }
+.tab-pane section > .backup-zone:last-child, .tab-pane section > .danger-zone:last-child { margin-bottom: 0; }
+.app .bell-h { margin-bottom: 12px; line-height: 1.2; }
+.app .bell-note { margin-top: 12px; line-height: 1.5; }
+.tb-row2 { padding-top: 4px; }
+.app [data-testid=f-reset-inline] { margin: 2px 0; }
+.plan-card .plan-lv { margin-bottom: 4px; }
+.plan-card .plan-foot { margin-top: 14px; }
+.plan-card .plan-foot + .plan-foot, .plan-card .plan-hint + .plan-foot { margin-top: 8px; }
+.app .det-body > .plan-card, .app .det-body > .pack-card, .app .det-body > .wx-card { margin-top: 0; margin-bottom: 0; }
 
 `;
