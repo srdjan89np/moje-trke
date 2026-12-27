@@ -878,4 +878,12 @@ module.exports = {
   "spartan-santa-susanna-kids-2027": "https://hr.spartan.com/hr/races/santa-susanna-barcelona",
   "tough-mudder-london-west-2027": "https://uk.toughmudder.com/events/london-west/",
   "worlds-toughest-mudder-2027": "https://toughmudder.co.uk/events/worlds-toughest-mudder/",
+  // --- trcanje.rs/kalendar, 26.12.2026 ---
+  "ranchstorm-2027": "https://myrace.rs/eventzs/2027-03-06-ranchstorm-2027/",
+  "first-challenge-run-2027": "https://myrace.rs/eventzs/2027-05-09-first-challenge-run-7-7-2027/",
+  "somborski-polumaraton-2027": "https://trcanje.rs/event/somborski-polumaraton",
+  "stari-vinogradi-trail-2027": "https://myrace.rs/eventzs/2027-06-06/",
+  "trka-kroz-sumarice-2027": "https://myrace.rs/eventzs/2027-08-22-trka-kroz-sumarice/",
+  "ultimate-ocr-2027": "https://ultimateocr.rs/",
+  "stazama-prirode-2027": "https://nasestaniste.rs/",
 };

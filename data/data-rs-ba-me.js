@@ -19,7 +19,7 @@ module.exports = [
   ["jesenji-fg-maraton", "Jesenji planinarski maraton na Fruškoj gori", "Popovica, Novi Sad", "RS", "trail", "2026-10-17", [[25,0],[10,0],[5,0]]],
   ["kamenica-trejl-2", "Kamenica Trejl 2", "Kamenica, Niš", "RS", "trail", "2026-10-18", [[20.7,807],[5.6,243]]],
   ["povlen-trail", "Povlen Trail", "Povlen", "RS", "trail", "2026-10-18", [[27,1010],[18,0],[12,0]]],
-  ["viking-challenge", "Viking Challenge Trail", "Fruška gora", "RS", "trail", "2026-10-24", []],
+  ["viking-challenge", "Viking Challenge Trail", "Fruška gora", "RS", "trail", "2026-10-24", [[7,0]]],
   ["salamander", "Salamander Trail", "Rudo", "BA", "trail", "2026-10-24", [[21.5,1050],[12,600]]],
   ["nocni-vrijesak", "Noćni Vrijesak Trail", "Bihać, Plješevica", "BA", "trail", "2026-10-24", [[14,760]]],
   ["ovcar", "Ovčar", "Ovčarska Banja", "RS", "trail", "2026-10-24", []],
@@ -221,7 +221,7 @@ module.exports = [
   ["leskovacki-polumaraton-2026", "Leskovački polumaraton", "Leskovac", "RS", "city", "2026-11-01", [[21.097,0],[10,0],[3,0]]],
   ["balkan-express-run-2026", "Balkan Express Run", "Pančevo", "RS", "city", "2026-11-07", [[10,0],[5,0]]],
   ["kids-express-run-2026", "Kids Express Run (dečja trka)", "Pančevo", "RS", "city", "2026-11-07", [[1,0]]],
-  ["plavi-krug-oko-ade-2026", "Plavi krug oko Ade", "Beograd", "RS", "city", "2026-11-08", [[42.195,0]]],
+  ["plavi-krug-oko-ade-2026", "Plavi krug oko Ade", "Beograd", "RS", "city", "2026-11-08", [[42.195,0],[7.7,0]]],
   ["beogradski-polumaraton-2026", "Sava osiguranje Beogradski polumaraton", "Beograd", "RS", "city", "2026-11-22", [[21.097,0],[10,0]]],
   ["zimski-polumaraton-fratric-2026", "Zimski polumaraton – Memorijal Prof. dr Franja Fratrić", "Novi Sad", "RS", "city", "2026-12-06", [[21.097,0],[5,0]]],
   ["reciklazni-maraton-2026", "Reciklažni maraton", "Novi Sad", "RS", "city", "2026-12-13", [[42.195,0],[21.097,0]]],
@@ -399,4 +399,13 @@ module.exports = [
   // --- Ažuriranje 25.12.2026 ---
   ["trcimo-za-srpsku-2027", "Trčimo za Srpsku", "Banjaluka", "BA", "city", "2027-01-10", [[5,0]]],
   ["trcimo-za-srpsku-decja-2027", "Trčimo za Srpsku – dečje trke", "Banjaluka", "BA", "city", "2027-01-10", [[0.5,0],[0.2,0]]],
+  // --- trcanje.rs/kalendar, 26.12.2026 ---
+  ["ranchstorm-2027", "Ranchstorm (OCR)", "Ergela Kelebija", "RS", "trail", "2027-03-06", [[5,0]]],
+  ["first-challenge-run-2027", "First Challenge Run 7.7", "Beograd", "RS", "city", "2027-05-09", [[7.7,0]]],
+  ["somborski-polumaraton-2027", "47. Somborski polumaraton", "Sombor", "RS", "city", "2027-05-16", [[21.097,0],[14,0],[7,0]]],
+  ["stari-vinogradi-trail-2027", "Stari vinogradi trail", "Kovačica", "RS", "trail", "2027-06-06", [[17,0],[8,0]]],
+  ["trka-kroz-sumarice-2027", "Trka kroz Šumarice", "Kragujevac", "RS", "city", "2027-08-22", [[5,0]]],
+  ["ultimate-ocr-2027", "Ultimate OCR 8.0 (OCR)", "Kalemegdan, Beograd", "RS", "trail", "2027-03-20", [[5,0],[3,0]]],
+  ["drina-trail-2027", "Drina Trail", "Kravica, Bratunac", "BA", "trail", "2027-05-09", [[17,640],[7,0]]],
+  ["stazama-prirode-2027", "Stazama prirode (OCR)", "Koliba Grza, Paraćin", "RS", "trail", "2027-06-19", [[14,0],[8,0]]],
 ];

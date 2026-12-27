@@ -1074,4 +1074,7 @@ module.exports = {
   "Kitaj|AT": [47.21, 11.02],
   "Erding|DE": [48.31, 11.91],
   "Nirburg|DE": [50.34, 6.95],
+  "Ergela Kelebija|RS": [46.17, 19.61],
+  "Kovačica|RS": [45.11, 20.62],
+  "Kragujevac|RS": [44.01, 20.91],
 };
