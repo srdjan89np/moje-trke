@@ -85,6 +85,36 @@ const intlName = (c, lang) => {
   }
   return INTL_NAMES[key];
 };
+/* ---- rok za prijavu, u blizini, prijatelji ---- */
+const isDayS = (x) => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x);
+// Rok za prijavu i poskupljenje kotizacije (data/data-rokovi.js): samo dok trka nije prošla.
+function regInfo(race) {
+  if (!race || daysUntil(race.date) < 0) return null;
+  const end = isDayS(race.regEnd) && race.regEnd <= race.date ? race.regEnd : null;
+  const fee = isDayS(race.feeUp) && race.feeUp <= race.date ? race.feeUp : null;
+  const endIn = end ? daysUntil(end) : null, feeIn = fee ? daysUntil(fee) : null;
+  if ((endIn === null || endIn < 0) && (feeIn === null || feeIn < 0)) return null;
+  return { end: endIn !== null && endIn >= 0 ? end : null, endIn: endIn !== null && endIn >= 0 ? endIn : null, fee: feeIn !== null && feeIn >= 0 ? fee : null, feeIn: feeIn !== null && feeIn >= 0 ? feeIn : null };
+}
+const dmLabel = (day, lang) => { const d = parseDate(day); return lang === "sr" ? `${d.getDate()}. ${MONTHS.sr[d.getMonth()]}` : `${d.getDate()} ${MONTHS.en[d.getMonth()]}`; };
+const NEAR_KEY = "trke-blizu-1";
+const NEAR_CITIES = [["Beograd", "Belgrade", 44.8176, 20.4633], ["Novi Sad", "Novi Sad", 45.2671, 19.8335], ["Niš", "Niš", 43.3209, 21.8958], ["Kragujevac", "Kragujevac", 44.0128, 20.9114], ["Subotica", "Subotica", 46.1003, 19.6656], ["Zrenjanin", "Zrenjanin", 45.3816, 20.3686], ["Pančevo", "Pančevo", 44.8708, 20.6403], ["Čačak", "Čačak", 43.8914, 20.3497], ["Kraljevo", "Kraljevo", 43.7258, 20.6894], ["Novi Pazar", "Novi Pazar", 43.1367, 20.5122], ["Šabac", "Šabac", 44.7489, 19.6908], ["Valjevo", "Valjevo", 44.2751, 19.8982], ["Užice", "Užice", 43.8586, 19.8488], ["Zlatibor", "Zlatibor", 43.7297, 19.7006], ["Leskovac", "Leskovac", 42.9981, 21.9461], ["Vranje", "Vranje", 42.5514, 21.9003], ["Sombor", "Sombor", 45.7742, 19.1122], ["Smederevo", "Smederevo", 44.6656, 20.9281], ["Stara Pazova", "Stara Pazova", 44.9853, 20.1606], ["Sarajevo", "Sarajevo", 43.8563, 18.4131], ["Banja Luka", "Banja Luka", 44.7722, 17.191], ["Podgorica", "Podgorica", 42.4304, 19.2594], ["Zagreb", "Zagreb", 45.815, 15.9819], ["Ljubljana", "Ljubljana", 46.0569, 14.5058], ["Skoplje", "Skopje", 41.9981, 21.4254], ["London", "London", 51.5072, -0.1276], ["Manchester", "Manchester", 53.4808, -2.2426], ["Birmingham", "Birmingham", 52.4862, -1.8904], ["Edinburg", "Edinburgh", 55.9533, -3.1883]];
+function nearLoad() { try { const o = JSON.parse(localStorage.getItem(NEAR_KEY) || "null"); if (o && [0, 25, 50, 100].includes(o.r)) return { r: o.r, at: o.at && typeof o.at.lat === "number" && typeof o.at.lon === "number" ? o.at : null }; } catch {} return { r: 0, at: null }; }
+function nearSave(o) { try { localStorage.setItem(NEAR_KEY, JSON.stringify(o)); } catch {} }
+function distKm(a, b) {
+  const R = 6371, rad = Math.PI / 180;
+  const dLat = (b[0] - a[0]) * rad, dLon = (b[1] - a[1]) * rad;
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(x)));
+}
+const NearCtx = React.createContext(null);
+// Prijatelji: koje predstojeće trke je korisnik prijavio — deli se samo sa članovima njegovih izazova.
+const FR_SHARE_KEY = "trke-deli-trke";
+const frShareOn = () => { try { return localStorage.getItem(FR_SHARE_KEY) !== "0"; } catch { return true; } };
+function myUpRaces(races, tracking) {
+  if (!frShareOn()) return "";
+  return races.filter((r) => tracking[r.id]?.status === "registered" && daysUntil(r.date) >= 0).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 15).map((r) => r.id).join(",").slice(0, 1200);
+}
 const CYR = { а: "a", б: "b", в: "v", г: "g", д: "d", ђ: "dj", е: "e", ж: "z", з: "z", и: "i", ј: "j", к: "k", л: "l", љ: "lj", м: "m", н: "n", њ: "nj", о: "o", п: "p", р: "r", с: "s", т: "t", ћ: "c", у: "u", ф: "f", х: "h", ц: "c", ч: "c", џ: "dz", ш: "s" };
 // Mala slova, bez kvačica (š→s, č/ć→c, ž→z, đ→dj), ćirilica u latinicu, samo slova i brojevi.
 const searchFold = (x) => String(x || "").toLowerCase().replace(/[\u0400-\u04ff]/g, (ch) => CYR[ch] ?? ch).replace(/đ/g, "dj").replace(/dž/g, "dz")
@@ -183,7 +213,7 @@ const STR = {
     addRace: "+ Dodaj trku",
     statDone: "istrčano", statReg: "prijave", statKm: "kilometara", statGain: "uspon",
     statRaces: (n) => `${n} ${srPl(n, "trka", "trke", "trka")}`,
-    search: "Traži trku ili mesto…", searchAria: "Traži trku ili mesto",
+    search: "Traži trku…", searchAria: "Traži trku ili mesto",
     country: "Zemlja", allCountries: "Sve zemlje",
     month: "Mesec", allMonths: "Svi meseci",
     filters: "Filteri", all: "Sve", trail: "Trail", city: "Asfalt",
@@ -213,7 +243,7 @@ const STR = {
     hcH: "Povezane aplikacije", hcP: "Poveži Health Connect i aplikacija će posle trke sama pronaći tvoje trčanje i ponuditi da upiše vreme i kilometre.", hcConnect: "Poveži Health Connect", hcPriv: "Čita samo trčanja (datum, km, vreme). Trčanja se ne šalju na server — u izazovu „Sva trčanja” deli se samo zbir kilometara.", hcNeed: "Za povezivanje treba besplatna aplikacija Health Connect (Google). Instaliraj je, pa se vrati i dodirni „Poveži Health Connect“.", hcGet: "Instaliraj Health Connect",
     hcOn: "Povezano sa Health Connect", hcAuto: "Predloži rezultat posle trke", hcAutoP: "Na dan trke traži trčanje iz povezanih aplikacija", hcLast: "Poslednje trčanje", hcNone: "Nema trčanja u poslednjih 30 dana.", hcOff: "Prekini vezu",
     toastHcOn: "Health Connect je povezan.", toastHcOff: "Veza je prekinuta. Dozvolu možeš da ukloniš i u Health Connect-u.", hcInstall: "Instaliraj Health Connect sa Google Play-a, pa pokušaj ponovo.", hcDenied: "Dozvola nije data.", hcErr: "Health Connect trenutno ne odgovara.",
-    hcImport: "Uvezi iz Health Connect", hcTake: "Uzmi", hcNoRuns: "Za taj dan nema aktivnosti u Health Connect-u. Proveri da li aplikacija kojom snimaš (Samsung Health, Strava…) upisuje vežbanje u Health Connect.", hcReadErr: "Health Connect nije dao podatke. Proveri dozvole: Health Connect › Dozvole aplikacija › Moje trke › Vežbanje i Razdaljina.", hcOpenSet: "Otvori Health Connect", hcChk: "Proveri Health Connect", hcChkPerm: "Dozvola za vežbanje", hcChkYes: "data", hcChkNo: "nije data", hcChkErr: "Greška", hcChkN: (n) => `Aktivnosti u poslednjih 30 dana: ${n}`, hcChkNone: "Health Connect nije vratio nijednu aktivnost. Otvori Health Connect › Podaci i pristup › Vežbanje i proveri da li se trčanje tamo vidi — ako ne, uključi upis u Health Connect u aplikaciji kojom snimaš (Samsung Health › Podešavanja › Health Connect, Strava › Podešavanja › Health Connect).", hcRun: "Trčanje", hcActT: { RUNNING: "Trčanje", RUNNING_TREADMILL: "Traka", HIKING: "Planinarenje", WALKING: "Hodanje", OTHER: "Aktivnost", HIGH_INTENSITY_INTERVAL_TRAINING: "Intervalni trening", BIKING: "Vožnja bicikla" }, hcFound: "Pronađeno trčanje", hcTimeL: "vreme", hcLegIn: "Deonica u aplikaciji:", hcLog: "Upiši rezultat", hcNot: "Nije to",
+    hcImport: "Uvezi iz Health Connect", hcTake: "Uzmi", hcNoRuns: "Za taj dan nema trčanja u Health Connect-u. Proveri da li aplikacija kojom snimaš (Samsung Health, Strava…) upisuje vežbanje u Health Connect.", hcReadErr: "Health Connect nije dao podatke. Proveri dozvole: Health Connect › Dozvole aplikacija › Moje trke › Vežbanje i Razdaljina.", hcOpenSet: "Otvori Health Connect", hcChk: "Proveri Health Connect", hcChkPerm: "Dozvola za vežbanje", hcChkYes: "data", hcChkNo: "nije data", hcChkErr: "Greška", hcChkN: (n) => `Aktivnosti u poslednjih 30 dana: ${n}`, hcChkNone: "Health Connect nije vratio nijednu aktivnost. Otvori Health Connect › Podaci i pristup › Vežbanje i proveri da li se trčanje tamo vidi — ako ne, uključi upis u Health Connect u aplikaciji kojom snimaš (Samsung Health › Podešavanja › Health Connect, Strava › Podešavanja › Health Connect).", hcRun: "Trčanje", hcActT: { RUNNING: "Trčanje", RUNNING_TREADMILL: "Traka", HIKING: "Planinarenje", WALKING: "Hodanje", OTHER: "Aktivnost", HIGH_INTENSITY_INTERVAL_TRAINING: "Intervalni trening", BIKING: "Vožnja bicikla" }, hcFound: "Pronađeno trčanje", hcTimeL: "vreme", hcLegIn: "Deonica u aplikaciji:", hcLog: "Upiši rezultat", hcNot: "Nije to",
     rateH: "Sviđa ti se aplikacija?", rateP: "Ocena na Google Play-u mnogo pomaže — tako i drugi trkači pronalaze aplikaciju. Traje 10 sekundi.", rateYes: "Oceni", rateNo: "Imam predlog", rateLater: "Kasnije",
     wxH: "Vreme na dan trke", wxUpd: "Prognoza se osvežava svakog dana · Open-Meteo", wxRain: (p) => `Kiša ${p}%`, wxWind: (w) => `Vetar ${w} km/h`,
     wxTipHot: "Biće toplo — pij vodu i kreni lakše.", wxTipCold: "Hladno na startu — slojevi, kapa i rukavice.", wxTipRain: "Moguća kiša — kapa i suva odeća za posle trke.", wxTipWind: "Jak vetar — čuvaj snagu na otvorenim delovima.", wxTipOk: "Idealno za trčanje.",
@@ -354,7 +384,7 @@ const STR = {
     toastSaved: (t) => `Rezultat sačuvan: ${t}`,
     toastAdded: "Trka dodata u kalendar.", toastFixed: "Podaci ispravljeni.",
     toastRestored: "Vraćeni originalni podaci.", toastDeleted: "Trka obrisana.",
-    toastCleared: "Uklonjeno iz tvoje sezone.", undo: "Vrati", toastWiped: "Sve obrisano.",
+    toastCleared: "Uklonjeno iz tvoje sezone.", undo: "Vrati", regDo: (d, n) => n === 0 ? `Prijave se zatvaraju danas (${d})` : n === 1 ? `Prijave do ${d} — još 1 dan` : `Prijave do ${d} — još ${n} dana`, feeUpL: (d) => `Kotizacija raste ${d}`, regSoonH: (n) => n === 0 ? "Prijava se zatvara danas" : n === 1 ? "Prijava se zatvara sutra" : `Prijava se zatvara za ${n} dana`, feeSoonH: (n) => n <= 0 ? "Kotizacija raste od danas" : n === 1 ? "Kotizacija raste sutra" : `Kotizacija raste za ${n} dana`, regSoonMore: (n) => `+ još ${n}`, regSignUp: "Prijavi se ↗", regNoteTitle: "Rok za prijavu", regNoteBody: (name, d, n) => `${name} — prijave do ${d}${n === 1 ? " (sutra)" : n > 1 ? ` (još ${n} dana)` : ""}.`, feeNoteBody: (name, d) => `${name} — kotizacija raste ${d}.`, nearLbl: "U blizini", nearMe: "Moja lokacija", nearMeLbl: "tvoje lokacije", nearPick: "ili izaberi grad…", nearFrom: (r, l) => `Trke do ${r} km od ${l}.`, nearNeed: "Dozvoli lokaciju ili izaberi grad.", nearDenied: "Lokacija nije dostupna — izaberi grad.", nearKm: (k) => `${k} km od tebe`, frH: "Prijatelji na trkama", frP: "Trke na koje su se prijavili prijatelji iz tvojih izazova.", frShare: "Prikaži prijateljima na koje trke sam prijavljen", frShareP: "Vide ih samo članovi tvojih izazova.", frGoing: (names) => `Idu i: ${names}`, frTogether: "Idemo zajedno", frNone: "Kad se prijatelji iz izazova prijave na trku, videćeš ih ovde.", frYou: "i ti", toastWiped: "Sve obrisano.",
     supTitle: "Podrži autora",
     supBody: "Moje trke su besplatne i bez pretplate. Ako ti aplikacija pomaže, pogledaj kratku reklamu — nema ograničenja, možeš koliko god puta želiš.",
     supBtn: "Pogledaj reklamu",
@@ -425,7 +455,7 @@ const STR = {
     addRace: "+ Add race",
     statDone: "finished", statReg: "entries", statKm: "kilometres", statGain: "climbed",
     statRaces: (n) => `${n} ${n === 1 ? "race" : "races"}`,
-    search: "Search race or place…", searchAria: "Search race or place",
+    search: "Search races…", searchAria: "Search race or place",
     country: "Country", allCountries: "All countries",
     month: "Month", allMonths: "All months",
     filters: "Filters", all: "All", trail: "Trail", city: "Road",
@@ -455,7 +485,7 @@ const STR = {
     hcH: "Connected apps", hcP: "Connect Health Connect and after a race the app finds your run by itself and offers to log your time and distance.", hcConnect: "Connect Health Connect", hcPriv: "Reads runs only (date, km, time). Runs are not sent to a server — an “All runs” challenge shares only your kilometre total.", hcNeed: "Connecting needs the free Health Connect app (by Google). Install it, then come back and tap “Connect Health Connect”.", hcGet: "Install Health Connect",
     hcOn: "Connected to Health Connect", hcAuto: "Suggest a result after a race", hcAutoP: "On race day, looks for a run from your connected apps", hcLast: "Last run", hcNone: "No runs in the last 30 days.", hcOff: "Disconnect",
     toastHcOn: "Health Connect connected.", toastHcOff: "Disconnected. You can also remove the permission in Health Connect.", hcInstall: "Install Health Connect from Google Play, then try again.", hcDenied: "Permission not granted.", hcErr: "Health Connect isn't responding right now.",
-    hcImport: "Import from Health Connect", hcTake: "Use", hcNoRuns: "No activities in Health Connect on that day. Check that the app you record with (Samsung Health, Strava…) writes exercise to Health Connect.", hcReadErr: "Health Connect returned no data. Check permissions: Health Connect › App permissions › Moje trke › Exercise and Distance.", hcOpenSet: "Open Health Connect", hcChk: "Check Health Connect", hcChkPerm: "Exercise permission", hcChkYes: "granted", hcChkNo: "not granted", hcChkErr: "Error", hcChkN: (n) => `Activities in the last 30 days: ${n}`, hcChkNone: "Health Connect returned no activities. Open Health Connect › Data and access › Exercise and check the run is there — if not, turn on writing to Health Connect in the app you record with (Samsung Health › Settings › Health Connect, Strava › Settings › Health Connect).", hcRun: "Run", hcActT: { RUNNING: "Run", RUNNING_TREADMILL: "Treadmill", HIKING: "Hike", WALKING: "Walk", OTHER: "Activity", HIGH_INTENSITY_INTERVAL_TRAINING: "Intervals", BIKING: "Ride" }, hcFound: "Run found", hcTimeL: "time", hcLegIn: "Distance in the app:", hcLog: "Log result", hcNot: "Not this one",
+    hcImport: "Import from Health Connect", hcTake: "Use", hcNoRuns: "No runs in Health Connect on that day. Check that the app you record with (Samsung Health, Strava…) writes exercise to Health Connect.", hcReadErr: "Health Connect returned no data. Check permissions: Health Connect › App permissions › Moje trke › Exercise and Distance.", hcOpenSet: "Open Health Connect", hcChk: "Check Health Connect", hcChkPerm: "Exercise permission", hcChkYes: "granted", hcChkNo: "not granted", hcChkErr: "Error", hcChkN: (n) => `Activities in the last 30 days: ${n}`, hcChkNone: "Health Connect returned no activities. Open Health Connect › Data and access › Exercise and check the run is there — if not, turn on writing to Health Connect in the app you record with (Samsung Health › Settings › Health Connect, Strava › Settings › Health Connect).", hcRun: "Run", hcActT: { RUNNING: "Run", RUNNING_TREADMILL: "Treadmill", HIKING: "Hike", WALKING: "Walk", OTHER: "Activity", HIGH_INTENSITY_INTERVAL_TRAINING: "Intervals", BIKING: "Ride" }, hcFound: "Run found", hcTimeL: "time", hcLegIn: "Distance in the app:", hcLog: "Log result", hcNot: "Not this one",
     rateH: "Enjoying the app?", rateP: "A rating on Google Play helps a lot — it's how other runners find the app. It takes 10 seconds.", rateYes: "Rate it", rateNo: "I have a suggestion", rateLater: "Later",
     wxH: "Race-day weather", wxUpd: "Forecast updates every day · Open-Meteo", wxRain: (p) => `Rain ${p}%`, wxWind: (w) => `Wind ${w} km/h`,
     wxTipHot: "It'll be warm — drink and start easy.", wxTipCold: "Cold at the start — layers, hat and gloves.", wxTipRain: "Rain likely — a cap and dry clothes for after.", wxTipWind: "Strong wind — save energy on exposed parts.", wxTipOk: "Ideal running weather.",
@@ -596,7 +626,7 @@ const STR = {
     toastSaved: (t) => `Result saved: ${t}`,
     toastAdded: "Race added to the calendar.", toastFixed: "Details updated.",
     toastRestored: "Original details restored.", toastDeleted: "Race deleted.",
-    toastCleared: "Removed from your season.", undo: "Undo", toastWiped: "Everything erased.",
+    toastCleared: "Removed from your season.", undo: "Undo", regDo: (d, n) => n === 0 ? `Entries close today (${d})` : n === 1 ? `Entries until ${d} — 1 day left` : `Entries until ${d} — ${n} days left`, feeUpL: (d) => `Entry fee goes up ${d}`, regSoonH: (n) => n === 0 ? "Entries close today" : n === 1 ? "Entries close tomorrow" : `Entries close in ${n} days`, feeSoonH: (n) => n <= 0 ? "Entry fee goes up today" : n === 1 ? "Entry fee goes up tomorrow" : `Entry fee goes up in ${n} days`, regSoonMore: (n) => `+ ${n} more`, regSignUp: "Sign up ↗", regNoteTitle: "Entry deadline", regNoteBody: (name, d, n) => `${name} — entries until ${d}${n === 1 ? " (tomorrow)" : n > 1 ? ` (${n} days left)` : ""}.`, feeNoteBody: (name, d) => `${name} — entry fee goes up ${d}.`, nearLbl: "Nearby", nearMe: "My location", nearMeLbl: "your location", nearPick: "or pick a city…", nearFrom: (r, l) => `Races within ${r} km of ${l}.`, nearNeed: "Allow location or pick a city.", nearDenied: "Location not available — pick a city.", nearKm: (k) => `${k} km away`, frH: "Friends at races", frP: "Races your challenge friends have entered.", frShare: "Show friends which races I've entered", frShareP: "Only members of your challenges see them.", frGoing: (names) => `Also going: ${names}`, frTogether: "Let's go together", frNone: "When friends from your challenges enter a race, you'll see them here.", frYou: "you too", toastWiped: "Everything erased.",
     supTitle: "Support the author",
     supBody: "Moje trke is free with no subscription. If the app helps you, watch a short ad — there's no limit, watch as many as you like.",
     supBtn: "Watch an ad",
@@ -1189,6 +1219,7 @@ function raceLook(race) {
 function RaceMeta({ race }) {
   const t = useT();
   const lang = useLang();
+  const nearAt = useContext(NearCtx);
   const cc = countryOf(race);
   const away = daysUntil(race.date);
   return (
@@ -1203,6 +1234,7 @@ function RaceMeta({ race }) {
         </svg>
         {away >= 0 ? <span className="away">{t.inDays(away)}</span> : <span className="away past">{t.pastRace}</span>}
       </span>
+      {nearAt && hasGeo(race) && <span className="nowrap near-km" data-testid="near-km">{t.nearKm(Math.max(1, Math.round(distKm(race.geo, [nearAt.lat, nearAt.lon]))))}</span>}
       {race.edited && <span className="tag tag-edt">{t.tagEdited}</span>}
       {race.unconfirmed && (
         <span className="tag tag-unc" title={t.uncTitle}>
@@ -1270,7 +1302,7 @@ function RaceCard({ race, entry, onOpen }) {
 }
 
 // Detalji trke: preko celog ekrana; ovde su sve akcije.
-function RaceDetail({ race, entry, tracking, onSet, onLeg, onClear, onEdit, onLog, onClose, onShare }) {
+function RaceDetail({ race, entry, tracking, onSet, onLeg, onClear, onEdit, onLog, onClose, onShare, friends, onTogether }) {
   const t = useT();
   const lang = useLang();
   const ref = useRef(null);
@@ -1347,6 +1379,11 @@ function RaceDetail({ race, entry, tracking, onSet, onLeg, onClear, onEdit, onLo
             <p className="det-date">{longDate}</p>
             <RaceMeta race={race} />
             {race.unconfirmed && <p className="hint det-note">{t.uncTitle}</p>}
+            {(() => { const ri = regInfo(race); if (!ri) return null; return (
+              <div className="det-reg" data-testid="det-reg">
+                {ri.end && <p className={ri.endIn <= 7 ? "warn" : ""}>{t.regDo(dmLabel(ri.end, lang), ri.endIn)}</p>}
+                {ri.fee && <p className={ri.feeIn <= 7 ? "warn" : ""}>{t.feeUpL(dmLabel(ri.fee, lang))}</p>}
+              </div>); })()}
           </section>
 
           <WeatherCard race={race} />
@@ -1362,6 +1399,13 @@ function RaceDetail({ race, entry, tracking, onSet, onLeg, onClear, onEdit, onLo
               ))}
             </div>
             <p className="hint det-hint">{t.statusHint}</p>
+            {friends && friends.length > 0 && away >= 0 && (
+              <div className="det-fr" data-testid="det-friends">
+                <div className="fr-avs" aria-hidden="true">{friends.slice(0, 4).map((n, i) => <span key={i} className={`fr-av fr-c${i % 4}`}>{(n || "?").slice(0, 1).toUpperCase()}</span>)}</div>
+                <p>{t.frGoing(friends.map((n) => n || t.cmpFriend).join(", "))}{status === "registered" ? ` · ${t.frYou}` : ""}</p>
+                {onTogether && <button type="button" className="btn btn-outline btn-sm" onClick={() => onTogether(race)} data-testid="fr-together">{t.frTogether}</button>}
+              </div>
+            )}
           </section>
 
           <section className="det-sec">
@@ -2115,6 +2159,7 @@ function chalClean(c) {
     const o = { n: typeof e.n === "string" ? e.n.slice(0, 30) : "" };
     for (const k of ["km", "s", "r"]) { const v = finNum(e[k]); if (v !== undefined) o[k] = v; }
     if (e.hc === 0 || e.hc === 1) o.hc = e.hc;
+    if (typeof e.up === "string" && e.up.length <= 1200) o.up = e.up;
     p[id] = o;
   }
   return {
@@ -2171,9 +2216,10 @@ function useChallenges(acct, races, tracking) {
         if (!c || !c.members.includes(uid)) continue;
         const mine = c.src === "all" ? await chalMineAll(c, races, tracking) : chalMine(c, races, tracking);
         const cur = (c.p && c.p[uid]) || {};
-        if (cur.km !== mine.km || cur.s !== mine.s || cur.r !== mine.r || cur.hc !== mine.hc) {
-          const p = { ...cur, ...mine };
-          await window.__cloud.merge("challenges/" + k, { p: { [uid]: p } });
+        const up = upNow();
+        const upChanged = up !== null && (cur.up || "") !== up;
+        if (cur.km !== mine.km || cur.s !== mine.s || cur.r !== mine.r || cur.hc !== mine.hc || upChanged) {
+          const p = await writeMine(k, cur, mine, up);
           c.p = { ...(c.p || {}), [uid]: p };
         }
         out.push({ ...c, code: k });
@@ -2184,12 +2230,27 @@ function useChallenges(acct, races, tracking) {
   }, [uid, races, tracking]);
   useEffect(() => { refresh(); }, [refresh]);
   const mineOf = (c) => (c.src === "all" ? chalMineAll(c, races, tracking) : chalMine(c, races, tracking));
+  // „up" (moje prijavljene trke) traže nova pravila na serveru; ako ih server još ne prima, upis ide bez njega.
+  function upNow() { return typeof window !== "undefined" && window.__noUp ? null : myUpRaces(races, tracking); }
+  async function writeMine(k, cur, mine, up) {
+    const base = { ...cur, ...mine };
+    if (up !== null) {
+      const p = { ...base, up };
+      try { await window.__cloud.merge("challenges/" + k, { p: { [uid]: p } }); return p; } catch { window.__noUp = 1; }
+    }
+    const p = { ...base }; delete p.up;
+    await window.__cloud.merge("challenges/" + k, { p: { [uid]: p } });
+    return p;
+  }
   const create = async ({ kind, end, race, raceName, src }) => {
     const code = chalCode();
     const c = { v: 1, kind, start: isoOf(new Date()), end, race: race || "", raceName: raceName || "", owner: uid, members: [uid], created: Date.now() };
     if (kind === "km" && src === "all") c.src = "all";
-    c.p = { [uid]: { n: await myName(), ...(await mineOf(c)) } };
-    await window.__cloud.set("challenges/" + code, c);
+    const e0 = { n: await myName(), ...(await mineOf(c)) };
+    const up0 = upNow();
+    c.p = { [uid]: up0 ? { ...e0, up: up0 } : e0 };
+    try { await window.__cloud.set("challenges/" + code, c); }
+    catch (er) { if (!up0) throw er; window.__noUp = 1; c.p = { [uid]: e0 }; await window.__cloud.set("challenges/" + code, c); }
     saveCodes([...codes().filter((x) => x !== code), code]);
     await refresh();
     return code;
@@ -2202,7 +2263,10 @@ function useChallenges(acct, races, tracking) {
     const m = c.members || [];
     if (!m.includes(uid)) {
       if (m.length >= CHAL_MAX) throw new Error("full");
-      await window.__cloud.merge("challenges/" + code, { members: [...m, uid], p: { [uid]: { n: await myName(), ...(await mineOf(c)) } } });
+      const e = { n: await myName(), ...(await mineOf(c)) };
+      const up = upNow();
+      try { await window.__cloud.merge("challenges/" + code, { members: [...m, uid], p: { [uid]: up ? { ...e, up } : e } }); }
+      catch (er) { if (!up) throw er; window.__noUp = 1; await window.__cloud.merge("challenges/" + code, { members: [...m, uid], p: { [uid]: e } }); }
     }
     saveCodes([...codes().filter((x) => x !== code), code]);
     await refresh();
@@ -2217,7 +2281,22 @@ function useChallenges(acct, races, tracking) {
     await refresh();
   };
   const wins = list.filter((c) => chalState(c, uid).win === 1).length;
-  return { list, uid, create, join, refresh, remove, wins };
+  // Trke prijatelja: id trke → imena članova izazova koji su se prijavili (bez mene).
+  const going = useMemo(() => {
+    const out = {}; const seen = {};
+    for (const c of list) for (const id of c.members || []) {
+      if (id === uid) continue;
+      const e = (c.p && c.p[id]) || {};
+      if (typeof e.up !== "string" || !e.up) continue;
+      for (const rid of e.up.split(",")) {
+        if (!rid) continue;
+        const key = rid + "|" + id; if (seen[key]) continue; seen[key] = 1;
+        (out[rid] = out[rid] || []).push(e.n || "");
+      }
+    }
+    return out;
+  }, [list, uid]);
+  return { list, uid, create, join, refresh, remove, wins, going };
 }
 
 function ChallengeCard({ c, uid, compact, chal, onToast, onShare }) {
@@ -2285,7 +2364,7 @@ function ChallengeCard({ c, uid, compact, chal, onToast, onShare }) {
   );
 }
 
-function ChallengeZone({ acct, chal, races, tracking, onSignIn, onToast, onShare }) {
+function ChallengeZone({ acct, chal, races, tracking, onSignIn, onToast, onShare, onOpen }) {
   const t = useT();
   const [mk, setMk] = useState(false);
   const [jn, setJn] = useState(false);
@@ -2318,21 +2397,64 @@ function ChallengeZone({ acct, chal, races, tracking, onSignIn, onToast, onShare
         <button type="button" className="btn btn-primary" onClick={() => setMk(true)} data-testid="chal-new">{t.chalNew}</button>
         <button type="button" className="btn btn-outline" onClick={() => setJn(true)} data-testid="chal-join">{t.chalHaveCode}</button>
       </div>
+      {chal.list.length > 0 && <FriendsRaces chal={chal} races={races} tracking={tracking} onOpen={onOpen} />}
       {mk && <NewChallengeSheet chal={chal} races={races} tracking={tracking} onToast={onToast} onShare={onShare} onClose={() => setMk(false)} />}
       {jn && <JoinChallengeSheet chal={chal} onToast={onToast} onClose={() => setJn(false)} />}
     </div>
   );
 }
 
-function NewChallengeSheet({ chal, races, tracking, onToast, onShare, onClose }) {
+
+// Izazovi › Prijatelji na trkama: predstojeće trke na koje su se prijavili članovi mojih izazova.
+function FriendsRaces({ chal, races, tracking, onOpen }) {
+  const t = useT();
+  const lang = useLang();
+  const [share, setShare] = useState(frShareOn);
+  const rows = useMemo(() => races.filter((r) => chal.going && chal.going[r.id] && daysUntil(r.date) >= 0).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 6), [races, chal.going]);
+  const toggle = () => { const v = !share; setShare(v); try { localStorage.setItem(FR_SHARE_KEY, v ? "1" : "0"); } catch {} chal.refresh && chal.refresh(); };
+  return (
+    <div className="fr-zone" data-testid="fr-zone">
+      <h3 className="fr-h">{t.frH}</h3>
+      <p className="dz-p">{t.frP}</p>
+      {rows.length ? (
+        <ul className="fr-list">
+          {rows.map((r) => {
+            const names = chal.going[r.id];
+            const d = parseDate(r.date);
+            return (
+              <li key={r.id}>
+                <button type="button" className="fr-row" onClick={() => onOpen && onOpen(r.id)} data-testid={`fr-${r.id}`}>
+                  <span className="rr-date"><b>{String(d.getDate()).padStart(2, "0")}</b><span>{MONTHS[lang][d.getMonth()]}</span></span>
+                  <span className="fr-tx"><b>{r.name}</b>
+                    <span className="fr-who"><span className="fr-avs" aria-hidden="true">{names.slice(0, 4).map((n, i) => <span key={i} className={`fr-av fr-c${i % 4}`}>{(n || "?").slice(0, 1).toUpperCase()}</span>)}</span>{names.map((n) => n || t.cmpFriend).join(", ")}{tracking[r.id]?.status === "registered" ? ` · ${t.frYou}` : ""}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : <p className="hint">{t.frNone}</p>}
+      <label className="hc-row fr-share">
+        <span>{t.frShare}<small>{t.frShareP}</small></span>
+        <input type="checkbox" className="hc-sw" checked={share} onChange={toggle} data-testid="fr-share" />
+      </label>
+    </div>
+  );
+}
+
+function NewChallengeSheet({ chal, races, tracking, onToast, onShare, onClose, initRace }) {
   const t = useT();
   useEscClose(onClose);
   const lang = useLang();
-  const [kind, setKind] = useState("km");
+  const [kind, setKind] = useState(initRace ? "race" : "km");
   const [end, setEnd] = useState("month");
   const [src, setSrc] = useState(hcAvail() ? "all" : "races");
-  const mine = useMemo(() => races.filter((r) => ["registered", "interested"].includes(tracking[r.id]?.status) && daysUntil(r.date) >= 0).sort((a, b) => a.date.localeCompare(b.date)), [races, tracking]);
-  const [race, setRace] = useState(mine[0] ? mine[0].id : "");
+  const mine = useMemo(() => {
+    const l = races.filter((r) => ["registered", "interested"].includes(tracking[r.id]?.status) && daysUntil(r.date) >= 0);
+    if (initRace && !l.some((r) => r.id === initRace.id)) l.push(initRace);
+    return l.sort((a, b) => a.date.localeCompare(b.date));
+  }, [races, tracking, initRace]);
+  const [race, setRace] = useState(initRace ? initRace.id : mine[0] ? mine[0].id : "");
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -2838,6 +2960,33 @@ function SecHead({ children, link, onLink, testid }) {
   );
 }
 
+
+// Početna: trke sa oznakom „Zanima me" kojima se za najviše 7 dana zatvara prijava ili raste kotizacija.
+function RegSoonCard({ races, tracking, onOpen }) {
+  const t = useT();
+  const lang = useLang();
+  const list = useMemo(() => races.filter((r) => tracking[r.id]?.status === "interested").map((r) => {
+    const ri = regInfo(r); if (!ri) return null;
+    const cand = [ri.endIn !== null && ri.endIn <= 7 ? { k: "end", n: ri.endIn, d: ri.end } : null, ri.feeIn !== null && ri.feeIn <= 7 ? { k: "fee", n: ri.feeIn, d: ri.fee } : null].filter(Boolean).sort((a, b) => a.n - b.n);
+    return cand.length ? { r, ...cand[0] } : null;
+  }).filter(Boolean).sort((a, b) => a.n - b.n), [races, tracking]);
+  if (!list.length) return null;
+  const x = list[0];
+  return (
+    <section className="reg-soon" data-testid="reg-soon">
+      <p className="reg-soon-k">{x.k === "end" ? t.regSoonH(x.n) : t.feeSoonH(x.n)}</p>
+      <h3 className="reg-soon-h">{x.r.name}</h3>
+      <RaceMeta race={x.r} />
+      <p className="reg-soon-d">{x.k === "end" ? t.regDo(dmLabel(x.d, lang), x.n) : t.feeUpL(dmLabel(x.d, lang))}</p>
+      <div className="hc-btns">
+        <button type="button" className="btn btn-outline" onClick={() => onOpen(x.r.id)}>{t.details}</button>
+        {safeReg(x.r.reg) && <a className="btn btn-primary" href={safeReg(x.r.reg)} target="_blank" rel="noopener noreferrer" data-testid="reg-soon-go">{t.regSignUp}</a>}
+      </div>
+      {list.length > 1 && <p className="reg-soon-more">{t.regSoonMore(list.length - 1)}: {list.slice(1, 4).map((y) => y.r.name).join(", ")}</p>}
+    </section>
+  );
+}
+
 function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOpen, onFind, onAdd, onStats, countryCount, onNew, newSeen, onFeedback, onShare, chal, onChal, onChalAll, ach, wx, goal, onGoal, chalTease }) {
   const t = useT();
   const lang = useLang();
@@ -2900,6 +3049,8 @@ function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOp
           </div>
         </section>
       )}
+
+      <RegSoonCard races={races} tracking={tracking} onOpen={onOpen} />
 
       {goal && <HomeGoalCard g={goal} onEdit={onGoal} />}
 
@@ -3398,7 +3549,7 @@ function mapFit(pts, w, h) {
   const z = Math.max(MAP_ZMIN, Math.min(MAP_ZMAX / 4, Math.min(w / (dw * pad), h / (dh * pad))));
   return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, z };
 }
-function RaceMap({ races, tracking, homeCC, onOpen }) {
+function RaceMap({ races, tracking, homeCC, onOpen, near }) {
   const t = useT();
   const lang = useLang();
   const box = useRef(null);
@@ -3433,14 +3584,19 @@ function RaceMap({ races, tracking, homeCC, onOpen }) {
     if (typeof ResizeObserver !== "undefined") { ro = new ResizeObserver(upd); ro.observe(el); } else window.addEventListener("resize", upd);
     return () => { if (ro) ro.disconnect(); else window.removeEventListener("resize", upd); };
   }, []);
+  // Krug „U blizini": poluprečnik u jedinicama mape (Merkator čuva oblik kruga).
+  const ring = near && near.at && near.r ? { x: mercX(near.at.lon), y: mercY(near.at.lat), rr: (near.r / (111.32 * Math.cos((near.at.lat * Math.PI) / 180))) * (MAP_S / 360) } : null;
   const fitAll = useCallback((pref) => {
+    if (ring) { setV(mapFit([[ring.x - ring.rr, ring.y - ring.rr], [ring.x + ring.rr, ring.y + ring.rr]], size.w, size.h)); setPick(null); return; }
     const home = pref ? geo.filter((g) => countryOf(g.r) === homeCC) : [];
     const src = home.length >= 3 ? home : geo;
     setV(mapFit(src.map((g) => [g.x, g.y]), size.w, size.h)); setPick(null);
-  }, [geo, homeCC, size.w, size.h]);
+  }, [geo, homeCC, size.w, size.h, ring && ring.x, ring && ring.y, ring && ring.rr]); // eslint-disable-line react-hooks/exhaustive-deps
   // Prvi prikaz: tvoja zemlja (ako ima trka), inače sve trke iz liste — dok korisnik ne pomeri mapu.
   const touched = useRef(false);
-  useEffect(() => { if (!touched.current) fitAll(true); }, [geo.length, size.w, size.h, homeCC]); // eslint-disable-line react-hooks/exhaustive-deps
+  const ringKey = ring ? `${ring.x.toFixed(2)}|${ring.y.toFixed(2)}|${ring.rr.toFixed(2)}` : "";
+  useEffect(() => { if (!touched.current) fitAll(true); }, [geo.length, size.w, size.h, homeCC, ringKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (ringKey) { touched.current = false; fitAll(true); } }, [ringKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const zoomAt = useCallback((f, sx, sy, soft) => {
     touched.current = true;
     const o = live.current || vr.current; if (!o) return;
@@ -3536,6 +3692,8 @@ function RaceMap({ races, tracking, homeCC, onOpen }) {
         <svg className="map-svg" width={size.w} height={size.h} viewBox={vb} preserveAspectRatio="none" aria-hidden="true">
           <path d={lo ? MAP_LAND_LO : MAP_LAND} className="map-land" strokeWidth={v ? (1.1 * MAP_Q) / v.z : 1} />
           <path d={lo ? MAP_BORDERS_LO : MAP_BORDERS} className="map-border" strokeWidth={v ? (0.8 * MAP_Q) / v.z : 1} />
+          {ring && v && <circle cx={ring.x * MAP_Q} cy={ring.y * MAP_Q} r={ring.rr * MAP_Q} className="map-ring" strokeWidth={(1.6 * MAP_Q) / v.z} strokeDasharray={`${(6 * MAP_Q) / v.z} ${(5 * MAP_Q) / v.z}`} data-testid="map-ring" />}
+          {ring && v && <circle cx={ring.x * MAP_Q} cy={ring.y * MAP_Q} r={(6 * MAP_Q) / v.z} className="map-me" strokeWidth={(2.5 * MAP_Q) / v.z} />}
         </svg>
         {clusters.map((c) => (
           <button key={c.k} type="button" className={`map-pin${c.n > 1 ? " map-many" : ""}${c.mine ? " map-mine" : ""}`}
@@ -4137,7 +4295,7 @@ function HcImport({ race, onPick }) {
   if (!hcAvail() || !hcLoad().on) return null;
   const load = async () => {
     setBusy(true); setErr(false);
-    try { const r = await hcRuns(race.date, addDays(race.date, 1), true); setRuns([...r.filter((x) => x.run), ...r.filter((x) => !x.run)]); }
+    try { setRuns(await hcRuns(race.date, addDays(race.date, 1))); }
     catch { setRuns(null); setErr(true); } finally { setBusy(false); }
   };
   return (
@@ -4172,11 +4330,10 @@ function useHealthSuggest(races, tracking) {
       }).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
       for (const race of cand) {
         try {
-          const runs = await hcRuns(race.date, addDays(race.date, 1), true);
-          // Prvo trčanje sa razdaljinom, pa trčanje bez nje, pa duža druga aktivnost (trail kao planinarenje).
-          const pick = runs.filter((x) => x.run && x.km >= 1).sort((a, b) => b.km - a.km)[0]
-            || runs.filter((x) => x.run).sort((a, b) => b.secs - a.secs)[0]
-            || runs.filter((x) => x.secs >= 900).sort((a, b) => b.secs - a.secs)[0];
+          // Računa se samo trčanje (i na traci): prvo ono sa razdaljinom, pa najduže bez nje.
+          const runs = await hcRuns(race.date, addDays(race.date, 1));
+          const pick = runs.filter((x) => x.km >= 1).sort((a, b) => b.km - a.km)[0]
+            || runs.sort((a, b) => b.secs - a.secs)[0];
           if (!pick) continue;
           const e = tracking[race.id] || {};
           const mine = e.km ? race.distances.find((d) => Math.abs(d.km - e.km) < 0.05) : null;
@@ -4201,7 +4358,7 @@ function HcPopup({ pop, onLog, onSkip }) {
       <div className="hc-stats">
         <div><b>{(run.km || leg.km).toLocaleString(loc)}</b><span>km</span></div>
         <div><b>{fmtSecs(run.secs)}</b><span>{t.hcTimeL}</span></div>
-        <div><b>{pace(run.secs, leg.km)}</b><span>/km</span></div>
+        <div><b>{String(pace(run.secs, leg.km)).replace(/\s*\/\s*km$/i, "")}</b><span>min/km</span></div>
       </div>
       <p className="ach-pop-p">{t.hcLegIn} <b className="hc-leg">{leg.km.toLocaleString(loc)} km</b></p>
       <div className="ach-acts">
@@ -4885,6 +5042,50 @@ const SORTS = ["date", "kmDesc", "kmAsc", "country"];
 const SORT_LABEL = { date: "sortDate", kmDesc: "sortKmDesc", kmAsc: "sortKmAsc", country: "sortCountry" };
 const maxKm = (r) => (r.distances.length ? Math.max(...r.distances.map((d) => d.km)) : -1);
 
+
+// Filteri › U blizini: krug oko lokacije telefona ili izabranog grada.
+function NearPick({ f }) {
+  const t = useT();
+  const lang = useLang();
+  const [busy, setBusy] = useState(false);
+  const near = f.near || { r: 0, at: null };
+  const locate = (r) => {
+    if (typeof navigator === "undefined" || !navigator.geolocation) { f.onToast && f.onToast("nearDenied"); return; }
+    setBusy(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => { setBusy(false); f.setNear({ r: r || near.r || 50, at: { lat: Math.round(pos.coords.latitude * 1000) / 1000, lon: Math.round(pos.coords.longitude * 1000) / 1000, gps: 1 } }); },
+      () => { setBusy(false); f.onToast && f.onToast("nearDenied"); },
+      { enableHighAccuracy: false, timeout: 12000, maximumAge: 15 * 60 * 1000 }
+    );
+  };
+  const pick = (r) => { if (!r) return f.setNear({ ...near, r: 0 }); f.setNear({ ...near, r }); if (!near.at) locate(r); };
+  const city = near.at && !near.at.gps ? near.at.label : "";
+  const label = near.at ? (near.at.gps ? t.nearMeLbl : (NEAR_CITIES.find((c) => c[0] === near.at.label) || [near.at.label, near.at.label])[lang === "sr" ? 0 : 1]) : "";
+  return (
+    <div className="fld" data-testid="near">
+      <span className="lab">{t.nearLbl}</span>
+      <div className="dist-chips" role="group" aria-label={t.nearLbl}>
+        {[0, 25, 50, 100].map((r) => (
+          <button key={r} type="button" className={`chip${near.r === r ? " chip-on" : ""}`} aria-pressed={near.r === r} onClick={() => pick(r)} data-testid={`near-${r}`}>{r ? `${r} km` : t.all}</button>
+        ))}
+      </div>
+      {near.r > 0 && (
+        <div className="near-from">
+          <button type="button" className={`btn btn-outline btn-sm${near.at && near.at.gps ? " on" : ""}`} onClick={() => locate(near.r)} disabled={busy} data-testid="near-gps">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+            {busy ? "…" : t.nearMe}
+          </button>
+          <select className="input" value={city} onChange={(e) => { const c = NEAR_CITIES.find((x) => x[0] === e.target.value); if (c) f.setNear({ r: near.r, at: { lat: c[2], lon: c[3], label: c[0] } }); }} data-testid="near-city" aria-label={t.nearPick}>
+            <option value="">{t.nearPick}</option>
+            {NEAR_CITIES.map((c) => <option key={c[0]} value={c[0]}>{lang === "sr" ? c[0] : c[1]}</option>)}
+          </select>
+        </div>
+      )}
+      {near.r > 0 && <p className="hint">{near.at ? t.nearFrom(near.r, label) : t.nearNeed}</p>}
+    </div>
+  );
+}
+
 function FilterSheet({ f, count, countryChips, monthOptions, onReset, onClose }) {
   const t = useT();
   const lang = useLang();
@@ -4954,6 +5155,8 @@ function FilterSheet({ f, count, countryChips, monthOptions, onReset, onClose })
             <span className="lab">{t.fDist}</span>
             <DistChips value={f.dist} onChange={f.setDist} />
           </div>
+
+          <NearPick f={f} />
 
           <div className="fld">
             <span className="lab">{t.showLbl}</span>
@@ -5045,6 +5248,9 @@ export default function App() {
   const [showFilters, setShowFilters] = useState(false);
   const [showPast, setShowPast] = useState(false);
   const [sort, setSort] = useState("date");
+  const [near, setNearS] = useState(nearLoad);
+  const setNear = useCallback((o) => { setNearS(o); nearSave(o); }, []);
+  const [chalFor, setChalFor] = useState(null);
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState(null);
   const [detailId, setDetailId] = useState(null);
@@ -5640,6 +5846,13 @@ export default function App() {
     for (const race of races) {
       const status = state.tracking[race.id]?.status;
       if (status !== "interested" && status !== "registered") continue;
+      // Rok za prijavu / poskupljenje kotizacije: samo za „Zanima me" (prijavljeni su već prijavljeni).
+      const ri = status === "interested" ? regInfo(race) : null;
+      if (ri) {
+        const add = (day, before, body, key) => { const at = parseDate(day); at.setDate(at.getDate() - before); at.setHours(10, 0, 0, 0); if (at.getTime() > now) out.push({ id: hash(`${race.id}|${key}|${before}`) % 2147483647, title: t.regNoteTitle, body, schedule: { at, allowWhileIdle: true } }); };
+        if (ri.end) for (const b of [3, 1]) add(ri.end, b, t.regNoteBody(race.name, dmLabel(ri.end, lang), b), "reg");
+        if (ri.fee) add(ri.fee, 2, t.feeNoteBody(race.name, dmLabel(ri.fee, lang)), "fee");
+      }
       for (const before of [7, 1]) {
         const at = parseDate(race.date);
         at.setDate(at.getDate() - before);
@@ -5657,7 +5870,7 @@ export default function App() {
       }
     }
     return out.sort((a, b) => a.schedule.at - b.schedule.at).slice(0, 60);
-  }, [races, state.tracking, permission, t, wxVer]);
+  }, [races, state.tracking, permission, t, wxVer, lang]);
 
 
   useEffect(() => {
@@ -5734,11 +5947,11 @@ export default function App() {
   }, [permission, reminders, state.notified, t]);
 
   const filtersOn =
-    q.trim() !== "" || type !== "all" || dist !== "all" || country !== "all" || month !== "all" || mine || interested || showPast || sort !== "date";
+    q.trim() !== "" || type !== "all" || dist !== "all" || country !== "all" || month !== "all" || mine || interested || showPast || sort !== "date" || !!(near.r && near.at);
 
   const chipCount =
     (type !== "all" ? 1 : 0) + (dist !== "all" ? 1 : 0) + (country !== "all" ? 1 : 0) + (month !== "all" ? 1 : 0) +
-    (mine ? 1 : 0) + (interested ? 1 : 0) + (showPast ? 1 : 0) + (sort !== "date" ? 1 : 0);
+    (mine ? 1 : 0) + (interested ? 1 : 0) + (showPast ? 1 : 0) + (sort !== "date" ? 1 : 0) + (near.r && near.at ? 1 : 0);
 
   const resetFilters = useCallback(() => {
     setQ("");
@@ -5750,6 +5963,7 @@ export default function App() {
     setInterested(false);
     setShowPast(false);
     setSort("date");
+    setNearS((o) => { const n = { ...o, r: 0 }; nearSave(n); return n; });
   }, []);
 
   const countryChips = useMemo(() => {
@@ -5775,6 +5989,7 @@ export default function App() {
       if (mine && !state.tracking[r.id]) return false;
       if (interested && state.tracking[r.id]?.status !== "interested") return false;
       if (words.length) { const hay = searchHay(r); if (!words.every((w) => hay.includes(w))) return false; }
+      if (near.r && near.at) { if (!hasGeo(r) || distKm(r.geo, [near.at.lat, near.at.lon]) > near.r) return false; }
       return true;
     });
     // races su već po datumu; sort je stabilan, pa isti km/zemlja ostaju po datumu.
@@ -5785,7 +6000,7 @@ export default function App() {
       out.sort((a, b) => countryShort(countryOf(a), lang).localeCompare(countryShort(countryOf(b), lang), loc));
     }
     return out;
-  }, [races, q, type, dist, country, month, mine, interested, hidePast, state.tracking, sort, lang]);
+  }, [races, q, type, dist, country, month, mine, interested, hidePast, state.tracking, sort, lang, near]);
 
   // Prvo 50 trka, ostale tek na „Učitaj još” — lista se brže otvara na telefonu.
   const PAGE = 100;
@@ -5819,6 +6034,7 @@ export default function App() {
 
   return (
     <LangCtx.Provider value={lang}>
+    <NearCtx.Provider value={near.r && near.at ? near.at : null}>
     <div className="app">
       <style>{CSS}</style>
 
@@ -5920,7 +6136,7 @@ export default function App() {
                 {[0, 1, 2, 3].map((i) => <div key={i} className="skel" />)}
               </div>
             ) : view === "map" ? (
-              <RaceMap races={visible} tracking={state.tracking} homeCC={homeCC} onOpen={setDetailId} />
+              <RaceMap races={visible} tracking={state.tracking} homeCC={homeCC} onOpen={setDetailId} near={near} />
             ) : grouped.length === 0 ? (
               <div className="empty" data-testid="empty">
                 <h2>{t.noResults}</h2>
@@ -5967,7 +6183,7 @@ export default function App() {
           <ProfileTab races={races} tracking={state.tracking} acct={acct} supCount={supCount} onToast={setToast} sub={profSub} setSub={(v) => { setProfSub(v); try { window.scrollTo(0, 0); } catch {} }}
             achNode={<>
               <AchZone ach={achState.ach} onToast={setToast} />
-              {cloudAvailable() && <ChallengeZone acct={acct} chal={chal} races={races} tracking={state.tracking} onSignIn={signIn} onToast={setToast} onShare={setShareCard} />}
+              {cloudAvailable() && <ChallengeZone acct={acct} chal={chal} races={races} tracking={state.tracking} onSignIn={signIn} onToast={setToast} onShare={setShareCard} onOpen={setDetailId} />}
             </>}>
             {typeof window !== "undefined" && window.__billing && <NoAdsZone billing={billing} onToast={setToast} />}
             {typeof window !== "undefined" && (window.__rewardAd || window.__billing) && <SupportZone onToast={setToast} count={supCount} setCount={setSupCount} prices={billing.prices} />}
@@ -6061,8 +6277,11 @@ export default function App() {
           onLog={setLogId}
           onClose={closeDetail}
           onShare={setShareCard}
+          friends={acct && chal.going ? chal.going[detailId] : null}
+          onTogether={acct ? (r) => setChalFor(r) : null}
         />
       )}
+      {chalFor && acct && <NewChallengeSheet chal={chal} races={races} tracking={state.tracking} onToast={setToast} onShare={setShareCard} initRace={chalFor} onClose={() => setChalFor(null)} />}
       {logId && races.find((r) => r.id === logId) && (
         <ResultForm
           race={races.find((r) => r.id === logId)}
@@ -6073,7 +6292,7 @@ export default function App() {
       )}
       {showFilters && (
         <FilterSheet
-          f={{ country, setCountry, month, setMonth, type, setType, dist, setDist, mine, setMine, interested, setInterested, showPast, setShowPast, sort, setSort }}
+          f={{ country, setCountry, month, setMonth, type, setType, dist, setDist, mine, setMine, interested, setInterested, showPast, setShowPast, sort, setSort, near, setNear, onToast: setToast }}
           count={visible.length}
           countryChips={countryChips}
           monthOptions={monthOptions}
@@ -6110,6 +6329,7 @@ export default function App() {
         </div>
       )}
     </div>
+    </NearCtx.Provider>
     </LangCtx.Provider>
   );
 }
@@ -7216,5 +7436,43 @@ select.input option { font-style: normal; color: initial; }
 .hc-chk-i { font-family: var(--mono); font-size: 12px; } .hc-chk-err { color: #FFB3C0; }
 .hc-zone .hc-chk { margin-top: 18px; gap: 14px; }
 .hc-zone .hc-chk + .bz-actions { margin-top: 18px; }
+/* ---- mali ekrani: dugmad u podnožju, pretraga, Tvoje trke, profil ---- */
+.mf-foot .btn { white-space: nowrap; }
+@media (max-width: 380px) {
+  .mf-foot { gap: 8px; }
+  .mf-foot .btn { flex: 1 1 0; min-width: 0; padding-left: 10px; padding-right: 10px; font-size: 14.5px; }
+  .app [data-testid=search] { font-size: 15px; padding-left: 12px; padding-right: 8px; }
+  .row-race:has(> .pill) { flex-wrap: wrap; row-gap: 8px; }
+  .row-race:has(> .pill) > .rr-tx { flex: 1 1 calc(100% - 76px); }
+  .row-race > .pill { order: 3; margin-left: 74px; font-size: 12px; padding: 4px 10px; }
+  .app [data-testid="tab-profile-pane"] .prof-card { grid-template-columns: 72px 1fr; gap: 14px 12px; padding: 16px; }
+  .app [data-testid="tab-profile-pane"] .prof-card .prof-av { width: 72px; height: 72px; font-size: 32px; }
+}
+/* ---- rok za prijavu, u blizini, prijatelji ---- */
+.det-reg { margin-top: 10px; display: grid; gap: 4px; }
+.det-reg p { margin: 0; font-size: 13.5px; color: #C5D5E1; } .det-reg p.warn { color: #FFB3C0; font-weight: 600; }
+.reg-soon { position: relative; padding: 16px; border-radius: 14px; border: 1px solid rgba(214,70,95,.5); background: linear-gradient(135deg, rgba(214,70,95,.14), rgba(214,70,95,.02) 60%), var(--panel); }
+.reg-soon-k { font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #FF9FB0; margin: 0; }
+.reg-soon-h { font-family: var(--disp); font-size: 21px; font-weight: 700; margin: 6px 0 8px; line-height: 1.2; }
+.reg-soon-d { margin: 10px 0 0; font-size: 14px; color: #E9EEF3; }
+.reg-soon-more { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); }
+.reg-soon .hc-btns { margin-top: 14px; }
+.near-km { color: #9DBBFF; font-weight: 600; }
+.near-from { display: grid; grid-template-columns: auto 1fr; gap: 8px; margin-top: 10px; align-items: center; }
+.near-from .btn.on { border-color: var(--teal); color: #7fdacd; }
+.map-ring { fill: rgba(224,166,60,.08); stroke: #E0A63C; }
+.map-me { fill: #46B6A6; stroke: #fff; }
+.det-fr { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid rgba(70,182,166,.4); border-radius: 12px; background: rgba(70,182,166,.06); }
+.det-fr p { margin: 0; flex: 1 1 160px; font-size: 13.5px; color: #DCE6EE; line-height: 1.4; }
+.fr-avs { display: inline-flex; } .fr-av { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; font: 700 12px var(--body); color: #0d1a14; border: 2px solid var(--panel); margin-left: -6px; } .fr-av:first-child { margin-left: 0; }
+.fr-c0 { background: #E0A63C; } .fr-c1 { background: #46B6A6; } .fr-c2 { background: #9DBBFF; } .fr-c3 { background: #C07A45; }
+.fr-zone { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--contour); }
+.fr-h { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #9FE3D8; margin: 0 0 6px; }
+.fr-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.fr-row { width: 100%; display: flex; gap: 12px; align-items: center; text-align: left; background: var(--panel-2, #23323f); border: 1px solid var(--contour); border-radius: 12px; padding: 12px; color: inherit; font: inherit; cursor: pointer; }
+.fr-tx { flex: 1; min-width: 0; display: grid; gap: 6px; } .fr-tx > b { font-size: 15px; line-height: 1.25; }
+.fr-who { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #B7C9D6; flex-wrap: wrap; }
+.fr-share { margin-top: 16px; }
+@media (max-width: 380px) { .near-from { grid-template-columns: 1fr; } }
 
 `;

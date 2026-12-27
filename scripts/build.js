@@ -24,6 +24,9 @@ function loadRaces() {
   const files = ["data-rs-ba-me.js", "data-si-mk.js", "data-hr.js", "data-me-extra.js", "data-2027.js", "data-evropa.js", "data-svet.js"];
   const all = files.flatMap((f) => require(path.join(ROOT, "data", f)));
   const reg = require(path.join(ROOT, "data", "data-prijave.js"));
+  // Rok za prijavu i poskupljenje kotizacije: { id: { do: "YYYY-MM-DD", kot: "YYYY-MM-DD" } } (oba opciona).
+  const rokFile = path.join(ROOT, "data", "data-rokovi.js");
+  const rok = fs.existsSync(rokFile) ? require(rokFile) : {};
   const zemlje = require(path.join(ROOT, "data", "data-zemlje.js"));
 
   const ids = all.map((r) => r[0]);
@@ -46,17 +49,23 @@ function loadRaces() {
     if (!known.has(id)) throw new Error(`Link za nepostojeću trku: ${id}`);
     if (!/^https?:\/\//.test(url)) throw new Error(`${id}: loš url ${url}`);
   }
+  const byId = Object.fromEntries(all.map((r) => [r[0], r]));
+  for (const [id, v] of Object.entries(rok)) {
+    if (!known.has(id)) throw new Error(`Rok za nepostojeću trku: ${id}`);
+    for (const k of Object.keys(v)) if (!["do", "kot"].includes(k)) throw new Error(`${id}: nepoznato polje roka ${k}`);
+    for (const k of ["do", "kot"]) if (v[k] !== undefined && (!/^\d{4}-\d{2}-\d{2}$/.test(v[k]) || v[k] > byId[id][5])) throw new Error(`${id}: loš datum roka ${k}=${v[k]}`);
+  }
 
   all.sort((a, b) => a[5].localeCompare(b[5]) || a[1].localeCompare(b[1]));
   for (const [cc, v] of Object.entries(zemlje)) {
     if (!/^[A-Z]{2}$/.test(cc) || !Array.isArray(v) || v.length < 2 || !v.every((x) => typeof x === "string" && x))
       throw new Error(`data-zemlje.js: loš unos ${cc}`);
   }
-  return { all, reg, zemlje };
+  return { all, reg, rok, zemlje };
 }
 
 function writeSeed() {
-  const { all, reg, zemlje } = loadRaces();
+  const { all, reg, rok, zemlje } = loadRaces();
   // Nazivi zemalja iz kalendara: { RS: { sr, en, srShort?, enShort? } } — nova zemlja bez nove verzije aplikacije.
   const countries = {};
   for (const [cc, [sr, en, srShort, enShort]] of Object.entries(zemlje))
@@ -70,6 +79,8 @@ function writeSeed() {
     id, name, city, ...(cityEn(city) !== city ? { cityEn: cityEn(city) } : {}), country, type, date,
     distances: dists.map(([km, gain]) => ({ km, gain })),
     ...(reg[id] ? { reg: reg[id] } : {}),
+    ...(rok[id] && rok[id].do ? { regEnd: rok[id].do } : {}),
+    ...(rok[id] && rok[id].kot ? { feeUp: rok[id].kot } : {}),
     ...(GEO[`${city}|${country}`] ? { geo: GEO[`${city}|${country}`] } : {}),
   }));
   const noGeo = [...new Set(races.filter((r) => !r.geo).map((r) => `${r.city}|${r.country}`))];

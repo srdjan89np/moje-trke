@@ -24,6 +24,10 @@ for (const p of ["READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE"]) {
 }
 // Google Play naplata („Bez reklama", podrška autoru).
 if (!xml.includes("com.android.vending.BILLING")) xml = xml.replace("</manifest>", '    <uses-permission android:name="com.android.vending.BILLING" />\n</manifest>');
+// Filteri › U blizini: lokacija telefona (samo dok je aplikacija otvorena, ne šalje se nikome).
+for (const p of ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION"]) {
+  if (!xml.includes(`android.permission.${p}"`)) xml = xml.replace("</manifest>", `    <uses-permission android:name="android.permission.${p}" />\n</manifest>`);
+}
 // Health Connect (capacitor-health): čitamo samo trčanja i pređeni put. Ostale dozvole koje dodatak
 // navodi (puls, težina, ishrana…) uklanjamo, da se ne traže i ne pojavljuju u Health Connect-u.
 if (!xml.includes("xmlns:tools=")) xml = xml.replace("<manifest ", '<manifest xmlns:tools="http://schemas.android.com/tools" ');

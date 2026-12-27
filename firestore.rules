@@ -11,10 +11,11 @@ service cloud.firestore {
     function optNum(e, k, max) {
       return !(k in e) || (e[k] is number && e[k] >= 0 && e[k] <= max);
     }
-    // Napredak jednog člana: ime i brojevi, ništa drugo.
+    // Napredak jednog člana: ime, brojevi i (opciono) id-jevi trka na koje je prijavljen — ništa drugo.
     function okEntry(e) {
       return e is map
-        && e.keys().hasOnly(['n', 'km', 's', 'r', 'hc'])
+        && e.keys().hasOnly(['n', 'km', 's', 'r', 'hc', 'up'])
+        && (!('up' in e) || (e.up is string && e.up.size() <= 1200))
         && (!('n' in e) || (e.n is string && e.n.size() <= 60))
         && optNum(e, 'km', 100000)
         && optNum(e, 's', 10000000)
