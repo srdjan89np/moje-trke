@@ -213,7 +213,7 @@ const STR = {
     hcH: "Povezane aplikacije", hcP: "Poveži Health Connect i aplikacija će posle trke sama pronaći tvoje trčanje i ponuditi da upiše vreme i kilometre.", hcConnect: "Poveži Health Connect", hcPriv: "Čita samo trčanja (datum, km, vreme). Trčanja se ne šalju na server — u izazovu „Sva trčanja” deli se samo zbir kilometara.", hcNeed: "Za povezivanje treba besplatna aplikacija Health Connect (Google). Instaliraj je, pa se vrati i dodirni „Poveži Health Connect“.", hcGet: "Instaliraj Health Connect",
     hcOn: "Povezano sa Health Connect", hcAuto: "Predloži rezultat posle trke", hcAutoP: "Na dan trke traži trčanje iz povezanih aplikacija", hcLast: "Poslednje trčanje", hcNone: "Nema trčanja u poslednje dve nedelje.", hcOff: "Prekini vezu",
     toastHcOn: "Health Connect je povezan.", toastHcOff: "Veza je prekinuta. Dozvolu možeš da ukloniš i u Health Connect-u.", hcInstall: "Instaliraj Health Connect sa Google Play-a, pa pokušaj ponovo.", hcDenied: "Dozvola nije data.", hcErr: "Health Connect trenutno ne odgovara.",
-    hcImport: "Uvezi iz Health Connect", hcTake: "Uzmi", hcNoRuns: "Za taj dan nema aktivnosti u Health Connect-u. Proveri da li aplikacija kojom snimaš (Samsung Health, Strava…) upisuje vežbanje u Health Connect.", hcReadErr: "Health Connect nije dao podatke. Proveri dozvole: Health Connect › Dozvole aplikacija › Moje trke › Vežbanje i Razdaljina.", hcOpenSet: "Otvori Health Connect", hcRun: "Trčanje", hcActT: { RUNNING: "Trčanje", RUNNING_TREADMILL: "Traka", HIKING: "Planinarenje", WALKING: "Hodanje", OTHER: "Aktivnost", HIGH_INTENSITY_INTERVAL_TRAINING: "Intervalni trening", BIKING: "Vožnja bicikla" }, hcFound: "Pronađeno trčanje", hcTimeL: "vreme", hcLegIn: "Deonica u aplikaciji:", hcLog: "Upiši rezultat", hcNot: "Nije to",
+    hcImport: "Uvezi iz Health Connect", hcTake: "Uzmi", hcNoRuns: "Za taj dan nema aktivnosti u Health Connect-u. Proveri da li aplikacija kojom snimaš (Samsung Health, Strava…) upisuje vežbanje u Health Connect.", hcReadErr: "Health Connect nije dao podatke. Proveri dozvole: Health Connect › Dozvole aplikacija › Moje trke › Vežbanje i Razdaljina.", hcOpenSet: "Otvori Health Connect", hcChk: "Proveri podatke iz Health Connect-a", hcChkPerm: "Dozvola za vežbanje", hcChkYes: "data", hcChkNo: "nije data", hcChkErr: "Greška", hcChkN: (n) => `Aktivnosti u poslednjih 30 dana: ${n}`, hcChkNone: "Health Connect nije vratio nijednu aktivnost. Otvori Health Connect › Podaci i pristup › Vežbanje i proveri da li se trčanje tamo vidi — ako ne, uključi upis u Health Connect u aplikaciji kojom snimaš (Samsung Health › Podešavanja › Health Connect, Strava › Podešavanja › Health Connect).", hcRun: "Trčanje", hcActT: { RUNNING: "Trčanje", RUNNING_TREADMILL: "Traka", HIKING: "Planinarenje", WALKING: "Hodanje", OTHER: "Aktivnost", HIGH_INTENSITY_INTERVAL_TRAINING: "Intervalni trening", BIKING: "Vožnja bicikla" }, hcFound: "Pronađeno trčanje", hcTimeL: "vreme", hcLegIn: "Deonica u aplikaciji:", hcLog: "Upiši rezultat", hcNot: "Nije to",
     rateH: "Sviđa ti se aplikacija?", rateP: "Ocena na Google Play-u mnogo pomaže — tako i drugi trkači pronalaze aplikaciju. Traje 10 sekundi.", rateYes: "Oceni", rateNo: "Imam predlog", rateLater: "Kasnije",
     wxH: "Vreme na dan trke", wxUpd: "Prognoza se osvežava svakog dana · Open-Meteo", wxRain: (p) => `Kiša ${p}%`, wxWind: (w) => `Vetar ${w} km/h`,
     wxTipHot: "Biće toplo — pij vodu i kreni lakše.", wxTipCold: "Hladno na startu — slojevi, kapa i rukavice.", wxTipRain: "Moguća kiša — kapa i suva odeća za posle trke.", wxTipWind: "Jak vetar — čuvaj snagu na otvorenim delovima.", wxTipOk: "Idealno za trčanje.",
@@ -455,7 +455,7 @@ const STR = {
     hcH: "Connected apps", hcP: "Connect Health Connect and after a race the app finds your run by itself and offers to log your time and distance.", hcConnect: "Connect Health Connect", hcPriv: "Reads runs only (date, km, time). Runs are not sent to a server — an “All runs” challenge shares only your kilometre total.", hcNeed: "Connecting needs the free Health Connect app (by Google). Install it, then come back and tap “Connect Health Connect”.", hcGet: "Install Health Connect",
     hcOn: "Connected to Health Connect", hcAuto: "Suggest a result after a race", hcAutoP: "On race day, looks for a run from your connected apps", hcLast: "Last run", hcNone: "No runs in the last two weeks.", hcOff: "Disconnect",
     toastHcOn: "Health Connect connected.", toastHcOff: "Disconnected. You can also remove the permission in Health Connect.", hcInstall: "Install Health Connect from Google Play, then try again.", hcDenied: "Permission not granted.", hcErr: "Health Connect isn't responding right now.",
-    hcImport: "Import from Health Connect", hcTake: "Use", hcNoRuns: "No activities in Health Connect on that day. Check that the app you record with (Samsung Health, Strava…) writes exercise to Health Connect.", hcReadErr: "Health Connect returned no data. Check permissions: Health Connect › App permissions › Moje trke › Exercise and Distance.", hcOpenSet: "Open Health Connect", hcRun: "Run", hcActT: { RUNNING: "Run", RUNNING_TREADMILL: "Treadmill", HIKING: "Hike", WALKING: "Walk", OTHER: "Activity", HIGH_INTENSITY_INTERVAL_TRAINING: "Intervals", BIKING: "Ride" }, hcFound: "Run found", hcTimeL: "time", hcLegIn: "Distance in the app:", hcLog: "Log result", hcNot: "Not this one",
+    hcImport: "Import from Health Connect", hcTake: "Use", hcNoRuns: "No activities in Health Connect on that day. Check that the app you record with (Samsung Health, Strava…) writes exercise to Health Connect.", hcReadErr: "Health Connect returned no data. Check permissions: Health Connect › App permissions › Moje trke › Exercise and Distance.", hcOpenSet: "Open Health Connect", hcChk: "Check Health Connect data", hcChkPerm: "Exercise permission", hcChkYes: "granted", hcChkNo: "not granted", hcChkErr: "Error", hcChkN: (n) => `Activities in the last 30 days: ${n}`, hcChkNone: "Health Connect returned no activities. Open Health Connect › Data and access › Exercise and check the run is there — if not, turn on writing to Health Connect in the app you record with (Samsung Health › Settings › Health Connect, Strava › Settings › Health Connect).", hcRun: "Run", hcActT: { RUNNING: "Run", RUNNING_TREADMILL: "Treadmill", HIKING: "Hike", WALKING: "Walk", OTHER: "Activity", HIGH_INTENSITY_INTERVAL_TRAINING: "Intervals", BIKING: "Ride" }, hcFound: "Run found", hcTimeL: "time", hcLegIn: "Distance in the app:", hcLog: "Log result", hcNot: "Not this one",
     rateH: "Enjoying the app?", rateP: "A rating on Google Play helps a lot — it's how other runners find the app. It takes 10 seconds.", rateYes: "Rate it", rateNo: "I have a suggestion", rateLater: "Later",
     wxH: "Race-day weather", wxUpd: "Forecast updates every day · Open-Meteo", wxRain: (p) => `Rain ${p}%`, wxWind: (w) => `Wind ${w} km/h`,
     wxTipHot: "It'll be warm — drink and start easy.", wxTipCold: "Cold at the start — layers, hat and gloves.", wxTipRain: "Rain likely — a cap and dry clothes for after.", wxTipWind: "Strong wind — save energy on exposed parts.", wxTipOk: "Ideal running weather.",
@@ -4040,7 +4040,7 @@ function HealthZone({ onToast }) {
   useEffect(() => {
     if (!st.on) return;
     let alive = true;
-    hcRuns(addDays(isoOf(new Date()), -14), addDays(isoOf(new Date()), 1)).then((r) => alive && setLast(r[0] || null)).catch(() => alive && setLast(null));
+    hcRuns(addDays(isoOf(new Date()), -30), addDays(isoOf(new Date()), 1)).then((r) => alive && setLast(r[0] || null)).catch(() => alive && setLast(null));
     return () => { alive = false; };
   }, [st.on]);
   const connect = async () => {
@@ -4075,6 +4075,7 @@ function HealthZone({ onToast }) {
             <input type="checkbox" className="hc-sw" checked={st.auto !== false} onChange={(e) => set({ auto: e.target.checked })} data-testid="hc-auto" />
           </label>
           <div className="hc-row"><span>{t.hcLast}<small className="hc-last">{last === undefined ? "…" : last ? `${hcDay(last.start, lang)} · ${last.km ? `${last.km.toLocaleString(lang === "sr" ? "sr-Latn-RS" : "en-GB")} km · ` : ""}${fmtSecs(last.secs)}${last.src ? ` · ${last.src}` : ""}` : t.hcNone}</small></span></div>
+          <HcCheck />
           <div className="bz-actions"><button type="button" className="btn btn-outline" onClick={() => { set({ on: false }); onToast("toastHcOff"); }} data-testid="hc-off">{t.hcOff}</button></div>
         </>
       ) : (
@@ -4086,6 +4087,41 @@ function HealthZone({ onToast }) {
           </div>
           <p className="hint hc-priv">{t.hcPriv}</p>
         </>
+      )}
+    </div>
+  );
+}
+
+// Provera: šta Health Connect zaista vraća za poslednjih 30 dana (sve vrste aktivnosti) ili koju grešku.
+function HcCheck() {
+  const t = useT();
+  const lang = useLang();
+  const [res, setRes] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const run = async () => {
+    setBusy(true);
+    const out = { perm: null, list: [], err: "" };
+    try { out.perm = await window.__health.check(); } catch (e) { out.perm = false; }
+    try {
+      const e = new Date(); e.setDate(e.getDate() + 1); const s0 = new Date(); s0.setDate(s0.getDate() - 30);
+      const l = await window.__health.workouts(s0.toISOString(), e.toISOString());
+      out.list = (l || []).slice().sort((a, b) => String(b.startDate).localeCompare(String(a.startDate)));
+    } catch (e) { out.err = String((e && (e.message || e.errorMessage)) || e || "?").slice(0, 160); }
+    setRes(out); setBusy(false);
+  };
+  const loc = lang === "sr" ? "sr-Latn-RS" : "en-GB";
+  return (
+    <div className="hc-chk" data-testid="hc-check">
+      <button type="button" className="btn btn-outline" onClick={run} disabled={busy} data-testid="hc-check-go">{busy ? "…" : t.hcChk}</button>
+      {res && (
+        <div className="hc-chk-r">
+          <p>{t.hcChkPerm}: <b>{res.perm ? t.hcChkYes : t.hcChkNo}</b></p>
+          {res.err ? <p className="hc-chk-err">{t.hcChkErr}: {res.err}</p> : <p>{t.hcChkN(res.list.length)}</p>}
+          {res.list.slice(0, 8).map((w, i) => (
+            <p key={w.id || i} className="hc-chk-i">{hcDay(w.startDate, lang)} {hcTime(w.startDate, lang)} · {(t.hcActT && t.hcActT[w.workoutType]) || w.workoutType || "?"} · {w.distance > 0 ? `${(Math.round(w.distance / 100) / 10).toLocaleString(loc)} km · ` : ""}{fmtSecs(Math.round(w.duration || 0))} · {hcSrc(w.sourceBundleId) || "?"}</p>
+          ))}
+          {!res.err && !res.list.length && <p className="hint">{t.hcChkNone}</p>}
+        </div>
       )}
     </div>
   );
@@ -7174,5 +7210,9 @@ select.input option { font-style: normal; color: initial; }
 .plan-card .plan-foot + .plan-foot, .plan-card .plan-hint + .plan-foot { margin-top: 8px; }
 .app .det-body > .plan-card, .app .det-body > .pack-card, .app .det-body > .wx-card { margin-top: 0; margin-bottom: 0; }
 .hc-err { display: grid; gap: 8px; margin-top: 8px; } .hc-err p { margin: 0; }
+.hc-chk { margin-top: 12px; display: grid; gap: 10px; }
+.hc-chk-r { background: rgba(255,255,255,.03); border: 1px solid var(--contour); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; font-size: 13.5px; color: #C5D5E1; }
+.hc-chk-r p { margin: 0; line-height: 1.45; } .hc-chk-r b { color: var(--snow); }
+.hc-chk-i { font-family: var(--mono); font-size: 12px; } .hc-chk-err { color: #FFB3C0; }
 
 `;
