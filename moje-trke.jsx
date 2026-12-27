@@ -85,6 +85,21 @@ const intlName = (c, lang) => {
   }
   return INTL_NAMES[key];
 };
+const CYR = { а: "a", б: "b", в: "v", г: "g", д: "d", ђ: "dj", е: "e", ж: "z", з: "z", и: "i", ј: "j", к: "k", л: "l", љ: "lj", м: "m", н: "n", њ: "nj", о: "o", п: "p", р: "r", с: "s", т: "t", ћ: "c", у: "u", ф: "f", х: "h", ц: "c", ч: "c", џ: "dz", ш: "s" };
+// Mala slova, bez kvačica (š→s, č/ć→c, ž→z, đ→dj), ćirilica u latinicu, samo slova i brojevi.
+const searchFold = (x) => String(x || "").toLowerCase().replace(/[\u0400-\u04ff]/g, (ch) => CYR[ch] ?? ch).replace(/đ/g, "dj").replace(/dž/g, "dz")
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l").replace(/ø/g, "o").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, " ").trim();
+const HAY = new WeakMap();
+// Naziv, mesto i zemlja (srpski i engleski); „dj" i „d" za đ oba rade.
+function searchHay(r) {
+  let h = HAY.get(r);
+  if (h === undefined) {
+    const base = searchFold(`${r.name} ${r.city} ${countryName(countryOf(r), "sr")} ${countryName(countryOf(r), "en")}`);
+    h = ` ${base} ${base.includes("dj") ? base.replace(/dj/g, "d") : ""} `;
+    HAY.set(r, h);
+  }
+  return h;
+}
 const countryName = (c, lang = "sr") =>
   (lang === "en"
     ? COUNTRY_EN[c] || CAL_COUNTRIES[c]?.en || intlName(c, "en")
@@ -198,7 +213,7 @@ const STR = {
     hcH: "Povezane aplikacije", hcP: "Poveži Health Connect i aplikacija će posle trke sama pronaći tvoje trčanje i ponuditi da upiše vreme i kilometre.", hcConnect: "Poveži Health Connect", hcPriv: "Čita samo trčanja (datum, km, vreme). Trčanja se ne šalju na server — u izazovu „Sva trčanja” deli se samo zbir kilometara.", hcNeed: "Za povezivanje treba besplatna aplikacija Health Connect (Google). Instaliraj je, pa se vrati i dodirni „Poveži Health Connect“.", hcGet: "Instaliraj Health Connect",
     hcOn: "Povezano sa Health Connect", hcAuto: "Predloži rezultat posle trke", hcAutoP: "Na dan trke traži trčanje iz povezanih aplikacija", hcLast: "Poslednje trčanje", hcNone: "Nema trčanja u poslednje dve nedelje.", hcOff: "Prekini vezu",
     toastHcOn: "Health Connect je povezan.", toastHcOff: "Veza je prekinuta. Dozvolu možeš da ukloniš i u Health Connect-u.", hcInstall: "Instaliraj Health Connect sa Google Play-a, pa pokušaj ponovo.", hcDenied: "Dozvola nije data.", hcErr: "Health Connect trenutno ne odgovara.",
-    hcImport: "Uvezi iz Health Connect", hcTake: "Uzmi", hcNoRuns: "Za taj dan nema trčanja u Health Connect-u.", hcRun: "Trčanje", hcFound: "Pronađeno trčanje", hcTimeL: "vreme", hcLegIn: "Deonica u aplikaciji:", hcLog: "Upiši rezultat", hcNot: "Nije to",
+    hcImport: "Uvezi iz Health Connect", hcTake: "Uzmi", hcNoRuns: "Za taj dan nema aktivnosti u Health Connect-u. Proveri da li aplikacija kojom snimaš (Samsung Health, Strava…) upisuje vežbanje u Health Connect.", hcReadErr: "Health Connect nije dao podatke. Proveri dozvole: Health Connect › Dozvole aplikacija › Moje trke › Vežbanje i Razdaljina.", hcOpenSet: "Otvori Health Connect", hcRun: "Trčanje", hcActT: { RUNNING: "Trčanje", RUNNING_TREADMILL: "Traka", HIKING: "Planinarenje", WALKING: "Hodanje", OTHER: "Aktivnost", HIGH_INTENSITY_INTERVAL_TRAINING: "Intervalni trening", BIKING: "Vožnja bicikla" }, hcFound: "Pronađeno trčanje", hcTimeL: "vreme", hcLegIn: "Deonica u aplikaciji:", hcLog: "Upiši rezultat", hcNot: "Nije to",
     rateH: "Sviđa ti se aplikacija?", rateP: "Ocena na Google Play-u mnogo pomaže — tako i drugi trkači pronalaze aplikaciju. Traje 10 sekundi.", rateYes: "Oceni", rateNo: "Imam predlog", rateLater: "Kasnije",
     wxH: "Vreme na dan trke", wxUpd: "Prognoza se osvežava svakog dana · Open-Meteo", wxRain: (p) => `Kiša ${p}%`, wxWind: (w) => `Vetar ${w} km/h`,
     wxTipHot: "Biće toplo — pij vodu i kreni lakše.", wxTipCold: "Hladno na startu — slojevi, kapa i rukavice.", wxTipRain: "Moguća kiša — kapa i suva odeća za posle trke.", wxTipWind: "Jak vetar — čuvaj snagu na otvorenim delovima.", wxTipOk: "Idealno za trčanje.",
@@ -440,7 +455,7 @@ const STR = {
     hcH: "Connected apps", hcP: "Connect Health Connect and after a race the app finds your run by itself and offers to log your time and distance.", hcConnect: "Connect Health Connect", hcPriv: "Reads runs only (date, km, time). Runs are not sent to a server — an “All runs” challenge shares only your kilometre total.", hcNeed: "Connecting needs the free Health Connect app (by Google). Install it, then come back and tap “Connect Health Connect”.", hcGet: "Install Health Connect",
     hcOn: "Connected to Health Connect", hcAuto: "Suggest a result after a race", hcAutoP: "On race day, looks for a run from your connected apps", hcLast: "Last run", hcNone: "No runs in the last two weeks.", hcOff: "Disconnect",
     toastHcOn: "Health Connect connected.", toastHcOff: "Disconnected. You can also remove the permission in Health Connect.", hcInstall: "Install Health Connect from Google Play, then try again.", hcDenied: "Permission not granted.", hcErr: "Health Connect isn't responding right now.",
-    hcImport: "Import from Health Connect", hcTake: "Use", hcNoRuns: "No runs in Health Connect on that day.", hcRun: "Run", hcFound: "Run found", hcTimeL: "time", hcLegIn: "Distance in the app:", hcLog: "Log result", hcNot: "Not this one",
+    hcImport: "Import from Health Connect", hcTake: "Use", hcNoRuns: "No activities in Health Connect on that day. Check that the app you record with (Samsung Health, Strava…) writes exercise to Health Connect.", hcReadErr: "Health Connect returned no data. Check permissions: Health Connect › App permissions › Moje trke › Exercise and Distance.", hcOpenSet: "Open Health Connect", hcRun: "Run", hcActT: { RUNNING: "Run", RUNNING_TREADMILL: "Treadmill", HIKING: "Hike", WALKING: "Walk", OTHER: "Activity", HIGH_INTENSITY_INTERVAL_TRAINING: "Intervals", BIKING: "Ride" }, hcFound: "Run found", hcTimeL: "time", hcLegIn: "Distance in the app:", hcLog: "Log result", hcNot: "Not this one",
     rateH: "Enjoying the app?", rateP: "A rating on Google Play helps a lot — it's how other runners find the app. It takes 10 seconds.", rateYes: "Rate it", rateNo: "I have a suggestion", rateLater: "Later",
     wxH: "Race-day weather", wxUpd: "Forecast updates every day · Open-Meteo", wxRain: (p) => `Rain ${p}%`, wxWind: (w) => `Wind ${w} km/h`,
     wxTipHot: "It'll be warm — drink and start easy.", wxTipCold: "Cold at the start — layers, hat and gloves.", wxTipRain: "Rain likely — a cap and dry clothes for after.", wxTipWind: "Strong wind — save energy on exposed parts.", wxTipOk: "Ideal running weather.",
@@ -2357,12 +2372,12 @@ function NewChallengeSheet({ chal, races, tracking, onToast, onShare, onClose })
               <button type="button" className={`chal-kind${kind === "race" ? " on" : ""}`} onClick={() => setKind("race")} data-testid="chal-kind-race"><b>{t.chalKindRace}</b><span>{t.chalKindRaceP}</span></button>
             </div>
           </div>
-          {kind === "km" && (
+          {kind === "km" && hcAvail() && (
             <div className="fld fld-wide">
               <span className="lab">{t.chalSrc}</span>
               <div className="chal-kinds">
                 <button type="button" className={`chal-kind${src === "races" ? " on" : ""}`} onClick={() => setSrc("races")} data-testid="chal-src-races"><b>{t.chalSrcRaces}</b><span>{t.chalSrcRacesP}</span></button>
-                <button type="button" className={`chal-kind${src === "all" ? " on" : ""}`} onClick={() => setSrc("all")} data-testid="chal-src-all"><b>{t.chalSrcAll}</b><span>{t.chalSrcAllP}</span></button>
+                {hcAvail() && <button type="button" className={`chal-kind${src === "all" ? " on" : ""}`} onClick={() => setSrc("all")} data-testid="chal-src-all"><b>{t.chalSrcAll}</b><span>{t.chalSrcAllP}</span></button>}
               </div>
               {src === "all" && !(hcAvail() && hcLoad().on) && <p className="hint">{t.chalHcHint}</p>}
             </div>
@@ -3657,7 +3672,7 @@ function TrainPlan({ race, entry }) {
       <div className="plan-lv" role="group" aria-label={t.plLevel}>
         {["beg", "mid", "adv"].map((x) => <button key={x} type="button" className={`chip${lv === x ? " chip-on" : ""}`} aria-pressed={lv === x} onClick={() => pickLv(x)} data-testid={`plan-${x}`}>{t.plLv[x]}</button>)}
       </div>
-      {!hc && <p className="plan-foot">{t.plNoHc}</p>}
+      {!hc && hcAvail() && <p className="plan-foot">{t.plNoHc}</p>}
       <p className="plan-foot">{t.plNote}</p>
     </section>
   );
@@ -3998,11 +4013,13 @@ function hcLoad() { try { return JSON.parse(localStorage.getItem(HC_KEY) || "nul
 function hcSave(o) { try { localStorage.setItem(HC_KEY, JSON.stringify(o)); } catch {} }
 const hcAvail = () => typeof window !== "undefined" && !!window.__health;
 // Trčanja u vremenskom opsegu (lokalni dani), najnovija prva.
-async function hcRuns(fromDay, toDayExcl) {
+// any: i ostale aktivnosti (trail se često snima kao planinarenje ili „ostalo"), duže od 10 minuta.
+const HC_ANY = /RUN|HIK|WALK|OTHER|INTERVAL|BOOT|EXERCISE/i;
+async function hcRuns(fromDay, toDayExcl, any) {
   const s = parseDate(fromDay), e = parseDate(toDayExcl);
   const list = await window.__health.workouts(s.toISOString(), e.toISOString());
-  return list.filter((w) => /RUN/i.test(w.workoutType || "") && w.duration > 0)
-    .map((w) => ({ id: w.id, start: w.startDate, secs: Math.round(w.duration), km: w.distance > 0 ? Math.round(w.distance / 100) / 10 : 0, src: hcSrc(w.sourceBundleId) }))
+  return list.filter((w) => w.duration > 0 && (/RUN/i.test(w.workoutType || "") || (any && HC_ANY.test(w.workoutType || "OTHER") && w.duration >= 600)))
+    .map((w) => ({ id: w.id, start: w.startDate, secs: Math.round(w.duration), km: w.distance > 0 ? Math.round(w.distance / 100) / 10 : 0, src: hcSrc(w.sourceBundleId), type: w.workoutType || "OTHER", run: /RUN/i.test(w.workoutType || "") }))
     .sort((a, b) => String(b.start).localeCompare(String(a.start)));
 }
 const hcTime = (iso, lang) => { try { return new Date(iso).toLocaleTimeString(lang === "sr" ? "sr-Latn-RS" : "en-GB", { hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
@@ -4080,18 +4097,21 @@ function HcImport({ race, onPick }) {
   const lang = useLang();
   const [runs, setRuns] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(false);
   if (!hcAvail() || !hcLoad().on) return null;
   const load = async () => {
-    setBusy(true);
-    try { setRuns(await hcRuns(race.date, addDays(race.date, 1))); } catch { setRuns([]); } finally { setBusy(false); }
+    setBusy(true); setErr(false);
+    try { const r = await hcRuns(race.date, addDays(race.date, 1), true); setRuns([...r.filter((x) => x.run), ...r.filter((x) => !x.run)]); }
+    catch { setRuns(null); setErr(true); } finally { setBusy(false); }
   };
   return (
     <div className="hc-imp" data-testid="hc-import">
       <button type="button" className="hc-imp-b" onClick={load} disabled={busy}>⤓ {t.hcImport}</button>
+      {err && <div className="hint hc-err"><p>{t.hcReadErr}</p><button type="button" className="btn btn-outline btn-sm" onClick={() => { try { window.__health.settings(); } catch {} }}>{t.hcOpenSet}</button></div>}
       {runs && !runs.length && <p className="hint">{t.hcNoRuns}</p>}
       {runs && runs.map((r) => (
         <div key={r.id} className="hc-imp-r">
-          <span>{t.hcRun} · {hcTime(r.start, lang)}<small>{r.src}{r.km ? ` · ${r.km.toLocaleString(lang === "sr" ? "sr-Latn-RS" : "en-GB")} km` : ""} · {fmtSecs(r.secs)}</small></span>
+          <span>{(t.hcActT && t.hcActT[r.type]) || t.hcRun} · {hcTime(r.start, lang)}<small>{r.src}{r.km ? ` · ${r.km.toLocaleString(lang === "sr" ? "sr-Latn-RS" : "en-GB")} km` : ""} · {fmtSecs(r.secs)}</small></span>
           <button type="button" className="btn btn-outline btn-sm" onClick={() => onPick(r)}>{t.hcTake}</button>
         </div>
       ))}
@@ -4112,14 +4132,21 @@ function useHealthSuggest(races, tracking) {
       const today = isoOf(new Date());
       const cand = races.filter((r) => {
         const e = tracking[r.id];
-        return e && ["registered", "interested", "done"].includes(e.status) && !e.result && r.date <= today && r.date >= addDays(today, -3) && !skip.includes(r.id) && r.distances.length;
-      }).slice(0, 3);
+        return e && ["registered", "interested", "done"].includes(e.status) && !e.result && r.date <= today && r.date >= addDays(today, -14) && !skip.includes(r.id) && r.distances.length;
+      }).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
       for (const race of cand) {
         try {
-          const runs = await hcRuns(race.date, addDays(race.date, 1));
-          const run = runs.filter((x) => x.km > 0).sort((a, b) => b.km - a.km)[0];
-          if (run && run.km >= 1) { const leg = hcLeg(race, run.km); if (alive && leg) setPop({ race, run, leg }); return; }
-        } catch { return; }
+          const runs = await hcRuns(race.date, addDays(race.date, 1), true);
+          // Prvo trčanje sa razdaljinom, pa trčanje bez nje, pa duža druga aktivnost (trail kao planinarenje).
+          const pick = runs.filter((x) => x.run && x.km >= 1).sort((a, b) => b.km - a.km)[0]
+            || runs.filter((x) => x.run).sort((a, b) => b.secs - a.secs)[0]
+            || runs.filter((x) => x.secs >= 900).sort((a, b) => b.secs - a.secs)[0];
+          if (!pick) continue;
+          const e = tracking[race.id] || {};
+          const mine = e.km ? race.distances.find((d) => Math.abs(d.km - e.km) < 0.05) : null;
+          const leg = pick.km >= 1 ? hcLeg(race, pick.km) : mine || (race.distances.length === 1 ? race.distances[0] : null);
+          if (alive && leg) { setPop({ race, run: pick, leg }); return; }
+        } catch { /* jedna trka ne sme da zaustavi ostale */ }
       }
     })();
     return () => { alive = false; };
@@ -4134,9 +4161,9 @@ function HcPopup({ pop, onLog, onSkip }) {
   const loc = lang === "sr" ? "sr-Latn-RS" : "en-GB";
   const { race, run, leg } = pop;
   return (
-    <AchDetail title={t.hcFound} med={<span className="hc-gap" aria-hidden="true" />} name={race.name} desc={`${run.src || "Health Connect"} · ${hcDay(run.start, lang)} ${hcTime(run.start, lang)}`} onClose={onSkip}>
+    <AchDetail title={t.hcFound} med={<span className="hc-gap" aria-hidden="true" />} name={race.name} desc={`${run.run ? "" : `${(t.hcActT && t.hcActT[run.type]) || ""} · `}${run.src || "Health Connect"} · ${hcDay(run.start, lang)} ${hcTime(run.start, lang)}`} onClose={onSkip}>
       <div className="hc-stats">
-        <div><b>{run.km.toLocaleString(loc)}</b><span>km</span></div>
+        <div><b>{(run.km || leg.km).toLocaleString(loc)}</b><span>km</span></div>
         <div><b>{fmtSecs(run.secs)}</b><span>{t.hcTimeL}</span></div>
         <div><b>{pace(run.secs, leg.km)}</b><span>/km</span></div>
       </div>
@@ -5701,7 +5728,8 @@ export default function App() {
   }, [countryChips, country]);
 
   const visible = useMemo(() => {
-    const needle = q.trim().toLowerCase();
+    // Pretraga bez obzira na kvačice i pismo: „usce" nađe „Ušće", „djerdap" i „đerdap" isto, ćirilica radi.
+    const words = searchFold(q).split(" ").filter(Boolean);
     const out = races.filter((r) => {
       if (hidePast(r)) return false;
       if (type !== "all" && r.type !== type) return false;
@@ -5710,7 +5738,7 @@ export default function App() {
       if (month !== "all" && r.date.slice(0, 7) !== month) return false;
       if (mine && !state.tracking[r.id]) return false;
       if (interested && state.tracking[r.id]?.status !== "interested") return false;
-      if (needle && !(`${r.name} ${r.city}`.toLowerCase().includes(needle))) return false;
+      if (words.length) { const hay = searchHay(r); if (!words.every((w) => hay.includes(w))) return false; }
       return true;
     });
     // races su već po datumu; sort je stabilan, pa isti km/zemlja ostaju po datumu.
@@ -7145,5 +7173,6 @@ select.input option { font-style: normal; color: initial; }
 .plan-card .plan-foot { margin-top: 14px; }
 .plan-card .plan-foot + .plan-foot, .plan-card .plan-hint + .plan-foot { margin-top: 8px; }
 .app .det-body > .plan-card, .app .det-body > .pack-card, .app .det-body > .wx-card { margin-top: 0; margin-bottom: 0; }
+.hc-err { display: grid; gap: 8px; margin-top: 8px; } .hc-err p { margin: 0; }
 
 `;
