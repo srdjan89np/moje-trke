@@ -886,4 +886,6 @@ module.exports = {
   "trka-kroz-sumarice-2027": "https://myrace.rs/eventzs/2027-08-22-trka-kroz-sumarice/",
   "ultimate-ocr-2027": "https://ultimateocr.rs/",
   "stazama-prirode-2027": "https://nasestaniste.rs/",
+  "trka-prijateljstva-kula-2027": "https://trka.rs/events/812-17-trka-prijateljstva-kula/",
+  "flatland-backyard-ultra-2027": "https://flatlandbackyardultra.com/",
 };

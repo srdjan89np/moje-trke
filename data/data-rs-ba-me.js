@@ -408,4 +408,6 @@ module.exports = [
   ["ultimate-ocr-2027", "Ultimate OCR 8.0 (OCR)", "Kalemegdan, Beograd", "RS", "trail", "2027-03-20", [[5,0],[3,0]]],
   ["drina-trail-2027", "Drina Trail", "Kravica, Bratunac", "BA", "trail", "2027-05-09", [[17,640],[7,0]]],
   ["stazama-prirode-2027", "Stazama prirode (OCR)", "Koliba Grza, Paraćin", "RS", "trail", "2027-06-19", [[14,0],[8,0]]],
+  ["trka-prijateljstva-kula-2027", "Trka prijateljstva Kula", "Kula", "RS", "city", "2027-06-19", [[10,0],[5,0]]],
+  ["flatland-backyard-ultra-2027", "Flatland Backyard Ultra", "Bačka Palanka", "RS", "trail", "2027-08-28", [[6.706,0]]],
 ];

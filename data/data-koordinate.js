@@ -595,6 +595,7 @@ module.exports = {
   "Rim — Ostija|IT": [41.89, 12.51],
   "Los Anđeles|US": [34.05, -118.24],
   "Bačka Palanka|RS": [45.25, 19.4],
+  "Kula|RS": [45.61, 19.53],
   "Jarkovci, Inđija|RS": [45.05, 20.03],
   "Bolonja|IT": [44.49, 11.34],
   "Kandel|DE": [49.08, 8.2],

@@ -202,7 +202,7 @@ module.exports = [
   ["adventska-5-ica-marija-bistrica-2026", "Adventska 5-ica", "Marija Bistrica", "HR", "city", "2026-12-13", [[5,0]]],
   ["bozicna-utrka-pero-mazija-2026", "Božićna atletska utrka – Festival trčanja „Pero Mazija”", "Zadar", "HR", "city", "2026-12-20", [[5,0],[2.5,0]]],
   ["djecja-bozicna-utrka-lovcic-2026", "Dječja božićna seoska utrka Lovčić (dečja trka)", "Lovčić", "HR", "trail", "2026-12-20", [[0.8,0],[0.4,0],[0.2,0],[0.1,0]]],
-  ["zimska-strka-2026", "Zimska strka", "Vela Luka", "HR", "trail", "2026-12-20", [[8,240]]],
+  ["zimska-strka-2026", "Zimska strka", "Vela Luka", "HR", "trail", "2026-12-27", [[8,240]]],
   ["djakovacka-bozicna-utrka-2026", "Đakovačka božićna utrka", "Đakovo", "HR", "city", "2026-12-26", [[10,0],[5,0]]],
   ["zadar-christmas-run-2026", "Zadar Christmas Run", "Zadar", "HR", "city", "2026-12-27", [[5,0]]],
   ["christmas-run-ak-fit-djecje-2026", "Christmas Run AK Fit – Epiroc dječje utrke (dečja trka)", "Zaprešić", "HR", "city", "2026-12-27", [[0.4,0],[0.2,0],[0.1,0]]],
