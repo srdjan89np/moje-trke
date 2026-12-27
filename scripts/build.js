@@ -228,13 +228,20 @@ function androidShell(shell) {
       if (Array.isArray(p)) return p.some(function (o) { return !!(o && o.READ_WORKOUTS); });
       return !!p.READ_WORKOUTS;
     };
+    // Dodatak pravi Health Connect klijenta tek u isHealthAvailable() — mora se pozvati posle svakog
+    // pokretanja aplikacije pre bilo čega drugog, inače čitanje pada ("lateinit healthConnectClient").
+    var ready = null;
+    var ensure = function () {
+      if (!ready) ready = HP.isHealthAvailable().then(function (r) { var ok = !!(r && r.available); if (!ok) ready = null; return ok; }, function (e) { ready = null; throw e; });
+      return ready;
+    };
     window.__health = {
-      available: function () { return HP.isHealthAvailable().then(function (r) { return !!(r && r.available); }); },
-      request: function () { return HP.requestHealthPermissions({ permissions: HCP }).then(granted); },
-      check: function () { return HP.checkHealthPermissions({ permissions: HCP }).then(granted); },
+      available: function () { return ensure(); },
+      request: function () { return ensure().then(function () { return HP.requestHealthPermissions({ permissions: HCP }); }).then(granted); },
+      check: function () { return ensure().then(function () { return HP.checkHealthPermissions({ permissions: HCP }); }).then(granted); },
       store: function () { return HP.showHealthConnectInPlayStore(); },
-      settings: function () { return HP.openHealthConnectSettings(); },
-      workouts: function (s, e) { return HP.queryWorkouts({ startDate: s, endDate: e, includeHeartRate: false, includeRoute: false, includeSteps: false }).then(function (r) { return (r && r.workouts) || []; }); }
+      settings: function () { return ensure().catch(function () {}).then(function () { return HP.openHealthConnectSettings(); }); },
+      workouts: function (s, e) { return ensure().then(function () { return HP.queryWorkouts({ startDate: s, endDate: e, includeHeartRate: false, includeRoute: false, includeSteps: false }); }).then(function (r) { return (r && r.workouts) || []; }); }
     };
   }
   // Opciono ažuriranje: aplikacija poredi svoj build (versionCode) sa version.json na GitHub-u.
