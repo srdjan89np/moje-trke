@@ -255,6 +255,28 @@ function androidShell(shell) {
       workouts: function (s, e) { return ensure().then(function () { return HP.queryWorkouts({ startDate: s, endDate: e, includeHeartRate: false, includeRoute: false, includeSteps: false }); }).then(function (r) { return (r && r.workouts) || []; }); }
     };
   }
+  // Lokacija za „Trke u blizini": nativni dodatak (Google lokacija, sam traži dozvolu i nudi da se uključi GPS).
+  var GEO = P.Geolocation || (reg ? reg("Geolocation") : null);
+  if (GEO) {
+    var geoErr = function (e) {
+      var c = String((e && (e.code || e.message)) || "");
+      var k = /0003|denied|permission/i.test(c) ? "denied" : /0007|0009|0017|not enabled|turned off/i.test(c) ? "off" : "fail";
+      var er = new Error(k); er.kind = k; throw er;
+    };
+    var geoOk = function (p) { return p && (p.location === "granted" || p.coarseLocation === "granted"); };
+    window.__geo = function () {
+      return GEO.checkPermissions().catch(function () { return {}; }).then(function (p) {
+        if (geoOk(p)) return p;
+        return GEO.requestPermissions({ permissions: ["location", "coarseLocation"] }).then(function (q) { if (!geoOk(q)) { var er = new Error("denied"); er.code = "OS-PLUG-GLOC-0003"; throw er; } return q; });
+      }).then(function () {
+        return GEO.getCurrentPosition({ enableHighAccuracy: false, timeout: 20000, maximumAge: 15 * 60 * 1000 }).catch(function (e) {
+          // Bez mreže / grub položaj nije stigao: još jednom preko GPS-a.
+          if (/0002|0010|0016|time/i.test(String((e && (e.code || e.message)) || ""))) return GEO.getCurrentPosition({ enableHighAccuracy: true, timeout: 25000, maximumAge: 15 * 60 * 1000 });
+          throw e;
+        });
+      }).then(function (pos) { return { lat: pos.coords.latitude, lon: pos.coords.longitude }; }, geoErr);
+    };
+  }
   // Opciono ažuriranje: aplikacija poredi svoj build (versionCode) sa version.json na GitHub-u.
   if (APP && APP.getInfo) window.__appInfo = function () { return APP.getInfo(); };
   // Tekst za „Uporedi sa prijateljem": sistemski „Deli" (Viber, WhatsApp, poruke…).
