@@ -931,4 +931,5 @@ module.exports = {
   "beogradski-maraton-2027": "https://bgdmarathon.org/",
   "beogradski-polumaraton-10k-2027": "https://bgdmarathon.org/",
   "rzav-challenge-2027": "https://trka.rs/events/1009-7-rzav-challenge/",
+  "rzav-challenge-kids-2027": "https://trka.rs/events/1009-7-rzav-challenge/",
 };
