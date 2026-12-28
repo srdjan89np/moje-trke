@@ -1078,4 +1078,6 @@ module.exports = {
   "Ergela Kelebija|RS": [46.17, 19.61],
   "Kovačica|RS": [45.11, 20.62],
   "Kragujevac|RS": [44.01, 20.91],
+  "Lavamünd|AT": [46.64, 14.94],
+  "Veliko Gradište|RS": [44.76, 21.52],
 };

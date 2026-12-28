@@ -757,4 +757,7 @@ module.exports = [
   ["tough-mudder-midlands-2027", "Tough Mudder Midlands (OCR)", "Grantham", "GB", "trail", "2027-07-03", [[15,0],[5,0]]],
   ["xletix-munchen-erding-2027", "XLETIX Challenge München Erding (OCR)", "Erding", "DE", "trail", "2027-07-17", [[18,0],[12,0],[6,0]]],
   ["xletix-nurburgring-2027", "XLETIX Challenge Nürburgring (OCR)", "Nirburg", "DE", "trail", "2027-09-25", [[18,0],[12,0],[6,0]]],
+  // --- Nedeljno ažuriranje 28.12.2026 ---
+  ["drau-drava-run-2027", "Drau Drava Run", "Lavamünd", "AT", "city", "2027-05-22", [[21.097,0],[10,0],[5,0]]],
+  ["kaernten-laeuft-2027", "Kärnten läuft – Wörthersee polumaraton i četvrt maraton", "Klagenfurt", "AT", "city", "2027-08-29", [[21.097,0],[10.55,0]]],
 ];

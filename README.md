@@ -8,29 +8,29 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 
 ## Kalendar
 
-1714 trka iz 71 zemlje: region, susedne zemlje, veliki evropski maratoni, polumaratoni i trail trke i najveće svetske trke (Majors, UTMB World Series, IRONMAN), sezona 2026. i 2027. (poslednje ažuriranje 27.12.2026; „Predstojećih” = od tog datuma)
+1718 trka iz 71 zemlje: region, susedne zemlje, veliki evropski maratoni, polumaratoni i trail trke i najveće svetske trke (Majors, UTMB World Series, IRONMAN), sezona 2026. i 2027. (poslednje ažuriranje 28.12.2026; „Predstojećih” = od tog datuma)
 
 | Zemlja | Ukupno | Predstojećih |
 |---|---|---|
-| Hrvatska | 260 | 128 |
-| Srbija | 221 | 84 |
-| Slovenija | 159 | 101 |
-| Bosna i Hercegovina | 136 | 58 |
+| Hrvatska | 260 | 113 |
+| Srbija | 223 | 79 |
+| Slovenija | 159 | 95 |
+| Bosna i Hercegovina | 136 | 55 |
 | Velika Britanija | 85 | 79 |
 | Italija | 75 | 57 |
 | Nemačka | 74 | 61 |
 | Španija | 70 | 56 |
-| Francuska | 63 | 49 |
-| Austrija | 37 | 32 |
-| Crna Gora | 35 | 14 |
+| Francuska | 63 | 48 |
+| Austrija | 39 | 34 |
+| Crna Gora | 35 | 12 |
 | Poljska | 31 | 22 |
 | Švajcarska | 30 | 28 |
-| Portugal | 28 | 16 |
+| Portugal | 28 | 15 |
 | Češka | 26 | 17 |
 | Holandija | 25 | 22 |
-| Severna Makedonija | 24 | 10 |
+| Severna Makedonija | 24 | 9 |
 | SAD | 21 | 21 |
-| Belgija | 19 | 16 |
+| Belgija | 19 | 15 |
 | Grčka | 19 | 13 |
 | Rusija | 16 | 15 |
 | Mađarska | 16 | 14 |
@@ -45,7 +45,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Luksemburg | 10 | 9 |
 | Estonija | 10 | 8 |
 | Malta | 9 | 5 |
-| Litvanija | 8 | 6 |
+| Litvanija | 8 | 4 |
 | Kipar | 7 | 6 |
 | Japan | 6 | 6 |
 | Island | 6 | 5 |
@@ -56,7 +56,7 @@ Jedna React komponenta koja radi kao web stranica, PWA i Android aplikacija.
 | Lihtenštajn | 5 | 4 |
 | Andora | 5 | 2 |
 | Južna Afrika | 4 | 4 |
-| Belorusija | 4 | 3 |
+| Belorusija | 4 | 0 |
 | Argentina | 3 | 3 |
 | Brazil | 3 | 3 |
 | Indija | 3 | 3 |
