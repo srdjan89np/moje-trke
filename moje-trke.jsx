@@ -281,7 +281,7 @@ const STR = {
     nextLbl: "Tvoja sledeća trka · prijavljen", daysToStart: (n) => `${srPl(n, "dan", "dana", "dana")} do starta`,
     yourPb: "tvoj rekord", details: "Detalji",
     welcomeLbl: "Dobro došao", welcomeH: "Napravi svoj trkački kalendar",
-    welcomeP: () => `1400+ trka iz više od 40 zemalja. Označi šta te zanima i dobićeš podsetnik pred start.`,
+    welcomeP: () => `1700+ trka iz više od 40 zemalja. Označi šta te zanima i dobićeš podsetnik pred start.`,
     noNextLbl: "Sledeća trka", noNextH: "Nemaš prijavu za sledeću trku",
     noNextP: "Pronađi trku i označi „Prijavljen\" — ovde ćeš videti odbrojavanje do starta.",
     findRace: "Pronađi trku", addOwn: "+ Dodaj svoju",
@@ -321,7 +321,7 @@ const STR = {
     toastFb: "Otvoren email sa porukom.",
     onbSkip: "Preskoči", onbNext: "Dalje", onbStart: "Počni", onbAgain: "Prikaži uvod ponovo",
     onb1H: "Dobro došao u Moje trke",
-    onb1P: () => `Kalendar trčanja: 1400+ trka iz više od 40 zemalja — asfalt, trail, ultra, OCR trke sa preprekama, triatlon i dečje trke. Kalendar se sam osvežava svake nedelje.`,
+    onb1P: () => `Kalendar trčanja: 1700+ trka iz više od 40 zemalja — asfalt, trail, ultra, OCR trke sa preprekama, triatlon i dečje trke. Kalendar se sam osvežava svake nedelje.`,
     onb2H: "Pronađi svoju trku",
     onb2P: "Na Početnoj vidiš šta je uskoro u tvojoj zemlji. U tabu Trke pretražuj, filtriraj po zemlji, mesecu i podlozi i sortiraj po datumu ili dužini.",
     onb3H: "Označi i ne propusti start",
@@ -403,7 +403,7 @@ const STR = {
     chalEnterCode: "Kod izazova", chalAccept: "Prihvati izazov", chalBad: "Kod nije pronađen. Proveri da li je dobro prepisan.", chalFull: "Ovaj izazov je pun (10 učesnika).",
     chalKmLbl: (d) => `Kilometri · do ${d}`, chalAllLbl: (d) => `Sva trčanja · do ${d}`, chalAllMsg: (d) => `Ko istrči više kilometara — trke i treninzi — do ${d}`, chalSrc: "Šta se računa", chalSrcRaces: "Samo trke", chalSrcRacesP: "Rezultati upisani za trke", chalSrcAll: "Sva trčanja", chalSrcAllP: "Trke i treninzi iz Strave, Garmina, Samsung Health… (Health Connect)", chalAllP: "Računaju se sva trčanja iz Health Connect-a (Strava, Garmin, Samsung Health…) i trke iz kalendara.", chalHcHint: "Poveži Health Connect u Profilu da ti se računaju i treninzi — sada se broje samo trke.", chalRuns: (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "trčanje" : "trčanja"}`, chalRaceLbl: (n) => `Ista trka · ${n}`,
     chalDaysLeft: (n) => (n <= 0 ? "poslednji dan" : `još ${n} ${srPl(n, "dan", "dana", "dana")}`), chalOpen: (c) => `čeka prijatelje · ${c}`, chalDone: "završeno",
-    chalWaiting: "čeka", chalAfterRace: "posle trke", chalNoTime: "bez vremena", chalWon: "Pobeda! Ti si pobednik izazova.", chalLost: (n) => `${n} je pobedio ovaj put.`, chalCrew: (n, c) => `Učesnika: ${n}/10 · kod ${c}`, chalCopy: "Kopiraj kod", chalDel: "Obriši izazov", chalDelSure: "Sigurno obriši?", chalDelP: "Niko se još nije pridružio — izazov možeš da obrišeš.", toastChalCopied: "Kod izazova je kopiran.", toastChalDeleted: "Izazov je obrisan.", chalTie: "Nerešeno!",
+    chalWaiting: "čeka", chalAfterRace: "posle trke", chalNoTime: "bez vremena", chalWon: "Pobeda! Ti si pobednik izazova.", chalLost: (n) => `Prvo mesto: ${n}`, chalEnded: (n) => `Završeni izazovi (${n})`, chalMore: (n) => `+ još ${n} ${n % 10 === 1 && n % 100 !== 11 ? "izazov" : "izazova"}`, chalCrew: (n, c) => `Učesnika: ${n}/10 · kod ${c}`, chalCopy: "Kopiraj kod", chalDel: "Obriši izazov", chalDelSure: "Sigurno obriši?", chalDelP: "Niko se još nije pridružio — izazov možeš da obrišeš.", toastChalCopied: "Kod izazova je kopiran.", toastChalDeleted: "Izazov je obrisan.", chalTie: "Nerešeno!",
     chalWins: (n) => `Pobede u izazovima: ${n}`, chalHomeH: "Izazovi", chalAll: "Svi izazovi →", toastChalJoined: "Izazov je prihvaćen!",
     badge: { bronze: "Bronzani podržavalac", silver: "Srebrni podržavalac", gold: "Zlatni podržavalac" },
     badgeShort: { bronze: "bronzane", silver: "srebrne", gold: "zlatne" },
@@ -523,7 +523,7 @@ const STR = {
     nextLbl: "Your next race · entered", daysToStart: (n) => `${n === 1 ? "day" : "days"} to start`,
     yourPb: "your best", details: "Details",
     welcomeLbl: "Welcome", welcomeH: "Build your race calendar",
-    welcomeP: () => `1,400+ races from over 40 countries. Mark the ones you like and get a reminder before the start.`,
+    welcomeP: () => `1,700+ races from over 40 countries. Mark the ones you like and get a reminder before the start.`,
     noNextLbl: "Next race", noNextH: "No entry for an upcoming race",
     noNextP: "Find a race and mark it Entered — the countdown to the start shows up here.",
     findRace: "Find a race", addOwn: "+ Add your own",
@@ -563,7 +563,7 @@ const STR = {
     toastFb: "Email with your message opened.",
     onbSkip: "Skip", onbNext: "Next", onbStart: "Get started", onbAgain: "Show the intro again",
     onb1H: "Welcome to Moje trke",
-    onb1P: () => `A running calendar: 1,400+ races from over 40 countries — road, trail, ultra, OCR obstacle races, triathlon and kids' races. It updates itself every week.`,
+    onb1P: () => `A running calendar: 1,700+ races from over 40 countries — road, trail, ultra, OCR obstacle races, triathlon and kids' races. It updates itself every week.`,
     onb2H: "Find your race",
     onb2P: "Home shows what's coming up in your country. In the Races tab you can search, filter by country, month and surface, and sort by date or length.",
     onb3H: "Mark it, don't miss the start",
@@ -645,7 +645,7 @@ const STR = {
     chalEnterCode: "Challenge code", chalAccept: "Accept challenge", chalBad: "Code not found. Check it was copied correctly.", chalFull: "This challenge is full (10 people).",
     chalKmLbl: (d) => `Kilometres · by ${d}`, chalAllLbl: (d) => `All runs · by ${d}`, chalAllMsg: (d) => `Who runs more kilometres — races and training — by ${d}`, chalSrc: "What counts", chalSrcRaces: "Races only", chalSrcRacesP: "Results logged for races", chalSrcAll: "All runs", chalSrcAllP: "Races and training from Strava, Garmin, Samsung Health… (Health Connect)", chalAllP: "Every run from Health Connect (Strava, Garmin, Samsung Health…) counts, plus races from the calendar.", chalHcHint: "Connect Health Connect in Profile so your training counts too — only races count right now.", chalRuns: (n) => `${n} ${n === 1 ? "run" : "runs"}`, chalRaceLbl: (n) => `Same race · ${n}`,
     chalDaysLeft: (n) => (n <= 0 ? "last day" : `${n} ${n === 1 ? "day" : "days"} left`), chalOpen: (c) => `waiting for friends · ${c}`, chalDone: "finished",
-    chalWaiting: "waiting", chalAfterRace: "after the race", chalNoTime: "no time yet", chalWon: "You won the challenge!", chalLost: (n) => `${n} won this time.`, chalCrew: (n, c) => `${n}/10 people · code ${c}`, chalCopy: "Copy code", chalDel: "Delete challenge", chalDelSure: "Delete for sure?", chalDelP: "Nobody has joined yet — you can delete the challenge.", toastChalCopied: "Challenge code copied.", toastChalDeleted: "Challenge deleted.", chalTie: "It's a tie!",
+    chalWaiting: "waiting", chalAfterRace: "after the race", chalNoTime: "no time yet", chalWon: "You won the challenge!", chalLost: (n) => `${n} won this time.`, chalEnded: (n) => `Finished challenges (${n})`, chalMore: (n) => `+ ${n} more ${n === 1 ? "challenge" : "challenges"}`, chalCrew: (n, c) => `${n}/10 people · code ${c}`, chalCopy: "Copy code", chalDel: "Delete challenge", chalDelSure: "Delete for sure?", chalDelP: "Nobody has joined yet — you can delete the challenge.", toastChalCopied: "Challenge code copied.", toastChalDeleted: "Challenge deleted.", chalTie: "It's a tie!",
     chalWins: (n) => `Challenges won: ${n}`, chalHomeH: "Challenges", chalAll: "All challenges →", toastChalJoined: "Challenge accepted!",
     badge: { bronze: "Bronze supporter", silver: "Silver supporter", gold: "Gold supporter" },
     badgeShort: { bronze: "bronze", silver: "silver", gold: "gold" },
@@ -2368,6 +2368,10 @@ function ChallengeZone({ acct, chal, races, tracking, onSignIn, onToast, onShare
   const t = useT();
   const [mk, setMk] = useState(false);
   const [jn, setJn] = useState(false);
+  const [showEnded, setShowEnded] = useState(false);
+  const isOver = (c) => { try { return !!chalState(c, chal.uid).over; } catch { return false; } };
+  const act = acct ? chal.list.filter((c) => !isOver(c)) : [];
+  const ended = acct ? chal.list.filter(isOver) : [];
   if (!acct) {
     return (
       <div className="backup-zone chal-zone" data-testid="chal-zone">
@@ -2392,7 +2396,15 @@ function ChallengeZone({ acct, chal, races, tracking, onSignIn, onToast, onShare
         <p className="dz-p">{t.chalP}</p>
         {chal.wins > 0 && <p className="sup-count">{t.chalWins(chal.wins)}</p>}
       </div>
-      {chal.list.length > 0 && <div className="chal-list">{chal.list.map((c) => <ChalSafe key={c.code}><ChallengeCard c={c} uid={chal.uid} compact chal={chal} onToast={onToast} onShare={onShare} /></ChalSafe>)}</div>}
+      {act.length > 0 && <div className="chal-list">{act.map((c) => <ChalSafe key={c.code}><ChallengeCard c={c} uid={chal.uid} compact chal={chal} onToast={onToast} onShare={onShare} /></ChalSafe>)}</div>}
+      {ended.length > 0 && (
+        <div className="chal-ended" data-testid="chal-ended">
+          <button type="button" className="chal-ended-btn" aria-expanded={showEnded} onClick={() => setShowEnded((v) => !v)} data-testid="chal-ended-btn">
+            <span>{t.chalEnded(ended.length)}</span><span className={`chal-ended-ar${showEnded ? " on" : ""}`} aria-hidden="true">▾</span>
+          </button>
+          {showEnded && <div className="chal-list">{ended.map((c) => <ChalSafe key={c.code}><ChallengeCard c={c} uid={chal.uid} compact chal={chal} onToast={onToast} onShare={onShare} /></ChalSafe>)}</div>}
+        </div>
+      )}
       <div className="bz-actions">
         <button type="button" className="btn btn-primary" onClick={() => setMk(true)} data-testid="chal-new">{t.chalNew}</button>
         <button type="button" className="btn btn-outline" onClick={() => setJn(true)} data-testid="chal-join">{t.chalHaveCode}</button>
@@ -3061,7 +3073,8 @@ function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOp
       {chal && chal.list.length > 0 && (
         <section data-testid="home-chal">
           <SecHead link={t.chalAll} onLink={onChalAll || onChal}>{t.chalHomeH}</SecHead>
-          <div className="home-chal">{chal.list.slice(0, 2).map((c) => <ChalSafe key={c.code}><ChallengeCard c={c} uid={chal.uid} /></ChalSafe>)}</div>
+          <div className="home-chal">{chal.list.slice(0, 2).map((c) => <ChalSafe key={c.code}><ChallengeCard c={c} uid={chal.uid} /></ChalSafe>)}
+            {chal.list.length > 2 && <button type="button" className="home-chal-more" onClick={onChalAll || onChal} data-testid="home-chal-more">{t.chalMore(chal.list.length - 2)} →</button>}</div>
         </section>
       )}
 
@@ -3222,17 +3235,6 @@ function StatsTab({ races, tracking, onOpen, onFind, onShare, compare, children 
             </div>
           </section>
           <section>
-            <SecHead>{t.prsH}</SecHead>
-            <div className="pr-box" data-testid="prs">
-              {prs.map((x) => (
-                <button key={kmKey(x.res.km)} type="button" className="pr-row" onClick={() => onOpen(x.race.id)}>
-                  <span><b>{fmtSecs(x.res.secs)}</b><span>{x.res.km} km · {x.race.name}</span></span>
-                  <span className="pr-pace">{pace(x.res.secs, x.res.km)}</span>
-                </button>
-              ))}
-            </div>
-          </section>
-          <section>
             <SecHead>{t.cmpH}</SecHead>
             {compare}
           </section>
@@ -3242,6 +3244,17 @@ function StatsTab({ races, tracking, onOpen, onFind, onShare, compare, children 
               {list.map((x) => (
                 <RaceRow key={x.race.id} race={x.race} entry={tracking[x.race.id]} onOpen={onOpen}
                   sub={<>{x.res.km} km · {fmtSecs(x.res.secs)}{x.res.place ? ` · ${t.placeShort(x.res.place)}` : ""}</>} />
+              ))}
+            </div>
+          </section>
+          <section>
+            <SecHead>{t.prsH}</SecHead>
+            <div className="pr-box" data-testid="prs">
+              {prs.map((x) => (
+                <button key={kmKey(x.res.km)} type="button" className="pr-row" onClick={() => onOpen(x.race.id)}>
+                  <span><b>{fmtSecs(x.res.secs)}</b><span>{x.res.km} km · {x.race.name}</span></span>
+                  <span className="pr-pace">{pace(x.res.secs, x.res.km)}</span>
+                </button>
               ))}
             </div>
           </section>
@@ -3921,7 +3934,7 @@ const CHAL_PEND_KEY = "trke-izazov-kod";
 function ChalSample() {
   const t = useT();
   const lang = useLang();
-  const rows = lang === "sr" ? [["Ti", 86], ["Jovan", 74], ["Ana", 61]] : [["You", 86], ["Oliver", 74], ["Emma", 61]];
+  const rows = lang === "sr" ? [["Ti", 86], ["Srđan", 74], ["Ana", 61]] : [["You", 86], ["Oliver", 74], ["Emma", 61]];
   return (
     <div className="chal-sample" aria-label={t.chalSample}>
       <p className="cs-l">{t.chalSample}</p>
@@ -6714,6 +6727,11 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .chal-code { font-family: var(--mono); font-size: 40px; letter-spacing: .18em; font-weight: 700; color: var(--ochre, #E0A63C); padding: 14px; border: 1px dashed rgba(224,166,60,.6); border-radius: 14px; }
 .chal-in { font-family: var(--mono); font-size: 22px; letter-spacing: .14em; text-transform: uppercase; }
 .home-chal { display: grid; gap: 12px; }
+.home-chal-more { justify-self: start; min-height: 44px; padding: 10px 16px; border-radius: 22px; border: 1px solid var(--contour); background: transparent; color: var(--ochre); font-family: var(--body); font-weight: 600; font-size: 14px; cursor: pointer; }
+.chal-ended { width: 100%; display: grid; gap: 12px; }
+.chal-ended-btn { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--contour); background: var(--panel); color: var(--snow); font-family: var(--body); font-weight: 600; font-size: 15px; cursor: pointer; text-align: left; }
+.chal-ended-ar { transition: transform .2s ease; opacity: .7; }
+.chal-ended-ar.on { transform: rotate(180deg); }
 /* Profil: više prostora između elemenata */
 [data-testid="tab-profile-pane"] .prof-card { gap: 18px 16px; padding: 20px; margin-bottom: 20px; }
 [data-testid="tab-profile-pane"] .prof-name { margin-top: 8px; }
@@ -6952,6 +6970,10 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .ct-l { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #7fdacd; margin: 0; }
 .ct-p { font-size: 14px; color: var(--snow); margin: 6px 0 0; }
 .ct-btn { width: 100%; margin-top: 12px; }
+.chal-tease { padding: 16px; }
+.app .chal-tease .ct-p { margin: 8px 0 0; line-height: 1.45; }
+.app .chal-tease .ct-p + * { margin-top: 14px; }
+.app .chal-tease .ct-btn { margin-top: 16px; }
 .chal-sample { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,.18); border: 1px dashed var(--contour); }
 .cs-l { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
 .cs-row { display: grid; grid-template-columns: 78px 1fr auto; align-items: center; gap: 8px; font-size: 13px; color: var(--snow); padding: 3px 0; }
@@ -7442,9 +7464,10 @@ select.input option { font-style: normal; color: initial; }
   .mf-foot { gap: 8px; }
   .mf-foot .btn { flex: 1 1 0; min-width: 0; padding-left: 10px; padding-right: 10px; font-size: 14.5px; }
   .app [data-testid=search] { font-size: 15px; padding-left: 12px; padding-right: 8px; }
-  .row-race:has(> .pill) { flex-wrap: wrap; row-gap: 8px; }
-  .row-race:has(> .pill) > .rr-tx { flex: 1 1 calc(100% - 76px); }
-  .row-race > .pill { order: 3; margin-left: 74px; font-size: 12px; padding: 4px 10px; }
+  .row-race:has(> .pill:not(.pill-done)) { flex-wrap: wrap; row-gap: 8px; }
+  .row-race:has(> .pill:not(.pill-done)) > .rr-tx { flex: 1 1 calc(100% - 76px); }
+  .row-race > .pill:not(.pill-done) { order: 3; margin-left: 74px; font-size: 12px; padding: 4px 10px; }
+  .row-race > .pill-done { flex: none; align-self: center; margin-left: 4px; }
   .app [data-testid="tab-profile-pane"] .prof-card { grid-template-columns: 72px 1fr; gap: 14px 12px; padding: 16px; }
   .app [data-testid="tab-profile-pane"] .prof-card .prof-av { width: 72px; height: 72px; font-size: 32px; }
 }
