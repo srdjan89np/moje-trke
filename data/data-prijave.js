@@ -930,4 +930,5 @@ module.exports = {
   "krusevacki-polumaraton-2027": "https://trkesrbija.rs/dogadjaji/12-krusevacki-polumaraton",
   "beogradski-maraton-2027": "https://bgdmarathon.org/",
   "beogradski-polumaraton-10k-2027": "https://bgdmarathon.org/",
+  "rzav-challenge-2027": "https://trka.rs/events/1009-7-rzav-challenge/",
 };

@@ -412,4 +412,5 @@ module.exports = [
   ["flatland-backyard-ultra-2027", "Flatland Backyard Ultra", "Bačka Palanka", "RS", "trail", "2027-08-28", [[6.706,0]]],
   ["one-run-serbia-2027", "One Run Serbia", "Veliko Gradište", "RS", "city", "2027-05-22", [[21.097,0],[10,0],[5,0]]],
   ["one-run-serbia-decja-2027", "One Run Serbia (dečja trka)", "Veliko Gradište", "RS", "city", "2027-05-22", [[1,0]]],
+  ["rzav-challenge-2027", "Rzav Challenge (OCR)", "Arilje", "RS", "trail", "2027-04-24", [[12,0],[7,0]]],
 ];
