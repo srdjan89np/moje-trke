@@ -1,0 +1,12 @@
+const { open } = require('./run');
+(async () => { process.env.NOW='2027-03-05T10:00:00';
+ const { browser, page, errs } = await open({ lang: 'sr', vp: { width: 390, height: 844 }, state: { tracking: { 'beogradski-maraton-2027': { status: 'registered', km: 42.195 } }, custom: [], edits: {}, notified: {} } });
+ await page.click('[data-testid=tab-races]'); await page.fill('[data-testid=search]', 'Beogradski maraton'); await page.waitForTimeout(300); await page.click('[data-testid=open-beogradski-maraton-2027]'); await page.waitForTimeout(600);
+ await page.click('[data-testid=clear-beogradski-maraton-2027]'); await page.waitForTimeout(300);
+ await page.waitForTimeout(800); const st1 = await page.evaluate(() => JSON.parse(localStorage.getItem('trke-srb:v2')).tracking['beogradski-maraton-2027'] || null); const p1 = await page.getAttribute('[data-testid=reg-beogradski-maraton-2027]', 'aria-pressed'); console.log('after clear pressed', p1);
+ const tt = await page.textContent('[data-testid=toast]'); await page.screenshot({ path: '/tmp/undo.png' });
+ await page.click('[data-testid=toast-undo]'); await page.waitForTimeout(400);
+ const st2 = await page.evaluate(() => JSON.parse(localStorage.getItem('trke-srb:v2')).tracking['beogradski-maraton-2027'] || null);
+ const pressed = await page.getAttribute('[data-testid=reg-beogradski-maraton-2027]', 'aria-pressed');
+ console.log(st1 === null ? 'PASS cleared' : 'FAIL cleared', tt, JSON.stringify(st2), st2 && st2.status === 'registered' && st2.km === 42.195 ? 'PASS undo' : 'FAIL undo', pressed === 'true' ? 'PASS ui' : 'FAIL ui', errs.length ? 'FAIL errs ' + errs : 'PASS no errors');
+ await browser.close(); })();
