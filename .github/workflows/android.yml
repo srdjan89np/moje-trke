@@ -1,6 +1,7 @@
 # Pravi APK za Android na GitHub-u — ništa ne treba instalirati na računar.
 #
 # Pokreće se samo kad pošalješ izmene (push) ili ručno: Actions → "Android APK" → Run workflow.
+# Pre pravljenja verzije idu Playwright testovi (tests/); ako neki padne, verzija se ne pravi.
 # Gotov APK: Releases (desno na stranici repozitorijuma) → najnovije izdanje → moje-trke.apk.
 # Za Google Play: moje-trke.aab iz istog izdanja (pravi se samo kad su upisana 4 tajna podatka za potpis).
 #
@@ -32,7 +33,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Prvo Playwright testovi (.github/workflows/testovi.yml) — ako bilo šta padne, nova verzija se ne pravi.
+  testovi:
+    uses: ./.github/workflows/testovi.yml
+
   apk:
+    needs: testovi
     runs-on: ubuntu-latest
     env:
       VERSION_NAME: 1.0.${{ github.run_number }}
