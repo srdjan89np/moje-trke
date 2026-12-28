@@ -1,0 +1,61 @@
+# Playwright testovi aplikacije (tests/). Pokreću se:
+#  - pre svake nove verzije (poziva ih „Android APK" — verzija se pravi samo ako testovi prođu),
+#  - kad se promeni nešto u tests/,
+#  - ručno: Actions → "Testovi" → Run workflow.
+# Ovaj workflow ima svoj broj pokretanja, pa ne troši brojeve verzija aplikacije.
+
+name: Testovi
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [main, master]
+    paths:
+      - "tests/**"
+
+permissions:
+  contents: read
+
+jobs:
+  testovi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: npm install
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+
+      - name: Chromium i fontovi
+        run: |
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y fonts-inter
+          # Isti font kao kod lokalnih testova (Inter umesto DejaVu), da razmaci i prelomi budu isti.
+          mkdir -p ~/.config/fontconfig
+          printf '%s\n' '<?xml version="1.0"?>' '<!DOCTYPE fontconfig SYSTEM "fonts.dtd">' '<fontconfig>' \
+            '<alias binding="strong"><family>sans-serif</family><prefer><family>Inter</family></prefer></alias>' \
+            '<alias binding="strong"><family>system-ui</family><prefer><family>Inter</family></prefer></alias>' \
+            '</fontconfig>' > ~/.config/fontconfig/fonts.conf
+          fc-cache -f >/dev/null
+          fc-match sans-serif
+
+      - name: Web verzija (dist/moje-trke.html)
+        run: node scripts/build.js
+
+      - name: Testovi
+        run: node tests/all.js
+
+      - name: Snimci ekrana ako nešto padne
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testovi-snimci
+          path: /tmp/*.png
+          if-no-files-found: ignore
