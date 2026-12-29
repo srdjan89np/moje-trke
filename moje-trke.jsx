@@ -291,7 +291,7 @@ const STR = {
     nextLbl: "Tvoja sledeća trka · prijavljen", daysToStart: (n) => `${srPl(n, "dan", "dana", "dana")} do starta`,
     yourPb: "tvoj rekord", details: "Detalji",
     welcomeLbl: "Dobro došao", welcomeH: "Napravi svoj trkački kalendar",
-    welcomeP: () => `1700+ trka iz više od 40 zemalja. Označi šta te zanima i dobićeš podsetnik pred start.`,
+    welcomeP: () => `1700+ trka iz više od 70 zemalja. Označi šta te zanima i dobićeš podsetnik pred start.`,
     noNextLbl: "Sledeća trka", noNextH: "Nemaš prijavu za sledeću trku",
     noNextP: "Pronađi trku i označi „Prijavljen\" — ovde ćeš videti odbrojavanje do starta.",
     findRace: "Pronađi trku", addOwn: "+ Dodaj svoju",
@@ -303,7 +303,7 @@ const STR = {
     statsEmpty: "Kad upišeš rezultat trke, ovde vidiš kilometre, uspon, lične rekorde i istoriju trka.",
     newH: "Šta je novo", newSub: "Mapa trka i plan do trke", newBadge: "Novo",
     newAchH: "Dostignuća", newAchP: "Značke za prvu trku, polumaraton, maraton, trke u više zemalja i nivoi za kilometre i uspon. Otključavaju se same kad upišeš rezultat — Profil › Dostignuća.", newAchBtn: "Pogledaj dostignuća",
-    newPubH: "Javni mesečni izazov", newPubP: "Svakog meseca novi izazov za sve trkače iz aplikacije: 100 km za mesec dana. Uključi se jednim dodirom, bez koda i prijatelja, i prati rang listu. Računaju se trke i trčanja iz Health Connect-a.", newPubBtn: "Pogledaj izazov",
+    newPubH: "Javni mesečni izazov", newPubP: "Svakog meseca novi izazov za sve trkače iz aplikacije: pobeđuje ko istrči najviše kilometara do kraja meseca, a cilj je 100 km. Uključi se jednim dodirom, bez koda i prijatelja, i prati rang listu. Prvih 7 dana narednog meseca vidiš konačnu listu i pobednika.", newPubBtn: "Pogledaj izazov",
     newChalH: "Grupni izazovi", newChalP: "Izazovi celu ekipu — do 10 prijatelja u jednom izazovu, sa rang listom: ko istrči više kilometara do roka ili je najbrži na istoj trci. Napredak se osvežava sam za sve.", newChalBtn: "Napravi izazov",
     newGuideH: "Uputstvo", newGuideP: "Kratak uvod kroz aplikaciju: kako da pronađeš trku, označiš je i upišeš rezultat.", newGuideBtn: "Otvori uputstvo",
     newStatsH: "Statistika", newStatsP: "Novi tab sa kilometrima po mesecima, usponom, vremenom na stazi i ličnim rekordima po dužini.", newStatsBtn: "Otvori statistiku",
@@ -332,7 +332,7 @@ const STR = {
     toastFb: "Otvoren email sa porukom.",
     onbSkip: "Preskoči", onbNext: "Dalje", onbStart: "Počni", onbAgain: "Prikaži uvod ponovo",
     onb1H: "Dobro došao u Moje trke",
-    onb1P: () => `Kalendar trčanja: 1700+ trka iz više od 40 zemalja — asfalt, trail, ultra, OCR trke sa preprekama, triatlon i dečje trke. Kalendar se sam osvežava svake nedelje.`,
+    onb1P: () => `Kalendar trčanja: 1700+ trka iz više od 70 zemalja — asfalt, trail, ultra, OCR trke sa preprekama, triatlon i dečje trke. Kalendar se sam osvežava svake nedelje.`,
     onb2H: "Pronađi svoju trku",
     onb2P: "Na Početnoj vidiš šta je uskoro u tvojoj zemlji. U tabu Trke pretražuj, filtriraj po zemlji, mesecu i podlozi i sortiraj po datumu ili dužini.",
     onb3H: "Označi i ne propusti start",
@@ -360,7 +360,7 @@ const STR = {
     regLink: "Link za prijavu", regHint: "Dugme „Prijava\" se prikazuje do dana trke.",
     pick: "Odaberi…", pickDate: "Izaberi datum", errType: "Odaberi podlogu.", errCountry: "Odaberi zemlju.",
     phName: "Primer: Zlatarski trail", phCity: "Primer: Nova Varoš",
-    pubLbl: (m) => `Javni izazov · ${m}`, pubH: (g, m) => `${g} km u ${m}`, pubP: "Svi trkači iz aplikacije. Računaju se trke i trčanja iz Health Connect-a.", pubCount: (n) => n === 0 ? "Budi prvi koji se uključio." : `Učesnika: ${n}`, pubJoin: "Uključi se", pubSignIn: "Prijavi se i uključi se", pubBoard: "Rang lista", pubBoardH: (m) => `Rang lista · ${m}`, pubPrivacy: "Tvoje ime i kilometri biće vidljivi svim učesnicima.", pubMe: (km, g, r, n) => `Ti: ${km} / ${g} km · ${r}. mesto od ${n}`, pubDone: "Cilj ispunjen — svaka čast!", pubRunner: "Trkač", pubJoined: "Uključen si u javni izazov!", pubErr: "Javni izazov trenutno nije dostupan. Pokušaj kasnije.", chalWaitP: "Niko se još nije pridružio. Izazov je zabavniji sa bar jednim prijateljem.", chalInvBtn: "Pošalji poziv", chalInvCopied: "Poziv je kopiran", chalInvH: "Izazov još čeka prijatelje", chalInvBody: (l) => `Niko se nije pridružio izazovu „${l}“. Pošalji poziv prijateljima.`, chalInvText: (l, code, url) => `Pridruži mi se u izazovu „${l}“ u aplikaciji Moje trke! U Profilu › Dostignuća izaberi „Imam kod“ i upiši: ${code}\n${url}`, reqNote: "Polja sa * su obavezna.", close: "Zatvori",
+    pubLbl: (m) => `Javni izazov · ${m}`, pubH: (g, m) => `Ko istrči najviše u ${m}?`, pubP: "Svi trkači iz aplikacije. Pobeđuje ko istrči najviše kilometara do kraja meseca, a ko pređe 100 km ispunio je cilj. Računaju se trke i trčanja iz Health Connect-a.", pubWinner: (n) => `Prvo mesto: ${n}`, pubYouWon: "Pobeda je tvoja!", pubResP: (km, ok, n, g) => `Najviše: ${km} km. Cilj od ${g} km ispunilo je ${ok} od ${n} učesnika.`, pubResMe: (km, r, n) => `Ti: ${km} km · ${r}. mesto od ${n}`, pubGoalOk: "cilj ispunjen", pubFinal: "Konačna lista", pubCount: (n) => n === 0 ? "Budi prvi koji se uključio." : `Učesnika: ${n}`, pubJoin: "Uključi se", pubSignIn: "Prijavi se i uključi se", pubBoard: "Rang lista", pubBoardH: (m) => `Rang lista · ${m}`, pubPrivacy: "Tvoje ime i kilometri biće vidljivi svim učesnicima.", pubMe: (km, g, r, n) => `Ti: ${km} / ${g} km · ${r}. mesto od ${n}`, pubDone: "Cilj ispunjen — svaka čast!", pubRunner: "Trkač", pubJoined: "Uključen si u javni izazov!", pubErr: "Javni izazov trenutno nije dostupan. Pokušaj kasnije.", chalWaitP: "Niko se još nije pridružio. Izazov je zabavniji sa bar jednim prijateljem.", chalInvBtn: "Pošalji poziv", chalInvCopied: "Poziv je kopiran", chalInvH: "Izazov još čeka prijatelje", chalInvBody: (l) => `Niko se nije pridružio izazovu „${l}“. Pošalji poziv prijateljima.`, chalInvText: (l, code, url) => `Pridruži mi se u izazovu „${l}“ u aplikaciji Moje trke! U Profilu › Dostignuća izaberi „Imam kod“ i upiši: ${code}\n${url}`, reqNote: "Polja sa * su obavezna.", close: "Zatvori",
     legKm: "Dužina (km)", legGain: "Uspon (m)", helpAria: "Objašnjenje",
     legsHelp: "Deonica je jedna od trka na događaju, npr. polumaraton 21,1 km i trka na 5 km. Unesi bar jednu. Uspon je ukupna visinska razlika staze u metrima i nije obavezan.",
     sort: "Sortiranje", sortDate: "Po datumu", sortKmDesc: "Po dužini, najduže prvo", sortKmAsc: "Po dužini, najkraće prvo", sortCountry: "Po zemlji",
@@ -534,7 +534,7 @@ const STR = {
     nextLbl: "Your next race · entered", daysToStart: (n) => `${n === 1 ? "day" : "days"} to start`,
     yourPb: "your best", details: "Details",
     welcomeLbl: "Welcome", welcomeH: "Build your race calendar",
-    welcomeP: () => `1,700+ races from over 40 countries. Mark the ones you like and get a reminder before the start.`,
+    welcomeP: () => `1,700+ races from over 70 countries. Mark the ones you like and get a reminder before the start.`,
     noNextLbl: "Next race", noNextH: "No entry for an upcoming race",
     noNextP: "Find a race and mark it Entered — the countdown to the start shows up here.",
     findRace: "Find a race", addOwn: "+ Add your own",
@@ -546,7 +546,7 @@ const STR = {
     statsEmpty: "Log a race result and you'll see your kilometres, climbing, personal bests and race history here.",
     newH: "What's new", newSub: "Race map and plan to race day", newBadge: "New",
     newAchH: "Achievements", newAchP: "Badges for your first race, half marathon, marathon, races in several countries, plus levels for kilometres and climbing. They unlock by themselves when you log a result — Profile › Achievements.", newAchBtn: "See achievements",
-    newPubH: "Public monthly challenge", newPubP: "A new challenge every month for every runner in the app: 100 km in a month. Join with one tap, no code or friends needed, and follow the leaderboard. Races and Health Connect runs count.", newPubBtn: "See the challenge",
+    newPubH: "Public monthly challenge", newPubP: "A new challenge every month for every runner in the app: whoever runs the most kilometres by the end of the month wins, and the goal is 100 km. Join with one tap, no code or friends needed, and follow the leaderboard. For the first 7 days of the next month you'll see the final standings and the winner.", newPubBtn: "See the challenge",
     newChalH: "Group challenges", newChalP: "Challenge your whole crew — up to 10 friends in one challenge, with a leaderboard: who runs the most kilometres by a deadline, or who's fastest at the same race. Progress updates by itself for everyone.", newChalBtn: "Create a challenge",
     newGuideH: "Guide", newGuideP: "A short tour of the app: how to find a race, mark it and log your result.", newGuideBtn: "Open the guide",
     newStatsH: "Stats", newStatsP: "A new tab with kilometres by month, climbing, time on course and personal bests by distance.", newStatsBtn: "Open stats",
@@ -575,7 +575,7 @@ const STR = {
     toastFb: "Email with your message opened.",
     onbSkip: "Skip", onbNext: "Next", onbStart: "Get started", onbAgain: "Show the intro again",
     onb1H: "Welcome to Moje trke",
-    onb1P: () => `A running calendar: 1,700+ races from over 40 countries — road, trail, ultra, OCR obstacle races, triathlon and kids' races. It updates itself every week.`,
+    onb1P: () => `A running calendar: 1,700+ races from over 70 countries — road, trail, ultra, OCR obstacle races, triathlon and kids' races. It updates itself every week.`,
     onb2H: "Find your race",
     onb2P: "Home shows what's coming up in your country. In the Races tab you can search, filter by country, month and surface, and sort by date or length.",
     onb3H: "Mark it, don't miss the start",
@@ -603,7 +603,7 @@ const STR = {
     regLink: "Registration link", regHint: "The sign-up button shows until race day.",
     pick: "Choose…", pickDate: "Pick a date", errType: "Choose the surface.", errCountry: "Choose the country.",
     phName: "Example: Zlatar Trail", phCity: "Example: Nova Varoš",
-    pubLbl: (m) => `Public challenge · ${m}`, pubH: (g, m) => `${g} km in ${m}`, pubP: "Every runner in the app. Races and Health Connect runs count.", pubCount: (n) => n === 0 ? "Be the first to join." : `Runners taking part: ${n}`, pubJoin: "Join", pubSignIn: "Sign in and join", pubBoard: "Leaderboard", pubBoardH: (m) => `Leaderboard · ${m}`, pubPrivacy: "Your name and kilometres will be visible to everyone taking part.", pubMe: (km, g, r, n) => `You: ${km} / ${g} km · ${r} of ${n}`, pubDone: "Goal reached — well done!", pubRunner: "Runner", pubJoined: "You've joined the public challenge!", pubErr: "The public challenge isn't available right now. Try again later.", chalWaitP: "Nobody has joined yet. A challenge is more fun with at least one friend.", chalInvBtn: "Send invite", chalInvCopied: "Invite copied", chalInvH: "Your challenge is waiting for friends", chalInvBody: (l) => `Nobody has joined “${l}” yet. Send your friends an invite.`, chalInvText: (l, code, url) => `Join my challenge “${l}” in Moje trke! In Profile › Achievements tap “I have a code” and enter: ${code}\n${url}`, reqNote: "Fields marked * are required.", close: "Close",
+    pubLbl: (m) => `Public challenge · ${m}`, pubH: (g, m) => `Who runs the most in ${m}?`, pubP: "Every runner in the app. Whoever runs the most kilometres by the end of the month wins, and passing 100 km means you hit the goal. Races and Health Connect runs count.", pubWinner: (n) => `Winner: ${n}`, pubYouWon: "You won!", pubResP: (km, ok, n, g) => `Most: ${km} km. ${ok} of ${n} runners hit the ${g} km goal.`, pubResMe: (km, r, n) => `You: ${km} km · ${r} of ${n}`, pubGoalOk: "goal reached", pubFinal: "Final standings", pubCount: (n) => n === 0 ? "Be the first to join." : `Runners taking part: ${n}`, pubJoin: "Join", pubSignIn: "Sign in and join", pubBoard: "Leaderboard", pubBoardH: (m) => `Leaderboard · ${m}`, pubPrivacy: "Your name and kilometres will be visible to everyone taking part.", pubMe: (km, g, r, n) => `You: ${km} / ${g} km · ${r} of ${n}`, pubDone: "Goal reached — well done!", pubRunner: "Runner", pubJoined: "You've joined the public challenge!", pubErr: "The public challenge isn't available right now. Try again later.", chalWaitP: "Nobody has joined yet. A challenge is more fun with at least one friend.", chalInvBtn: "Send invite", chalInvCopied: "Invite copied", chalInvH: "Your challenge is waiting for friends", chalInvBody: (l) => `Nobody has joined “${l}” yet. Send your friends an invite.`, chalInvText: (l, code, url) => `Join my challenge “${l}” in Moje trke! In Profile › Achievements tap “I have a code” and enter: ${code}\n${url}`, reqNote: "Fields marked * are required.", close: "Close",
     legKm: "Length (km)", legGain: "Climb (m)", helpAria: "Explanation",
     legsHelp: "A distance is one of the races at the event, e.g. a 21.1 km half marathon and a 5 km run. Enter at least one. Climb is the total elevation gain in metres and is optional.",
     sort: "Sort", sortDate: "By date", sortKmDesc: "By length, longest first", sortKmAsc: "By length, shortest first", sortCountry: "By country",
@@ -2448,10 +2448,26 @@ function usePublicChallenge(acct, races, tracking, myName) {
   useEffect(() => { const id = setInterval(() => setDay(isoOf(new Date())), 60 * 60 * 1000); return () => clearInterval(id); }, []);
   const mo = useMemo(() => pubMonth(parseDate(day)), [day]);
   const ref = "public/" + mo.key;
+  // Prvih 7 dana u mesecu prikazuju se i konačni rezultati prošlog meseca.
+  const prevMo = useMemo(() => { const d = parseDate(day); return d.getDate() <= 7 ? pubMonth(new Date(d.getFullYear(), d.getMonth() - 1, 1)) : null; }, [day]);
   const [doc, setDoc] = useState(null);
+  const [prevDoc, setPrevDoc] = useState(null);
   const mine = () => chalMineAll({ start: mo.start, end: mo.end }, races, tracking);
   const refresh = useCallback(async () => {
-    if (!uid || !window.__cloud) { setDoc(null); return; }
+    if (!uid || !window.__cloud) { setDoc(null); setPrevDoc(null); return; }
+    if (prevMo) {
+      try {
+        const pref = "public/" + prevMo.key;
+        let pd = pubClean(await window.__cloud.get(pref));
+        const pc = pd && pd.p[uid];
+        if (pc) {
+          // Trčanja sa kraja meseca koja su stigla tek sad (Health Connect) — dopiše se konačan rezultat.
+          const m = await chalMineAll({ start: prevMo.start, end: prevMo.end }, races, tracking);
+          if (m.km > (pc.km || 0)) { const e = { ...pc, km: m.km, r: m.r, hc: m.hc }; await window.__cloud.merge(pref, { p: { [uid]: e } }); pd = { ...pd, p: { ...pd.p, [uid]: e } }; }
+        }
+        setPrevDoc(pd && Object.keys(pd.p).length ? pd : null);
+      } catch { setPrevDoc(null); }
+    } else setPrevDoc(null);
     try {
       let d = pubClean(await window.__cloud.get(ref)) || { exists: false, goal: PUB_GOAL, p: {} };
       const cur = d.p[uid];
@@ -2467,7 +2483,7 @@ function usePublicChallenge(acct, races, tracking, myName) {
       }
       setDoc(d);
     } catch { setDoc((x) => x || { exists: false, goal: PUB_GOAL, p: {}, err: 1 }); }
-  }, [uid, races, tracking, ref]);
+  }, [uid, races, tracking, ref, prevMo]);
   useEffect(() => { refresh(); }, [refresh]);
   const join = async () => {
     if (!uid || !window.__cloud) throw new Error("no");
@@ -2484,7 +2500,7 @@ function usePublicChallenge(acct, races, tracking, myName) {
     let pend = null; try { pend = localStorage.getItem(PUB_PEND_KEY); } catch {}
     if (pend === mo.key) join().catch(() => {});
   }, [uid, doc]);
-  return { mo, doc, join, refresh, uid };
+  return { mo, doc, join, refresh, uid, prevMo, prevDoc };
 }
 
 function HomePubChal({ pub, onSignIn, onToast }) {
@@ -2519,7 +2535,7 @@ function HomePubChal({ pub, onSignIn, onToast }) {
             <div key={x.id} className={`pub-row${x.mine ? " pub-me" : ""}`}>
               <i className="pub-rank">{i + 1}.</i><span className="pub-n">{nameOf(x)}</span>
               <span className="chal-bar" aria-hidden="true"><i style={{ width: `${Math.round(((x.km || 0) / max) * 100)}%` }} /></span>
-              <b>{fmtKmL(x.km || 0, lang)} km</b>
+              <b className={(x.km || 0) >= goal ? "pub-ok" : ""}>{(x.km || 0) >= goal ? "✓ " : ""}{fmtKmL(x.km || 0, lang)} km</b>
             </div>
           ))}
         </div>
@@ -2540,6 +2556,31 @@ function HomePubChal({ pub, onSignIn, onToast }) {
     </section>
   );
 }
+// Konačni rezultati prošlog meseca (prikazuju se prvih 7 dana novog meseca).
+function HomePubResult({ pub }) {
+  const t = useT();
+  const lang = useLang();
+  const [board, setBoard] = useState(false);
+  const { prevMo, prevDoc, uid } = pub;
+  if (!prevMo || !prevDoc) return null;
+  const goal = prevDoc.goal || PUB_GOAL;
+  const { all, me, rank } = pubRank(prevDoc, uid);
+  if (!all.length) return null;
+  const mName = lang === "sr" ? SR_MON_FULL[prevMo.m] : EN_MON_FULL[prevMo.m];
+  const nameOf = (x) => (x.mine ? t.cmpYou : x.n || t.pubRunner);
+  const win = all[0];
+  const reached = all.filter((x) => (x.km || 0) >= goal).length;
+  return (
+    <section className="pub-card pub-res" data-testid="pub-result">
+      <div className="pub-top"><span className="pub-l">{t.pubLbl(mName)}</span><span className="pub-left">{t.chalDone}</span></div>
+      <h2 className="pub-h">{win.mine ? t.pubYouWon : t.pubWinner(nameOf(win))}</h2>
+      <p className="pub-p">{t.pubResP(fmtKmL(win.km || 0, lang), reached, all.length, goal)}</p>
+      {me && <p className="pub-count" data-testid="pub-res-me">{t.pubResMe(fmtKmL(me.km || 0, lang), rank, all.length)}{(me.km || 0) >= goal ? ` · ${t.pubGoalOk}` : ""}</p>}
+      <div className="pub-acts"><button type="button" className="btn btn-outline" onClick={() => setBoard(true)} data-testid="pub-res-board">{t.pubFinal}</button></div>
+      {board && <PubBoardSheet all={all} rank={rank} goal={goal} title={t.pubBoardH(mName)} nameOf={nameOf} onClose={() => setBoard(false)} />}
+    </section>
+  );
+}
 function PubBoardSheet({ all, rank, goal, title, nameOf, onClose }) {
   const t = useT();
   const lang = useLang();
@@ -2550,7 +2591,7 @@ function PubBoardSheet({ all, rank, goal, title, nameOf, onClose }) {
     <div key={x.id} className={`pub-row${x.mine ? " pub-me" : ""}`}>
       <i className="pub-rank">{i + 1}.</i><span className="pub-n">{nameOf(x)}</span>
       <span className="pub-r">{x.r ? t.chalRuns(x.r) : ""}</span>
-      <b>{fmtKmL(x.km || 0, lang)} km</b>
+      <b className={(x.km || 0) >= goal ? "pub-ok" : ""}>{(x.km || 0) >= goal ? "✓ " : ""}{fmtKmL(x.km || 0, lang)} km</b>
     </div>
   );
   return (
@@ -3265,6 +3306,8 @@ function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOp
       <RegSoonCard races={races} tracking={tracking} onOpen={onOpen} />
 
       {goal && <HomeGoalCard g={goal} onEdit={onGoal} />}
+
+      {pub && <HomePubResult pub={pub} />}
 
       {pub && <HomePubChal pub={pub} onSignIn={chalTease} onToast={onToast} />}
 
@@ -7295,6 +7338,10 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .pub-rank { font-style: normal; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
 .pub-r { font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
 .pub-gap { text-align: center; color: var(--muted); }
+.pub-row b.pub-ok { color: var(--teal); }
+.pub-row.pub-me b.pub-ok { color: var(--ochre); }
+.pub-res { border-color: rgba(70,182,166,.5); background: linear-gradient(140deg, rgba(70,182,166,.12), rgba(70,182,166,.02) 60%), var(--panel); }
+.pub-res .pub-l { color: var(--teal); }
 .pub-row .chal-bar i { background: linear-gradient(90deg, #46B6A6, var(--ochre, #E0A63C)); }
 .pub-mine { display: grid; gap: 8px; padding-top: 2px; }
 .app .pub-mine p { margin: 0; font-size: 14.5px; font-weight: 700; }
