@@ -9,7 +9,7 @@ const mk = (kind) => async (page) => {
 (async () => {
  for (const kind of ['S1', 'S2', 'S3', 'S4']) {
   process.env.NOW = '2027-03-08T12:00:00';
-  const ls = { 'trke-novo-5': '1' }; if (kind === 'S4') ls['trke-hc-1'] = JSON.stringify({ on: true, auto: true });
+  const ls = { 'trke-novo-6': '1' }; if (kind === 'S4') ls['trke-hc-1'] = JSON.stringify({ on: true, auto: true });
   const { browser, page, errs } = await open({ lang: 'sr', vp: { width: 412, height: 915 }, state: { tracking: { [RID]: { status: 'registered', km: 10 }, [BG]: { status: 'registered', km: 42.195 } }, custom: [], edits: {}, notified: {} }, ls, cloud: true, user: { uid: 'U1', displayName: 'S' }, db: {} });
   // init scripts posle open: ponovo učitaj
   await mk(kind)(page); if (kind === 'S2' || kind === 'S3') { await page.reload(); }

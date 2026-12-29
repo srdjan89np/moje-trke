@@ -303,6 +303,7 @@ const STR = {
     statsEmpty: "Kad upišeš rezultat trke, ovde vidiš kilometre, uspon, lične rekorde i istoriju trka.",
     newH: "Šta je novo", newSub: "Mapa trka i plan do trke", newBadge: "Novo",
     newAchH: "Dostignuća", newAchP: "Značke za prvu trku, polumaraton, maraton, trke u više zemalja i nivoi za kilometre i uspon. Otključavaju se same kad upišeš rezultat — Profil › Dostignuća.", newAchBtn: "Pogledaj dostignuća",
+    newPubH: "Javni mesečni izazov", newPubP: "Svakog meseca novi izazov za sve trkače iz aplikacije: 100 km za mesec dana. Uključi se jednim dodirom, bez koda i prijatelja, i prati rang listu. Računaju se trke i trčanja iz Health Connect-a.", newPubBtn: "Pogledaj izazov",
     newChalH: "Grupni izazovi", newChalP: "Izazovi celu ekipu — do 10 prijatelja u jednom izazovu, sa rang listom: ko istrči više kilometara do roka ili je najbrži na istoj trci. Napredak se osvežava sam za sve.", newChalBtn: "Napravi izazov",
     newGuideH: "Uputstvo", newGuideP: "Kratak uvod kroz aplikaciju: kako da pronađeš trku, označiš je i upišeš rezultat.", newGuideBtn: "Otvori uputstvo",
     newStatsH: "Statistika", newStatsP: "Novi tab sa kilometrima po mesecima, usponom, vremenom na stazi i ličnim rekordima po dužini.", newStatsBtn: "Otvori statistiku",
@@ -545,6 +546,7 @@ const STR = {
     statsEmpty: "Log a race result and you'll see your kilometres, climbing, personal bests and race history here.",
     newH: "What's new", newSub: "Race map and plan to race day", newBadge: "New",
     newAchH: "Achievements", newAchP: "Badges for your first race, half marathon, marathon, races in several countries, plus levels for kilometres and climbing. They unlock by themselves when you log a result — Profile › Achievements.", newAchBtn: "See achievements",
+    newPubH: "Public monthly challenge", newPubP: "A new challenge every month for every runner in the app: 100 km in a month. Join with one tap, no code or friends needed, and follow the leaderboard. Races and Health Connect runs count.", newPubBtn: "See the challenge",
     newChalH: "Group challenges", newChalP: "Challenge your whole crew — up to 10 friends in one challenge, with a leaderboard: who runs the most kilometres by a deadline, or who's fastest at the same race. Progress updates by itself for everyone.", newChalBtn: "Create a challenge",
     newGuideH: "Guide", newGuideP: "A short tour of the app: how to find a race, mark it and log your result.", newGuideBtn: "Open the guide",
     newStatsH: "Stats", newStatsP: "A new tab with kilometres by month, climbing, time on course and personal bests by distance.", newStatsBtn: "Open stats",
@@ -2207,6 +2209,13 @@ class ChalSafe extends React.Component {
   render() { return this.state.bad ? null : this.props.children; }
 }
 
+// Ime u izazovima: ime i prvo slovo prezimena sa Google naloga („Marko P.") — prezime i email se ne dele.
+function chalNameOf(full) {
+  const w = String(full || "").trim().split(/\s+/).filter(Boolean).filter((x, i) => i === 0 || !/^(jr|sr|ml|st|ii|iii|iv)\.?$/i.test(x));
+  if (!w.length) return "";
+  const last = w.length > 1 ? w[w.length - 1] : "";
+  return (last ? `${w[0]} ${last.charAt(0).toUpperCase()}.` : w[0]).slice(0, 30);
+}
 function useChallenges(acct, races, tracking) {
   const [list, setList] = useState([]);
   const uid = acct && acct.uid;
@@ -2215,11 +2224,12 @@ function useChallenges(acct, races, tracking) {
   const myName = async () => {
     try { const r = await window.storage.get(NAME_KEY); if (r && r.value) return r.value.slice(0, 30); } catch {}
     // Bez imena ostaje prazno (prikazuje se „Prijatelj”) — email se nikad ne deli sa drugima.
-    return acct && acct.name ? acct.name.split(/\s+/)[0].slice(0, 30) : "";
+    return chalNameOf(acct && acct.name);
   };
   const refresh = useCallback(async () => {
     if (!uid || !window.__cloud) { setList([]); return; }
     const out = [];
+    const nm = await myName();
     for (const k of codes()) {
       try {
         const c = chalClean(await window.__cloud.get("challenges/" + k));
@@ -2228,7 +2238,8 @@ function useChallenges(acct, races, tracking) {
         const cur = (c.p && c.p[uid]) || {};
         const up = upNow();
         const upChanged = up !== null && (cur.up || "") !== up;
-        if (cur.km !== mine.km || cur.s !== mine.s || cur.r !== mine.r || cur.hc !== mine.hc || upChanged) {
+        if (nm && cur.n !== nm) mine.n = nm;
+        if (cur.km !== mine.km || cur.s !== mine.s || cur.r !== mine.r || cur.hc !== mine.hc || upChanged || mine.n) {
           const p = await writeMine(k, cur, mine, up);
           c.p = { ...(c.p || {}), [uid]: p };
         }
@@ -2446,7 +2457,9 @@ function usePublicChallenge(acct, races, tracking, myName) {
       const cur = d.p[uid];
       if (cur) {
         const m = await mine();
-        if (cur.km !== m.km || cur.r !== m.r || cur.hc !== m.hc) {
+        const nm = await myName();
+        if (nm && cur.n !== nm) m.n = nm;
+        if (cur.km !== m.km || cur.r !== m.r || cur.hc !== m.hc || m.n) {
           const e = { ...cur, ...m };
           await window.__cloud.merge(ref, { p: { [uid]: e } });
           d = { ...d, p: { ...d.p, [uid]: e } };
@@ -3328,6 +3341,7 @@ function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOp
   );
 }
 
+const PR_DISTS = [5, 10, 21.0975, 42.195];
 function StatsTab({ races, tracking, onOpen, onFind, onShare, compare, children }) {
   const t = useT();
   const lang = useLang();
@@ -3360,14 +3374,18 @@ function StatsTab({ races, tracking, onOpen, onFind, onShare, compare, children 
   }, [period, list, all, years, lang]);
   const maxBar = Math.max(1, ...bars.map((b) => b.v));
 
+  // Lični rekordi samo za standardne distance: 5 km, 10 km, polumaraton i maraton.
   const prs = useMemo(() => {
     const best = new Map();
     for (const x of all) {
-      const k = kmKey(x.res.km);
+      const d = PR_DISTS.find((v) => Math.abs(x.res.km - v) <= v * 0.02);
+      if (!d) continue;
+      const k = String(d);
       if (!best.has(k) || x.res.secs < best.get(k).res.secs) best.set(k, x);
     }
     return [...best.values()].sort((a, b) => a.res.km - b.res.km);
   }, [all]);
+
 
   return (
     <div className="tab-pane" data-testid="tab-stats-pane">
@@ -3436,6 +3454,7 @@ function StatsTab({ races, tracking, onOpen, onFind, onShare, compare, children 
               ))}
             </div>
           </section>
+          {prs.length > 0 && (
           <section>
             <SecHead>{t.prsH}</SecHead>
             <div className="pr-box" data-testid="prs">
@@ -3447,6 +3466,7 @@ function StatsTab({ races, tracking, onOpen, onFind, onShare, compare, children 
               ))}
             </div>
           </section>
+          )}
         </>
       )}
       {children && (
@@ -4674,9 +4694,9 @@ function TabBar({ tab, setTab }) {
 
 /* --------------------------- šta je novo --------------------------- */
 
-const NEW_KEY = "trke-novo-5";
+const NEW_KEY = "trke-novo-6";
 
-function WhatsNew({ onGuide, onStats, onFeedback, onChal, onMap, onPlan, onClose }) {
+function WhatsNew({ onGuide, onStats, onFeedback, onChal, onMap, onPlan, onPub, onClose }) {
   const t = useT();
   const ref = useRef(null);
   useEffect(() => {
@@ -4693,6 +4713,8 @@ function WhatsNew({ onGuide, onStats, onFeedback, onChal, onMap, onPlan, onClose
   }, [onClose]);
 
   const items = [
+    ...(onPub ? [{ h: t.newPubH, p: t.newPubP, btn: t.newPubBtn, go: onPub, id: "new-pub",
+      ico: <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.4" /><path d="M3.5 19c.7-3.2 2.9-5 5.5-5s4.8 1.8 5.5 5M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2.2 0 3.9 1.5 4.5 4.2" /></g> }] : []),
     { h: t.newMapH, p: t.newMapP, btn: t.newMapBtn, go: onMap, id: "new-map",
       ico: <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5z" /><path d="M9 4v13.5M15 6.5V20" /></g> },
     { h: t.newPlanH, p: t.newPlanP, btn: t.newPlanBtn, go: onPlan, id: "new-plan",
@@ -6473,6 +6495,7 @@ export default function App() {
           onMap={() => { setShowNew(false); setView("map"); goTab("races"); }}
           onPlan={() => { setShowNew(false); goTab("races"); }}
           onChal={() => { setShowNew(false); openChal(); }}
+          onPub={cloudAvailable() ? () => { setShowNew(false); goTab("home"); setTimeout(() => { try { document.querySelector('[data-testid="pub-chal"]')?.scrollIntoView({ block: "center", behavior: "smooth" }); } catch {} }, 250); } : null}
           onClose={closeNew}
         />
       )}
@@ -6861,7 +6884,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .sup-zone .bz-h span { color: var(--ochre, #E0A63C); }
 .sup-count { font-size: 13px; color: var(--snow); margin-top: 6px; }
 .sup-badge-row { margin: 14px 0 12px; }
-.upd-note { color: #B7C9D6; font-size: 14px; }
+.upd-note { color: #B7C9D6; font-size: 14px; white-space: pre-line; line-height: 1.5; text-align: left; }
 .noads-zone { border-color: rgba(70,182,166,.45); background: linear-gradient(180deg, rgba(70,182,166,.10), var(--panel)); }
 .sup-paid { width: 100%; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--contour); }
 .sup-paid-h { font-size: 13px; font-weight: 700; color: var(--snow); margin-bottom: 16px; }
@@ -6919,7 +6942,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .chal-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
 .chal-lbl { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9FE3D8; }
 .chal-left { font-size: 12px; color: var(--muted); white-space: nowrap; }
-.chal-row { display: grid; grid-template-columns: 74px 1fr auto; gap: 10px; align-items: center; }
+.chal-row { display: grid; grid-template-columns: minmax(74px, 120px) 1fr auto; gap: 10px; align-items: center; }
 .chal-name { font-size: 14px; color: var(--snow); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chal-bar { height: 8px; border-radius: 8px; background: var(--contour); overflow: hidden; }
 .chal-bar i { display: block; height: 100%; border-radius: 8px; background: #5C7A92; }

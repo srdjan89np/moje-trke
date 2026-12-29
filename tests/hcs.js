@@ -2,7 +2,7 @@ const { open } = require('./run');
 const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
 // trka Trka Jezera Tikvara 2027-03-07 (10/5 km); NOW posle trke
 const RID = 'trka-jezera-tikvara-2027';
-const base = (extra) => ({ lang: 'sr', vp: { width: 412, height: 915 }, state: { tracking: { [RID]: { status: 'registered', km: 10 } }, custom: [], edits: {}, notified: {} }, ls: { 'trke-hc-1': JSON.stringify({ on: true, auto: true }), 'trke-novo-5': '1' }, ...extra });
+const base = (extra) => ({ lang: 'sr', vp: { width: 412, height: 915 }, state: { tracking: { [RID]: { status: 'registered', km: 10 } }, custom: [], edits: {}, notified: {} }, ls: { 'trke-hc-1': JSON.stringify({ on: true, auto: true }), 'trke-novo-6': '1' }, ...extra });
 (async () => {
   const cases = [
     ['km na dan trke', '2027-03-08T12:00:00', [[1, 10.2]], '10,2', true],

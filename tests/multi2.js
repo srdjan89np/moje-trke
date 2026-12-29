@@ -12,7 +12,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   };
   const codes = JSON.stringify(['AAA111','BBB222','CCC333','DDD444','EEE555']);
   for (const lang of ['sr', 'en']) {
-    const { browser, page, errs } = await open({ lang, vp: { width: 390, height: 844 }, dpr: 2, cloud: true, db, user: { uid: 'U1', displayName: 'Srđan' }, ls: { 'trke-izazovi': codes, 'trke-novo-5': '1' } });
+    const { browser, page, errs } = await open({ lang, vp: { width: 390, height: 844 }, dpr: 2, cloud: true, db, user: { uid: 'U1', displayName: 'Srđan' }, ls: { 'trke-izazovi': codes, 'trke-novo-6': '1' } });
     await page.waitForTimeout(2000); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
     const n = await page.locator('[data-testid=home-chal] [data-testid=chal-card]').count();
     const more = await page.textContent('[data-testid=home-chal-more]').catch(() => '');
@@ -35,7 +35,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   }
   // only 2 → no more link; all ended → only ended block
   {
-    const { browser, page, errs } = await open({ lang: 'sr', vp: { width: 390, height: 844 }, cloud: true, db, user: { uid: 'U1', displayName: 'Srđan' }, ls: { 'trke-izazovi': JSON.stringify(['DDD444','EEE555']), 'trke-novo-5': '1' } });
+    const { browser, page, errs } = await open({ lang: 'sr', vp: { width: 390, height: 844 }, cloud: true, db, user: { uid: 'U1', displayName: 'Srđan' }, ls: { 'trke-izazovi': JSON.stringify(['DDD444','EEE555']), 'trke-novo-6': '1' } });
     await page.waitForTimeout(2000); await page.keyboard.press('Escape');
     ok(!(await page.$('[data-testid=home-chal-more]')), '2 challenges → no more link');
     await page.click('[data-testid=tab-profile]'); await page.click('[data-testid=prof-sub-ach]'); await page.waitForTimeout(500);
@@ -44,7 +44,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   }
   // signed out home
   for (const lang of ['sr']) {
-    const { browser, page, errs } = await open({ lang, vp: { width: 390, height: 844 }, dpr: 2, cloud: true, db: {}, ls: { 'trke-novo-5': '1' } });
+    const { browser, page, errs } = await open({ lang, vp: { width: 390, height: 844 }, dpr: 2, cloud: true, db: {}, ls: { 'trke-novo-6': '1' } });
     await page.waitForTimeout(2000); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
     const te = await page.$('[data-testid=pub-join]');
     ok(!!te, 'signed-out home shows public challenge with sign-in');

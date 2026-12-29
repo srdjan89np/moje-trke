@@ -3,7 +3,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
 const RID = 'trka-jezera-tikvara-2027';
 (async () => { process.env.NOW = '2027-03-08T12:00:00';
  for (const [nm, extra] of [['hiking', { hc: [[1, 9.8, 'HIKING', 4000], [1, 3, 'RUNNING', 900]] }], ['err', { hc: [[1, 10]], hcErr: true }], ['none', { hc: [[5, 10]] }]]) {
-  const { browser, page, errs } = await open({ lang: 'sr', vp: { width: 412, height: 915 }, state: { tracking: { [RID]: { status: 'done', km: 10 } }, custom: [], edits: {}, notified: {} }, ls: { 'trke-hc-1': JSON.stringify({ on: true, auto: false }), 'trke-novo-5': '1' }, ...extra });
+  const { browser, page, errs } = await open({ lang: 'sr', vp: { width: 412, height: 915 }, state: { tracking: { [RID]: { status: 'done', km: 10 } }, custom: [], edits: {}, notified: {} }, ls: { 'trke-hc-1': JSON.stringify({ on: true, auto: false }), 'trke-novo-6': '1' }, ...extra });
   await page.waitForTimeout(800);
   await page.click('[data-testid=tab-races]'); await page.click('[data-testid=f-toggle]'); await page.click('[data-testid=f-mine]').catch(()=>{}); await page.click('[data-testid=f-apply]'); await page.waitForTimeout(400);
   await page.fill('[data-testid=search]', 'Tikvara'); await page.waitForTimeout(400);

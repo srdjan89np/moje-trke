@@ -5,7 +5,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   const P = (o) => ({ v: 1, owner: 'U1', created: 1, ...o });
   const pubDoc = { v: 1, start: '2027-01-01', end: '2027-01-31', goal: 100, p: { F1: { n: 'Marko', km: 84, r: 9, hc: 1 }, F2: { n: 'Srđan', km: 71, r: 7, hc: 1 }, F3: { n: 'Ana', km: 58, r: 6, hc: 1 }, F4: { n: 'Jelena', km: 12, r: 2, hc: 1 } } };
   // ---- signed in, not joined → join
-  let { browser, page, errs } = await open({ lang: 'sr', vp: { width: 390, height: 844 }, cloud: true, db: { 'public/2027-01': JSON.parse(JSON.stringify(pubDoc)) }, user: { uid: 'U1', displayName: 'Srđan' }, native: true, hc: [[2, 10], [5, 8.5]], ls: { 'trke-hc-1': JSON.stringify({ on: true, auto: true }), 'trke-novo-5': '1' } });
+  let { browser, page, errs } = await open({ lang: 'sr', vp: { width: 390, height: 844 }, cloud: true, db: { 'public/2027-01': JSON.parse(JSON.stringify(pubDoc)) }, user: { uid: 'U1', displayName: 'Srđan' }, native: true, hc: [[2, 10], [5, 8.5]], ls: { 'trke-hc-1': JSON.stringify({ on: true, auto: true }), 'trke-novo-6': '1' } });
   await page.waitForTimeout(1500); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
   let tx = await page.textContent('[data-testid=pub-chal]').catch(() => '');
   ok(/Javni izazov · januar/.test(tx) && /100 km u januaru/.test(tx) && /Učesnika: 4/.test(tx) && /1\.Marko/.test(tx.replace(/\s+/g, '')), 'card: ' + tx.replace(/\s+/g, ' ').slice(0, 160));
@@ -27,7 +27,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   ok(!errs.length, 'no errors ' + errs); await browser.close();
 
   // ---- no doc yet → create on join
-  ({ browser, page, errs } = await open({ lang: 'en', vp: { width: 390, height: 844 }, cloud: true, db: {}, user: { uid: 'U1', displayName: 'Tom' }, ls: { 'trke-novo-5': '1' } }));
+  ({ browser, page, errs } = await open({ lang: 'en', vp: { width: 390, height: 844 }, cloud: true, db: {}, user: { uid: 'U1', displayName: 'Tom' }, ls: { 'trke-novo-6': '1' } }));
   await page.waitForTimeout(1500); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
   tx = await page.textContent('[data-testid=pub-chal]').catch(() => '');
   ok(/Public challenge · January/.test(tx) && /100 km in January/.test(tx) && /Be the first/.test(tx), 'EN empty: ' + tx.replace(/\s+/g, ' ').slice(0, 140));
@@ -37,7 +37,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   ok(!errs.length, 'no errors ' + errs); await browser.close();
 
   // ---- signed out → sign in and auto-join
-  ({ browser, page, errs } = await open({ lang: 'sr', vp: { width: 390, height: 844 }, cloud: true, db: { 'public/2027-01': JSON.parse(JSON.stringify(pubDoc)) }, ls: { 'trke-novo-5': '1' } }));
+  ({ browser, page, errs } = await open({ lang: 'sr', vp: { width: 390, height: 844 }, cloud: true, db: { 'public/2027-01': JSON.parse(JSON.stringify(pubDoc)) }, ls: { 'trke-novo-6': '1' } }));
   await page.waitForTimeout(1500); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
   tx = await page.textContent('[data-testid=pub-join]').catch(() => '');
   ok(/Prijavi se i uključi se/.test(tx) && !(await page.$('[data-testid=chal-tease]')), 'signed out: ' + tx);
@@ -52,7 +52,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   const db = { 'challenges/Z8T2BC': P({ kind: 'km', src: 'all', start: '2026-12-15', end: '2026-12-31', members: ['U1'], created, p: { U1: { n: 'Srđan', km: 5, r: 1 } } }),
     'challenges/NEW111': P({ kind: 'km', start: '2026-12-19', end: '2026-12-31', members: ['U1'], created: new Date('2026-12-19T20:00:00').getTime(), p: { U1: { n: 'Srđan', km: 0 } } }),
     'challenges/DUO222': P({ kind: 'km', start: '2026-12-01', end: '2026-12-31', members: ['U1', 'F1'], created, p: { U1: { n: 'Srđan', km: 5 }, F1: { n: 'Ana', km: 3 } } }) };
-  ({ browser, page, errs } = await open({ lang: 'sr', vp: { width: 390, height: 844 }, native: true, cloud: true, db, user: { uid: 'U1', displayName: 'Srđan' }, ls: { 'trke-izazovi': JSON.stringify(['Z8T2BC', 'NEW111', 'DUO222']), 'trke-novo-5': '1' } }));
+  ({ browser, page, errs } = await open({ lang: 'sr', vp: { width: 390, height: 844 }, native: true, cloud: true, db, user: { uid: 'U1', displayName: 'Srđan' }, ls: { 'trke-izazovi': JSON.stringify(['Z8T2BC', 'NEW111', 'DUO222']), 'trke-novo-6': '1' } }));
   await page.addInitScript(() => { window.__shared = []; window.__nativeShareText = async (t) => { window.__shared.push(t); }; });
   await page.reload(); await page.waitForTimeout(2200); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
   await page.click('[data-testid=tab-profile]'); await page.click('[data-testid=prof-sub-ach]'); await page.waitForTimeout(600);
