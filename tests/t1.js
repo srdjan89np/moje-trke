@@ -4,7 +4,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
 (async () => {
   // 1. signed out, cloud, native, registered race in 2 days
   let { browser, page, errs } = await open({ cloud: true, native: true, state: { tracking: { [RID]: { status: 'registered' } }, custom: [], edits: {}, notified: {} } });
-  ok(await page.isVisible('[data-testid=chal-tease]'), 'home teaser visible signed-out');
+  ok(await page.isVisible('[data-testid=pub-chal]') && /Prijavi se i uključi se/.test(await page.textContent('[data-testid=pub-join]')), 'home public challenge with sign-in visible signed-out');
   await page.screenshot({ path: '/tmp/mt-s1-home.png', fullPage: true });
   // packing list in detail
   await page.click('[data-testid=tab-races]');

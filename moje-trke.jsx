@@ -359,7 +359,7 @@ const STR = {
     regLink: "Link za prijavu", regHint: "Dugme „Prijava\" se prikazuje do dana trke.",
     pick: "Odaberi…", pickDate: "Izaberi datum", errType: "Odaberi podlogu.", errCountry: "Odaberi zemlju.",
     phName: "Primer: Zlatarski trail", phCity: "Primer: Nova Varoš",
-    reqNote: "Polja sa * su obavezna.", close: "Zatvori",
+    pubLbl: (m) => `Javni izazov · ${m}`, pubH: (g, m) => `${g} km u ${m}`, pubP: "Svi trkači iz aplikacije. Računaju se trke i trčanja iz Health Connect-a.", pubCount: (n) => n === 0 ? "Budi prvi koji se uključio." : `Učesnika: ${n}`, pubJoin: "Uključi se", pubSignIn: "Prijavi se i uključi se", pubBoard: "Rang lista", pubBoardH: (m) => `Rang lista · ${m}`, pubPrivacy: "Tvoje ime i kilometri biće vidljivi svim učesnicima.", pubMe: (km, g, r, n) => `Ti: ${km} / ${g} km · ${r}. mesto od ${n}`, pubDone: "Cilj ispunjen — svaka čast!", pubRunner: "Trkač", pubJoined: "Uključen si u javni izazov!", pubErr: "Javni izazov trenutno nije dostupan. Pokušaj kasnije.", chalWaitP: "Niko se još nije pridružio. Izazov je zabavniji sa bar jednim prijateljem.", chalInvBtn: "Pošalji poziv", chalInvCopied: "Poziv je kopiran", chalInvH: "Izazov još čeka prijatelje", chalInvBody: (l) => `Niko se nije pridružio izazovu „${l}“. Pošalji poziv prijateljima.`, chalInvText: (l, code, url) => `Pridruži mi se u izazovu „${l}“ u aplikaciji Moje trke! U Profilu › Dostignuća izaberi „Imam kod“ i upiši: ${code}\n${url}`, reqNote: "Polja sa * su obavezna.", close: "Zatvori",
     legKm: "Dužina (km)", legGain: "Uspon (m)", helpAria: "Objašnjenje",
     legsHelp: "Deonica je jedna od trka na događaju, npr. polumaraton 21,1 km i trka na 5 km. Unesi bar jednu. Uspon je ukupna visinska razlika staze u metrima i nije obavezan.",
     sort: "Sortiranje", sortDate: "Po datumu", sortKmDesc: "Po dužini, najduže prvo", sortKmAsc: "Po dužini, najkraće prvo", sortCountry: "Po zemlji",
@@ -601,7 +601,7 @@ const STR = {
     regLink: "Registration link", regHint: "The sign-up button shows until race day.",
     pick: "Choose…", pickDate: "Pick a date", errType: "Choose the surface.", errCountry: "Choose the country.",
     phName: "Example: Zlatar Trail", phCity: "Example: Nova Varoš",
-    reqNote: "Fields marked * are required.", close: "Close",
+    pubLbl: (m) => `Public challenge · ${m}`, pubH: (g, m) => `${g} km in ${m}`, pubP: "Every runner in the app. Races and Health Connect runs count.", pubCount: (n) => n === 0 ? "Be the first to join." : `Runners taking part: ${n}`, pubJoin: "Join", pubSignIn: "Sign in and join", pubBoard: "Leaderboard", pubBoardH: (m) => `Leaderboard · ${m}`, pubPrivacy: "Your name and kilometres will be visible to everyone taking part.", pubMe: (km, g, r, n) => `You: ${km} / ${g} km · ${r} of ${n}`, pubDone: "Goal reached — well done!", pubRunner: "Runner", pubJoined: "You've joined the public challenge!", pubErr: "The public challenge isn't available right now. Try again later.", chalWaitP: "Nobody has joined yet. A challenge is more fun with at least one friend.", chalInvBtn: "Send invite", chalInvCopied: "Invite copied", chalInvH: "Your challenge is waiting for friends", chalInvBody: (l) => `Nobody has joined “${l}” yet. Send your friends an invite.`, chalInvText: (l, code, url) => `Join my challenge “${l}” in Moje trke! In Profile › Achievements tap “I have a code” and enter: ${code}\n${url}`, reqNote: "Fields marked * are required.", close: "Close",
     legKm: "Length (km)", legGain: "Climb (m)", helpAria: "Explanation",
     legsHelp: "A distance is one of the races at the event, e.g. a 21.1 km half marathon and a 5 km run. Enter at least one. Climb is the total elevation gain in metres and is optional.",
     sort: "Sort", sortDate: "By date", sortKmDesc: "By length, longest first", sortKmAsc: "By length, shortest first", sortCountry: "By country",
@@ -2306,9 +2306,34 @@ function useChallenges(acct, races, tracking) {
     }
     return out;
   }, [list, uid]);
-  return { list, uid, create, join, refresh, remove, wins, going };
+  return { list, uid, create, join, refresh, remove, wins, going, myName };
 }
 
+function chalHead(c, t, lang) {
+  return c.kind === "race" ? t.chalRaceLbl(c.raceName) : c.kind === "km" && c.src === "all" ? t.chalAllLbl(chalDate(c.end, lang)) : t.chalKmLbl(chalDate(c.end, lang));
+}
+// Podsetnik: moj izazov u kome sam i dalje sam, a prošla su 2 dana od pravljenja.
+const CHAL_WAIT_MS = 2 * 864e5;
+function chalAlone(c, uid) {
+  return !!c && c.owner === uid && (c.members || []).length === 1 && !chalState(c, uid).over;
+}
+function ChalInvite({ c, compact }) {
+  const t = useT();
+  const lang = useLang();
+  const [done, setDone] = useState(false);
+  const send = async () => {
+    try { const r = await shareText(t.chalInvText(chalHead(c, t, lang), c.code, PLAY_URL)); if (r === "copied") setDone(true); } catch {}
+  };
+  return (
+    <div className={`chal-wait${compact ? " chal-wait-c" : ""}`} data-testid="chal-wait">
+      <p className="chal-wait-p">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5" /><path d="M19 8v6M16 11h6" /></svg>
+        <span>{t.chalWaitP}</span>
+      </p>
+      <button type="button" className="btn btn-primary btn-sm chal-inv-btn" onClick={send} data-testid="chal-invite">{done ? t.chalInvCopied : t.chalInvBtn}</button>
+    </div>
+  );
+}
 function ChallengeCard({ c, uid, compact, chal, onToast, onShare }) {
   const t = useT();
   const [sure, setSure] = useState(false);
@@ -2316,7 +2341,7 @@ function ChallengeCard({ c, uid, compact, chal, onToast, onShare }) {
   const { fr, over, win, left, players, winner } = chalState(c, uid);
   const loc = lang === "sr" ? "sr-Latn-RS" : "en-GB";
   const all = c.kind === "km" && c.src === "all";
-  const head = c.kind === "race" ? t.chalRaceLbl(c.raceName) : all ? t.chalAllLbl(chalDate(c.end, lang)) : t.chalKmLbl(chalDate(c.end, lang));
+  const head = chalHead(c, t, lang);
   const nameOf = (p) => (p.mine ? t.cmpYou : p.n || t.cmpFriend);
   const max = Math.max(1, ...players.map((p) => p.km || 0));
   const val = (p) => {
@@ -2350,6 +2375,7 @@ function ChallengeCard({ c, uid, compact, chal, onToast, onShare }) {
           </div>
         );
       })}
+      {chalAlone(c, uid) && Date.now() - (Number(c.created) || 0) >= CHAL_WAIT_MS && <ChalInvite c={c} compact={compact} />}
       {fr && !over && players.length < CHAL_MAX && compact && <p className="chal-crew">{t.chalCrew(players.length, c.code)}</p>}
       {all && compact && !over && (players.find((p) => p.mine) || {}).hc !== 1 && <p className="chal-crew chal-hc-hint" data-testid="chal-hc-hint">{t.chalHcHint}</p>}
       {compact && onToast && (
@@ -2371,6 +2397,157 @@ function ChallengeCard({ c, uid, compact, chal, onToast, onShare }) {
       )}
       {compact && onToast && chal && c.owner === uid && players.length === 1 && <p className="chal-crew">{t.chalDelP}</p>}
     </div>
+  );
+}
+
+/* --------------- Javni mesečni izazov (Firestore: public/{GGGG-MM}) --------------- */
+// Svi prijavljeni trkači u jednom dokumentu po mesecu; svako upisuje samo svoj red (pravila na serveru).
+const PUB_GOAL = 100;
+const PUB_PEND_KEY = "trke-javni-cekam";
+const SR_MON_FULL = ["januar", "februar", "mart", "april", "maj", "jun", "jul", "avgust", "septembar", "oktobar", "novembar", "decembar"];
+const SR_MON_LOC = ["januaru", "februaru", "martu", "aprilu", "maju", "junu", "julu", "avgustu", "septembru", "oktobru", "novembru", "decembru"];
+const EN_MON_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function pubMonth(d = new Date()) {
+  const y = d.getFullYear(), m = d.getMonth();
+  return { key: `${y}-${String(m + 1).padStart(2, "0")}`, m, start: isoOf(new Date(y, m, 1)), end: isoOf(new Date(y, m + 1, 0)) };
+}
+function pubClean(d) {
+  if (!isObj(d)) return null;
+  const p = {};
+  const raw = isObj(d.p) ? d.p : {};
+  for (const [id, e] of Object.entries(raw)) {
+    if (!isObj(e) || typeof id !== "string") continue;
+    const o = { n: typeof e.n === "string" ? e.n.slice(0, 30) : "" };
+    for (const k of ["km", "r"]) { const v = finNum(e[k]); if (v !== undefined) o[k] = v; }
+    if (e.hc === 0 || e.hc === 1) o.hc = e.hc;
+    p[id] = o;
+  }
+  const goal = finNum(d.goal);
+  return { exists: true, goal: goal > 0 ? goal : PUB_GOAL, p };
+}
+function pubRank(doc, uid) {
+  const all = Object.entries((doc && doc.p) || {}).map(([id, e]) => ({ ...e, id, mine: id === uid }));
+  all.sort((a, b) => (b.km || 0) - (a.km || 0) || Number(b.mine) - Number(a.mine));
+  const meIdx = all.findIndex((x) => x.mine);
+  return { all, me: meIdx >= 0 ? all[meIdx] : null, rank: meIdx + 1 };
+}
+function usePublicChallenge(acct, races, tracking, myName) {
+  const uid = acct && acct.uid;
+  const [day, setDay] = useState(() => isoOf(new Date()));
+  useEffect(() => { const id = setInterval(() => setDay(isoOf(new Date())), 60 * 60 * 1000); return () => clearInterval(id); }, []);
+  const mo = useMemo(() => pubMonth(parseDate(day)), [day]);
+  const ref = "public/" + mo.key;
+  const [doc, setDoc] = useState(null);
+  const mine = () => chalMineAll({ start: mo.start, end: mo.end }, races, tracking);
+  const refresh = useCallback(async () => {
+    if (!uid || !window.__cloud) { setDoc(null); return; }
+    try {
+      let d = pubClean(await window.__cloud.get(ref)) || { exists: false, goal: PUB_GOAL, p: {} };
+      const cur = d.p[uid];
+      if (cur) {
+        const m = await mine();
+        if (cur.km !== m.km || cur.r !== m.r || cur.hc !== m.hc) {
+          const e = { ...cur, ...m };
+          await window.__cloud.merge(ref, { p: { [uid]: e } });
+          d = { ...d, p: { ...d.p, [uid]: e } };
+        }
+      }
+      setDoc(d);
+    } catch { setDoc((x) => x || { exists: false, goal: PUB_GOAL, p: {}, err: 1 }); }
+  }, [uid, races, tracking, ref]);
+  useEffect(() => { refresh(); }, [refresh]);
+  const join = async () => {
+    if (!uid || !window.__cloud) throw new Error("no");
+    const cur = pubClean(await window.__cloud.get(ref));
+    const e = { n: (await myName()) || "", ...(await mine()) };
+    const data = cur ? { p: { [uid]: e } } : { v: 1, start: mo.start, end: mo.end, goal: PUB_GOAL, p: { [uid]: e } };
+    await window.__cloud.merge(ref, data);
+    try { localStorage.removeItem(PUB_PEND_KEY); } catch {}
+    await refresh();
+  };
+  // Posle „Prijavi se i uključi se": kad se prijava završi, korisnik se sam uključi.
+  useEffect(() => {
+    if (!uid || !doc || doc.err || doc.p[uid]) return;
+    let pend = null; try { pend = localStorage.getItem(PUB_PEND_KEY); } catch {}
+    if (pend === mo.key) join().catch(() => {});
+  }, [uid, doc]);
+  return { mo, doc, join, refresh, uid };
+}
+
+function HomePubChal({ pub, onSignIn, onToast }) {
+  const t = useT();
+  const lang = useLang();
+  const [board, setBoard] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const { mo, doc, uid } = pub;
+  if (uid && !doc) return null;
+  const goal = (doc && doc.goal) || PUB_GOAL;
+  const { all, me, rank } = pubRank(doc, uid);
+  const joined = !!me;
+  const mName = lang === "sr" ? SR_MON_FULL[mo.m] : EN_MON_FULL[mo.m];
+  const left = daysUntil(mo.end);
+  const nameOf = (x) => (x.mine ? t.cmpYou : x.n || t.pubRunner);
+  const max = Math.max(goal, ...all.slice(0, 3).map((x) => x.km || 0));
+  const go = async () => {
+    if (!uid) { try { localStorage.setItem(PUB_PEND_KEY, mo.key); } catch {} onSignIn(); return; }
+    setBusy(true);
+    try { await pub.join(); onToast && onToast("pubJoined"); } catch { onToast && onToast("pubErr"); }
+    setBusy(false);
+  };
+  return (
+    <section className="pub-card" data-testid="pub-chal">
+      <div className="pub-top"><span className="pub-l">{t.pubLbl(mName)}</span><span className="pub-left">{t.chalDaysLeft(left)}</span></div>
+      <h2 className="pub-h">{t.pubH(goal, lang === "sr" ? SR_MON_LOC[mo.m] : EN_MON_FULL[mo.m])}</h2>
+      <p className="pub-p">{t.pubP}</p>
+      {uid && <p className="pub-count" data-testid="pub-count">{t.pubCount(all.length)}</p>}
+      {all.length > 0 && (
+        <div className="pub-rows">
+          {all.slice(0, 3).map((x, i) => (
+            <div key={x.id} className={`pub-row${x.mine ? " pub-me" : ""}`}>
+              <i className="pub-rank">{i + 1}.</i><span className="pub-n">{nameOf(x)}</span>
+              <span className="chal-bar" aria-hidden="true"><i style={{ width: `${Math.round(((x.km || 0) / max) * 100)}%` }} /></span>
+              <b>{fmtKmL(x.km || 0, lang)} km</b>
+            </div>
+          ))}
+        </div>
+      )}
+      {joined && (
+        <div className="pub-mine" data-testid="pub-mine">
+          <p>{(me.km || 0) >= goal ? t.pubDone : t.pubMe(fmtKmL(me.km || 0, lang), goal, rank, all.length)}</p>
+          <span className="pub-goal" aria-hidden="true"><i style={{ width: `${Math.min(100, Math.round(((me.km || 0) / goal) * 100))}%` }} /></span>
+          {me.hc !== 1 && hcAvail() && <p className="chal-crew chal-hc-hint">{t.chalHcHint}</p>}
+        </div>
+      )}
+      {!joined && <p className="pub-priv">{t.pubPrivacy}</p>}
+      <div className="pub-acts">
+        {!joined && <button type="button" className="btn btn-primary" onClick={go} disabled={busy} data-testid="pub-join">{uid ? t.pubJoin : t.pubSignIn}</button>}
+        {uid && all.length > 0 && <button type="button" className="btn btn-outline" onClick={() => setBoard(true)} data-testid="pub-board">{t.pubBoard}</button>}
+      </div>
+      {board && <PubBoardSheet all={all} rank={rank} goal={goal} title={t.pubBoardH(mName)} nameOf={nameOf} onClose={() => setBoard(false)} />}
+    </section>
+  );
+}
+function PubBoardSheet({ all, rank, goal, title, nameOf, onClose }) {
+  const t = useT();
+  const lang = useLang();
+  useEscClose(onClose);
+  const top = all.slice(0, 50);
+  const meOut = rank > 50 ? all[rank - 1] : null;
+  const row = (x, i) => (
+    <div key={x.id} className={`pub-row${x.mine ? " pub-me" : ""}`}>
+      <i className="pub-rank">{i + 1}.</i><span className="pub-n">{nameOf(x)}</span>
+      <span className="pub-r">{x.r ? t.chalRuns(x.r) : ""}</span>
+      <b>{fmtKmL(x.km || 0, lang)} km</b>
+    </div>
+  );
+  return (
+    <FormSheet titleId="pub-b" title={title} onClose={onClose} onSubmit={onClose} testid="pub-board-sheet"
+      footer={<button type="button" className="btn btn-outline" onClick={onClose}>{t.close}</button>}>
+      <div className="pub-rows pub-rows-all">
+        {top.map(row)}
+        {meOut && <><div className="pub-gap" aria-hidden="true">⋯</div>{row(meOut, rank - 1)}</>}
+      </div>
+    </FormSheet>
   );
 }
 
@@ -3009,7 +3186,7 @@ function RegSoonCard({ races, tracking, onOpen }) {
   );
 }
 
-function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOpen, onFind, onAdd, onStats, countryCount, onNew, newSeen, onFeedback, onShare, chal, onChal, onChalAll, ach, wx, goal, onGoal, chalTease }) {
+function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOpen, onFind, onAdd, onStats, countryCount, onNew, newSeen, onFeedback, onShare, chal, onChal, onChalAll, ach, wx, goal, onGoal, chalTease, pub, onToast }) {
   const t = useT();
   const lang = useLang();
   const next = stats.upcoming;
@@ -3076,7 +3253,9 @@ function HomeTab({ races, tracking, stats, homeCC, setHomeCC, countryChips, onOp
 
       {goal && <HomeGoalCard g={goal} onEdit={onGoal} />}
 
-      {chalTease && <HomeChalTease onSignIn={chalTease} />}
+      {pub && <HomePubChal pub={pub} onSignIn={chalTease} onToast={onToast} />}
+
+      {chalTease && !pub && <HomeChalTease onSignIn={chalTease} />}
 
       {ach && <HomeAchCard ach={ach} onOpen={onChal} />}
 
@@ -5731,6 +5910,7 @@ export default function App() {
   }, [importing]);
 
   const chal = useChallenges(acct, races, state.tracking);
+  const pub = usePublicChallenge(acct, races, state.tracking, chal.myName);
   const goal = useGoal(races, state.tracking);
   // Kod izazova upisan pre prijave: posle prijave korisnik se sam pridružuje.
   useEffect(() => {
@@ -5904,8 +6084,16 @@ export default function App() {
         });
       }
     }
+    // Izazov u kome sam i dalje sam: jedno obaveštenje 2 dana posle pravljenja, u 18:00.
+    for (const c of chal.list) {
+      if (!chalAlone(c, chal.uid) || !(Number(c.created) > 0)) continue;
+      const at = new Date(Number(c.created) + CHAL_WAIT_MS);
+      at.setHours(18, 0, 0, 0);
+      if (at.getTime() <= now || isoOf(at) > c.end) continue;
+      out.push({ id: hash(`inv|${c.code}`) % 2147483647, title: t.chalInvH, body: t.chalInvBody(chalHead(c, t, lang)), schedule: { at, allowWhileIdle: true } });
+    }
     return out.sort((a, b) => a.schedule.at - b.schedule.at).slice(0, 60);
-  }, [races, state.tracking, permission, t, wxVer, lang]);
+  }, [races, state.tracking, permission, t, wxVer, lang, chal.list, chal.uid]);
 
 
   useEffect(() => {
@@ -6122,6 +6310,8 @@ export default function App() {
             goal={goal}
             onGoal={() => setGoalEdit(true)}
             chalTease={cloudAvailable() && !acct ? signIn : null}
+            pub={cloudAvailable() ? pub : null}
+            onToast={setToast}
           />
         </main>
       )}
@@ -7061,6 +7251,34 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .chal-rank { font-style: normal; color: var(--muted); font-family: var(--mono); font-size: 12px; margin-right: 6px; }
 .chal-me .chal-name { font-weight: 700; }
 .chal-crew { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.chal-wait { margin-top: 14px; display: grid; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(70,182,166,.35); background: rgba(70,182,166,.08); }
+.chal-wait-p { display: flex; gap: 10px; align-items: flex-start; margin: 0; font-size: 14px; line-height: 1.45; color: var(--snow); }
+.chal-wait-p svg { flex: none; margin-top: 1px; color: var(--teal); }
+.chal-inv-btn { justify-self: start; min-height: 40px; }
+.pub-card { padding: 16px; border-radius: 14px; border: 1px solid rgba(224,166,60,.55); background: linear-gradient(140deg, rgba(224,166,60,.14), rgba(224,166,60,.02) 60%), var(--panel); display: grid; gap: 12px; }
+.pub-top { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.pub-l { font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ochre); }
+.pub-left { font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.app .pub-card .pub-h { font-family: var(--disp); font-size: 26px; line-height: 1.05; margin: 0; }
+.app .pub-card .pub-p, .app .pub-card .pub-priv { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.app .pub-card .pub-priv { font-size: 13px; }
+.app .pub-card .pub-count { margin: 0; font-size: 14.5px; font-weight: 700; }
+.pub-rows { display: grid; gap: 10px; }
+.pub-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) 84px 64px; align-items: center; gap: 10px; font-size: 15px; }
+.pub-rows-all .pub-row { grid-template-columns: 30px minmax(0, 1fr) auto 70px; }
+.pub-row .pub-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pub-row b { text-align: right; white-space: nowrap; }
+.pub-row.pub-me .pub-n, .pub-row.pub-me b { color: var(--ochre); }
+.pub-rank { font-style: normal; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.pub-r { font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.pub-gap { text-align: center; color: var(--muted); }
+.pub-row .chal-bar i { background: linear-gradient(90deg, #46B6A6, var(--ochre, #E0A63C)); }
+.pub-mine { display: grid; gap: 8px; padding-top: 2px; }
+.app .pub-mine p { margin: 0; font-size: 14.5px; font-weight: 700; }
+.pub-goal { display: block; height: 8px; border-radius: 5px; background: #2B3B4A; overflow: hidden; }
+.pub-goal i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--teal), var(--ochre)); }
+.pub-acts { display: flex; gap: 10px; margin-top: 4px; }
+.pub-acts .btn { flex: 1 1 0; }
 .chal-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .chal-acts .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13.5px; }
 .chal-copy-big { justify-self: center; }

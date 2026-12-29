@@ -4,7 +4,7 @@ const { spawn } = require('child_process');
 const fs = require('fs'), path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const TESTS = ['t1', 't2', 't3', 'p1', 'c1', 'w1', 'm1', 'undo', 'hcs', 'hcf', 'srch', 'hcc', 'nohc', 'chf', 'feat', 'multi2', 'geo'];
+const TESTS = ['t1', 't2', 't3', 'p1', 'c1', 'w1', 'm1', 'undo', 'hcs', 'hcf', 'srch', 'hcc', 'nohc', 'chf', 'feat', 'multi2', 'geo', 'pub'];
 const only = process.argv.slice(2);
 
 // Probni races.json sa rokovima za prijavu (feat.js) — pravi se iz races.json u repozitorijumu.

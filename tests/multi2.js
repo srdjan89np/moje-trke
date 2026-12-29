@@ -46,9 +46,9 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m);
   for (const lang of ['sr']) {
     const { browser, page, errs } = await open({ lang, vp: { width: 390, height: 844 }, dpr: 2, cloud: true, db: {}, ls: { 'trke-novo-5': '1' } });
     await page.waitForTimeout(2000); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
-    const te = await page.$('[data-testid=chal-tease-btn]');
-    ok(!!te, 'signed-out home shows challenge tease');
-    if (te) { await page.evaluate(() => document.querySelector('[data-testid=chal-tease-btn]').closest('section,div').scrollIntoView({ block: 'center' })); await page.waitForTimeout(300); }
+    const te = await page.$('[data-testid=pub-join]');
+    ok(!!te, 'signed-out home shows public challenge with sign-in');
+    if (te) { await page.evaluate(() => document.querySelector('[data-testid=pub-join]').closest('section,div').scrollIntoView({ block: 'center' })); await page.waitForTimeout(300); }
     await page.screenshot({ path: '/tmp/so-home.png' });
     ok(!errs.length, 'no errors ' + errs); await browser.close();
   }
