@@ -12,4 +12,14 @@ module.exports = {
   "ljubljanski-maraton-2027": { do: "2027-09-15" },
   // Kärnten läuft: online prijava do 18.8.2027 (kaerntenlaeuft.at)
   "kaernten-laeuft-2027": { do: "2027-08-18" },
+  // Zimski noćni polumaraton: rana prijava do 31.12.2026, kasna do 25.1.2027 (zimskinocni.net)
+  "zimski-nocni-polumaraton-2027": { do: "2027-01-25", kot: "2027-01-01" },
+  // Kruševački polumaraton: 1.1. i 1.2.2027 nova cena, prijave do 9.3.2027 (krusevackipolumaraton.rs)
+  "krusevacki-polumaraton-2027": { do: "2027-03-09", kot: "2027-01-01" },
+  // Novosadski polumaraton: cene rastu 1.1, 20.1, 11.2, 1.3.2027; prijave do 6.3.2027 (marathon.org.rs/polumaraton)
+  "novosadski-polumaraton-2027": { do: "2027-03-06", kot: "2027-01-01" },
+  // ZAGREB21: redovna cena do 28.2, kasna 1.–12.3.2027, prijave do 12.3.2027 (utrka.com, službena prijava)
+  "zagreb21-2027": { do: "2027-03-12", kot: "2027-03-01" },
+  // Sarajevo Marathon: prijave do 14.4.2027 ili do popune (ontime-timing.com, službena prijava 42k)
+  "sarajevo-marathon-2027": { do: "2027-04-14" },
 };

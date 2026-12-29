@@ -927,9 +927,10 @@ module.exports = {
   "mrsac-novogodisnja-deca-2027": "https://trkesrbija.rs/dogadjaji/57-novogodisnja-atletska-trka-mrsac-2027",
   "zenska-trka-novi-sad-2027": "https://trkesrbija.rs/dogadjaji/1-zenska-trka-novi-sad",
   "zimska-humanitarna-5ica-odzaci-2027": "https://trkesrbija.rs/dogadjaji/4-zimska-humanitarna-5ica",
-  "krusevacki-polumaraton-2027": "https://trkesrbija.rs/dogadjaji/12-krusevacki-polumaraton",
+  "krusevacki-polumaraton-2027": "https://krusevackipolumaraton.rs/",
   "beogradski-maraton-2027": "https://bgdmarathon.org/",
   "beogradski-polumaraton-10k-2027": "https://bgdmarathon.org/",
   "rzav-challenge-2027": "https://trka.rs/events/1009-7-rzav-challenge/",
   "rzav-challenge-kids-2027": "https://trka.rs/events/1009-7-rzav-challenge/",
+  "srebrno-jezero-2027": "https://runtrace.net/srebrnojezero2027/reg",
 };
